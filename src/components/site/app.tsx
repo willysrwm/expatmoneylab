@@ -4,6 +4,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import Link from "next/link";
 import { Header } from "./header";
 import { Hero, Pillars, Footer } from "./sections";
 import { CalculatorSection } from "./calculator";
@@ -44,6 +45,14 @@ export default function App() {
         <Pillars />
         <CalculatorSection />
         <GuidesSection />
+        <div className="px-4 pb-10 text-center">
+          <Link
+            href="/guides"
+            className="text-sm font-medium text-primary underline underline-offset-4 hover:text-primary/80"
+          >
+            Browse all guides on one page
+          </Link>
+        </div>
         <NewsletterSection />
       </main>
       <Footer onNavigate={scrollToSection} />

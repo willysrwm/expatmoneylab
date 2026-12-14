@@ -111,7 +111,7 @@ export function ArticleView({ article, related = [] }: ArticleViewProps) {
   return (
     <article className="mx-auto max-w-3xl px-4 pb-10 pt-6">
       <Button asChild variant="ghost" size="sm" className="mb-6 -ml-2 text-muted-foreground">
-        <Link href="/#guides">
+        <Link href="/guides">
           <ArrowLeft className="mr-1 size-4" aria-hidden />
           All guides
         </Link>
