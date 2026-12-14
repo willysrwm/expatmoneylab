@@ -18,6 +18,7 @@ import { ARTICLES, type Article, type ArticleBlock } from "@/lib/data/articles";
 import { FTC_DISCLOSURE, NO_ADVICE_NOTICE } from "@/lib/data/affiliates";
 import { SITE } from "@/lib/data/site";
 import { AffiliateButton } from "./affiliate-button";
+import { GuideCalculator } from "./guide-calculator";
 
 export function Block({ block }: { block: ArticleBlock }) {
   switch (block.type) {
@@ -83,6 +84,8 @@ export function Block({ block }: { block: ArticleBlock }) {
           {block.text}
         </div>
       );
+    case "calculator":
+      return <GuideCalculator />;
     case "faq":
       return (
         <Accordion type="single" collapsible className="mt-2">

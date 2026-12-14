@@ -10,6 +10,7 @@ export type ArticleBlock =
   | { type: "table"; head: string[]; rows: string[][] }
   | { type: "cta"; partnerId: string; heading: string; text: string; buttonLabel: string }
   | { type: "tip"; text: string }
+  | { type: "calculator" }
   | { type: "faq"; items: { q: string; a: string }[] };
 
 export type Article = {
@@ -221,8 +222,9 @@ export const ARTICLES: Article[] = [
       },
       {
         type: "p",
-        text: "Assumptions for this estimate: a typical bank wire ($25 fee, a 2% exchange-rate margin, up to $15 in correspondent charges) versus Wise priced as its small fixed fee plus roughly 0.45% on a major corridor such as USD to EUR. Exact figures vary by corridor and payment method — always check the live quote before sending. On a single $5,000 transfer the traditional route costs about five times more, and a family sending one transfer a month loses a new phone every year without ever seeing a fee on a statement. Use our calculator above to run your own amount and corridor: the headline is free, and the full breakdown unlocks with the free newsletter.",
+        text: "Assumptions for this estimate: a typical bank wire ($25 fee, a 2% exchange-rate margin, up to $15 in correspondent charges) versus Wise priced as its small fixed fee plus roughly 0.45% on a major corridor such as USD to EUR. Exact figures vary by corridor and payment method — always check the live quote before sending. On a single $5,000 transfer the traditional route costs about five times more, and a family sending one transfer a month loses a new phone every year without ever seeing a fee on a statement. Use the calculator below to run your own amount and corridor: the headline is free, and the full breakdown unlocks with the free newsletter.",
       },
+      { type: "calculator" },
       {
         type: "cta",
         partnerId: "wise",
