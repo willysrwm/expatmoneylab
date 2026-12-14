@@ -11,6 +11,12 @@ import { NewsletterSection } from "@/components/site/newsletter";
 
 type Params = { slug: string };
 
+// "December 2026" style strings (same source as the sitemap lastmod) → ISO date.
+function updatedToIso(value: string): string | undefined {
+  const d = new Date(value);
+  return Number.isNaN(d.getTime()) ? undefined : d.toISOString().split("T")[0];
+}
+
 // All guides are pre-rendered as static HTML — fully indexable by Google.
 export function generateStaticParams(): Params[] {
   return ARTICLES.map((article) => ({ slug: article.slug }));
@@ -52,6 +58,38 @@ export default async function GuidePage({ params }: { params: Promise<Params> })
   const article = articleBySlug(slug);
   if (!article) notFound();
 
+  // JSON-LD: Article + BreadcrumbList (eligible for rich results).
+  // Dates come from the same "Updated" field shown to readers — no invented dates.
+  const iso = updatedToIso(article.updated);
+  const articleJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": `${SITE.url}/guides/${article.slug}/#article`,
+    headline: article.title,
+    description: article.metaDescription,
+    image: [`${SITE.url}/og-image.png`],
+    author: { "@type": "Organization", name: SITE.name, url: SITE.url },
+    publisher: {
+      "@type": "Organization",
+      name: SITE.name,
+      logo: { "@type": "ImageObject", url: `${SITE.url}/logo.svg` },
+    },
+    datePublished: iso,
+    dateModified: iso,
+    mainEntityOfPage: { "@type": "WebPage", "@id": `${SITE.url}/guides/${article.slug}` },
+    isPartOf: { "@id": `${SITE.url}/#website` },
+    inLanguage: "en",
+  };
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: SITE.url },
+      { "@type": "ListItem", position: 2, name: "Guides", item: `${SITE.url}/guides` },
+      { "@type": "ListItem", position: 3, name: article.title },
+    ],
+  };
+
   // Related guides: same category first (keeps readers in their topic), then others.
   const related = [
     ...ARTICLES.filter((a) => a.slug !== article.slug && a.category === article.category),
@@ -60,6 +98,14 @@ export default async function GuidePage({ params }: { params: Promise<Params> })
 
   return (
     <div className="flex min-h-screen flex-col">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <header className="sticky top-0 z-50 border-b border-border/60 bg-background/85 backdrop-blur supports-[backdrop-filter]:bg-background/70">
         <div className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-3 px-4">
           <Link href="/" className="flex items-center gap-2 font-bold tracking-tight" aria-label={`${SITE.name} — home`}>
