@@ -743,11 +743,13 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "send-money-home-low-fees-any-country",
-    title: "Send Money Home Without Losing 10%: The Global Remittance Guide",
+    title: "Cheapest Way to Send Money Home: Real Costs by Corridor (2026)",
     metaDescription:
-      "The global average remittance cost has hovered around 6% for years. Here is exactly where transfer fees hide, corridor by corridor, and how to keep more of every paycheck.",
+      "What is the cheapest way to send money home? Real costs on four major corridors, the three fee layers, and how to keep 2–4% more of every paycheck.",
     targetKeyword: "cheapest way to send money home",
     secondaryKeywords: [
+      "send money home low fees",
+      "cheap international money transfer",
       "international money transfer fees",
       "remittance fees by country",
       "send money abroad low fees",
@@ -759,7 +761,11 @@ export const ARTICLES: Article[] = [
     blocks: [
       {
         type: "p",
-        text: "You worked the whole month, the money finally arrives — and by the time it reaches your family, somewhere between 4% and 10% of it has evaporated. The global remittance market moves hundreds of billions every year, and the World Bank has tracked a global average cost stuck around 6% for years. On a $300 transfer, that is a phone bill plus groceries — gone. This guide explains exactly where that money goes, corridor by corridor, and how to get it back.",
+        text: "The cheapest way to send money home is almost never your bank: on a typical $300 remittance, a multi-currency provider such as Wise charges a small fixed fee plus roughly 0.5% and uses the real mid-market rate, while a bank wire stacks a $25–45 fee, a hidden 2% margin and intermediary deductions. Real corridor examples below.",
+      },
+      {
+        type: "p",
+        text: "This matters because remittance fees are a silent tax: the World Bank has tracked a global average cost stuck around 6% for years, and on a $300 transfer that is a phone bill plus groceries — gone. Here is exactly where that money goes, corridor by corridor, and how to get it back.",
       },
       { type: "h2", text: "Where the money actually goes" },
       {
@@ -804,6 +810,26 @@ export const ARTICLES: Article[] = [
         type: "p",
         text: "For currencies with capital controls or low liquidity, options shrink. There, priorities change: confirm the recipient can actually receive the money (some platforms do not deliver to local banks), check whether a mobile-wallet payout is supported, and be extra careful with informal channels — \"cheap\" is not worth the risk when there is no recourse if something goes wrong.",
       },
+      { type: "h2", text: "Real examples: what a $300 transfer costs on four major corridors" },
+      {
+        type: "p",
+        text: "Illustrative totals for a $300 (or £250 / €280) transfer, built from typical published pricing ranges for each corridor — always confirm with a live quote for your exact pair and amount:",
+      },
+      {
+        type: "table",
+        head: ["Corridor", "Bank wire (SWIFT)", "Cash agent", "Wise-style provider"],
+        rows: [
+          ["US → Philippines", "$30–45", "$9–30 (3–10%)", "≈ $2–4"],
+          ["UK → India", "£25–40", "£8–20 (3–8%)", "≈ £2–3"],
+          ["EU → Morocco", "€24–40", "€8–25 (3–9%)", "≈ €2–4"],
+          ["US → Mexico", "$30–45", "$9–18 (3–6%)", "≈ $2–3"],
+        ],
+      },
+      {
+        type: "p",
+        text: "On a $300 monthly remittance, the spread between the most expensive and the cheapest option is typically $25–40 per transfer — $300–480 a year, enough to fund a flight home. Use the calculator below to run your own amount and corridor: the headline is free, and the full breakdown unlocks with the free newsletter.",
+      },
+      { type: "calculator" },
       {
         type: "cta",
         partnerId: "wise",
@@ -849,6 +875,14 @@ export const ARTICLES: Article[] = [
           {
             q: "Are there limits on how much I can send?",
             a: "Yes, but they are usually generous for verified accounts: identity verification unlocks higher limits, and large transfers are perfectly normal. Expect extra questions about the source of funds on very large amounts — that is anti-fraud regulation, not hostility.",
+          },
+          {
+            q: "What is the cheapest way to send money home?",
+            a: "For most corridors: a multi-currency provider that pays out to local banks or mobile wallets at the mid-market rate with a small transparent fee — not a bank wire, and not a storefront cash agent for routine monthly transfers. Compare two or three providers on your exact corridor, and batch smaller transfers into larger, less frequent ones to dilute fixed fees.",
+          },
+          {
+            q: "How do I avoid hidden fees when sending money abroad?",
+            a: "Check all three cost layers, not just the advertised fee: the fixed fee, the exchange-rate margin (compare the rate you are offered against the mid-market rate on Google), and receiving-side charges. The number that matters is how much your recipient actually receives — compare that, and send on weekdays to avoid weekend markups.",
           },
         ],
       },
