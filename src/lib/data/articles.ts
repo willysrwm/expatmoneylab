@@ -1001,19 +1001,26 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "get-paid-remote-work-anywhere",
-    title: "Getting Paid From Abroad: How Remote Workers and Freelancers Receive International Payments",
+    title: "How to Receive International Payments as a Freelancer (2026)",
     metaDescription:
-      "Clients in the US, UK or EU, and you somewhere else? Compare SWIFT wires, platforms and multi-currency account details — and keep 2–4% of every invoice instead of losing it.",
+      "How to receive international payments as a freelancer without losing 2–4% — local account details for USD, EUR and GBP clients, compared to SWIFT wires.",
     targetKeyword: "how to receive international payments as a freelancer",
     secondaryKeywords: [
       "get paid in usd as a freelancer abroad",
       "wise account details for clients",
       "receive money from foreign clients",
+      "how to get paid from abroad",
+      "get paid in usd while living abroad",
+      "receive international payments without fees",
     ],
     category: "Freelance income",
     readMinutes: 8,
     updated: "December 2026",
     blocks: [
+      {
+        type: "p",
+        text: "The fastest way to receive international payments as a freelancer is a multi-currency account with local account details: your US client pays a domestic transfer into your USD account number, your EU client into your IBAN — and you convert at the mid-market rate with a small transparent fee, instead of losing $15–50 in wire fees plus a hidden 2% margin on every invoice.",
+      },
       {
         type: "p",
         text: "The contract is signed, the invoice sent, and then reality: the client in New York pays $2,000, and $60 disappears in wire fees, correspondent charges and a bad exchange rate before the money reaches you. Getting paid internationally is a solved problem — most freelancers just have not been shown the solved version. Here are the four rails, honestly compared, and the setup that keeps 2–4% more of every invoice.",
@@ -1034,6 +1041,11 @@ export const ARTICLES: Article[] = [
         type: "p",
         text: "Open a multi-currency account and request local account details in your clients' currencies. With Wise, that means a US account number and ACH routing number for American clients, an IBAN for European ones, a UK sort code for British ones. You then invoice those clients exactly like a local vendor: they make a domestic transfer (free or nearly), and the money arrives in your multi-currency balance. You convert to your home currency when the rate and your needs align — not at invoice time, when the provider picks the rate for you.",
       },
+      {
+        type: "p",
+        text: "Run the math on a real invoice below: choose the route your client pays from, enter the invoice amount, and see what a traditional bank wire quietly deducts versus a transparent provider — the headline result is free, and the full fee-by-fee breakdown unlocks with the free newsletter.",
+      },
+      { type: "calculator" },
       {
         type: "cta",
         partnerId: "wise",
@@ -1084,6 +1096,14 @@ export const ARTICLES: Article[] = [
           {
             q: "How do I prove my income for visas or loans?",
             a: "Keep a paper trail: contracts, invoices, and account statements showing the deposits. Multi-currency accounts generate proper statements; ask support for them. Consistency (same name on contracts and account) matters more than the amount.",
+          },
+          {
+            q: "How do I receive international payments as a freelancer?",
+            a: "Set up local account details in your client's currency — a US account number and routing number for American clients, an IBAN for European ones, a UK sort code for British ones. Invoice in the client's currency, let them pay you with a domestic transfer, and convert to your home currency when the rate suits you. That one setup typically keeps 2–4% more of every invoice than accepting a SWIFT wire.",
+          },
+          {
+            q: "How can I get paid in USD while living abroad?",
+            a: "Open a multi-currency account that issues USD account details, share those details with your US clients, and they pay you exactly like a local vendor. The dollars sit in your balance until you decide to convert — no forced conversion at the provider's rate on arrival day, and no US bank account required.",
           },
         ],
       },
