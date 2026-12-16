@@ -9,6 +9,7 @@ import { Header } from "./header";
 import { Hero, Pillars, Footer } from "./sections";
 import { CalculatorSection } from "./calculator";
 import { GuidesSection } from "./guides";
+import { MoneyStacksSection } from "./money-stacks";
 import { NewsletterSection } from "./newsletter";
 
 export default function App() {
@@ -21,7 +22,7 @@ export default function App() {
 
   // Track which section is in view (scroll spy)
   useEffect(() => {
-    const ids = ["home", "calculator", "guides", "newsletter"];
+    const ids = ["home", "calculator", "guides", "money-stacks", "newsletter"];
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -72,6 +73,7 @@ export default function App() {
             Browse all guides on one page
           </Link>
         </div>
+        <MoneyStacksSection />
         <NewsletterSection />
       </main>
       <Footer onNavigate={scrollToSection} />

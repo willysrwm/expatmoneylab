@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { ARTICLES } from "@/lib/data/articles";
+import { MONEY_STACKS } from "@/lib/data/money-stacks";
 import { SITE } from "@/lib/data/site";
 
 // Served at https://www.expatmoneylab.com/sitemap.xml
@@ -29,6 +30,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
+      url: `${base}/money-stack`,
+      lastModified: new Date(),
+      changeFrequency: "weekly" as const,
+      priority: 0.9,
+    },
+    {
       url: `${base}/finder`,
       lastModified: new Date(),
       changeFrequency: "weekly" as const,
@@ -37,6 +44,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...ARTICLES.map((article) => ({
       url: `${base}/guides/${article.slug}`,
       lastModified: toLastModified(article.updated),
+      changeFrequency: "weekly" as const,
+      priority: 0.8,
+    })),
+    ...MONEY_STACKS.map((stack) => ({
+      url: `${base}/money-stack/${stack.slug}`,
+      lastModified: toLastModified(stack.updated),
       changeFrequency: "weekly" as const,
       priority: 0.8,
     })),

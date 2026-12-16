@@ -24,8 +24,21 @@ import { CORRIDORS, estimateFees, formatMoney, type CorridorId, type FeeResult }
 import { AffiliateButton } from "./affiliate-button";
 import { useSubscribe } from "./use-subscribe";
 
-export function GuideCalculator() {
-  const [corridorId, setCorridorId] = useState<CorridorId>("usd-eur");
+type GuideCalculatorProps = {
+  /** Corridor preselected on load (country pages set their main remittance route). */
+  defaultCorridor?: CorridorId;
+  /** Restrict the dropdown to specific corridors (omit to show all). */
+  corridors?: CorridorId[];
+};
+
+export function GuideCalculator({
+  defaultCorridor = "usd-eur",
+  corridors,
+}: GuideCalculatorProps) {
+  const [corridorId, setCorridorId] = useState<CorridorId>(defaultCorridor);
+  const availableCorridors = corridors?.length
+    ? CORRIDORS.filter((c) => corridors.includes(c.id))
+    : CORRIDORS;
   const [amount, setAmount] = useState("5000");
   const [result, setResult] = useState<FeeResult | null>(null);
   const [unlocked, setUnlocked] = useState(false);
@@ -74,7 +87,7 @@ export function GuideCalculator() {
                 <SelectValue placeholder="Select a route" />
               </SelectTrigger>
               <SelectContent>
-                {CORRIDORS.map((c) => (
+                {availableCorridors.map((c) => (
                   <SelectItem key={c.id} value={c.id}>
                     {c.label}
                   </SelectItem>

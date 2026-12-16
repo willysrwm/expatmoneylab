@@ -214,7 +214,10 @@ export function GuidesSection() {
         </div>
 
         <p className="mt-6 text-center text-sm text-muted-foreground">
-          New guides are published monthly — subscribers vote on the next topics in the newsletter.
+          New guides are published monthly — subscribers vote on the next topics in the newsletter.{" "}
+          <Link href="/money-stack" className="font-medium text-primary underline underline-offset-4">
+            Settling into a specific country? Read your Money Stack.
+          </Link>
         </p>
       </div>
     </section>

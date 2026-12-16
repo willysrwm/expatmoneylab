@@ -17,6 +17,7 @@ export const NAV_ITEMS = [
   { id: "finder", label: "Money Finder" },
   { id: "calculator", label: "Fee Calculator" },
   { id: "guides", label: "Guides" },
+  { id: "money-stacks", label: "Money Stacks" },
   { id: "trust", label: "How We Test" },
   { id: "newsletter", label: "Newsletter" },
 ] as const;

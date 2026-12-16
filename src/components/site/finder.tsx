@@ -118,6 +118,14 @@ const AMOUNT_NOTE: Record<Amount, string> = {
   gt5k: "At this volume, every 0.5% of hidden rate markup is real money — compare against the mid-market rate and check large-amount pricing tiers.",
 };
 
+// Deep link from the result to the matching country Money Stack page (or the hub).
+const DEST_STACK_HREF: Record<Dest, string> = {
+  us: "/money-stack/usa",
+  uk: "/money-stack/uk",
+  eu: "/money-stack",
+  other: "/money-stack",
+};
+
 type StackItem = { partnerId: string; stepLabel: string; label: string; why: string };
 
 function buildStack(a: Answers): StackItem[] {
@@ -366,6 +374,19 @@ export function FinderQuiz() {
           </CardContent>
         </Card>
       ) : null}
+
+      <Link
+        href={DEST_STACK_HREF[a.dest]}
+        className="block rounded-lg border border-primary/30 bg-primary/5 p-3 transition-colors hover:border-primary/60"
+      >
+        <span className="block text-sm font-medium text-primary">
+          Read the full Money Stack for {DEST_LABEL[a.dest]}
+        </span>
+        <span className="mt-0.5 block text-xs text-muted-foreground">
+          The four layers in detail — receiving account, daily-life account, insurance and sending
+          money home, with local documents and corridors.
+        </span>
+      </Link>
 
       <Card className="border-dashed">
         <CardHeader className="pb-3">

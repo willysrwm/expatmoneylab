@@ -17,7 +17,10 @@ export type CorridorId =
   | "usd-php"
   | "usd-inr"
   | "eur-mad"
-  | "usd-mxn";
+  | "usd-mxn"
+  | "gbp-inr"
+  | "gbp-php"
+  | "eur-inr";
 
 export type Corridor = {
   id: CorridorId;
@@ -134,6 +137,39 @@ export const CORRIDORS: Corridor[] = [
     wiseFixed: 0.8,
     wisePct: 0.0045,
     bankWireFee: 25,
+    bankFxMargin: 0.02,
+    intermediaryFee: 12,
+  },
+  {
+    id: "gbp-inr",
+    label: "GBP → INR (UK to India)",
+    from: "GBP",
+    to: "INR",
+    wiseFixed: 1.0,
+    wisePct: 0.005,
+    bankWireFee: 20,
+    bankFxMargin: 0.02,
+    intermediaryFee: 10,
+  },
+  {
+    id: "gbp-php",
+    label: "GBP → PHP (UK to Philippines)",
+    from: "GBP",
+    to: "PHP",
+    wiseFixed: 0.9,
+    wisePct: 0.005,
+    bankWireFee: 20,
+    bankFxMargin: 0.02,
+    intermediaryFee: 10,
+  },
+  {
+    id: "eur-inr",
+    label: "EUR → INR (Europe to India)",
+    from: "EUR",
+    to: "INR",
+    wiseFixed: 1.0,
+    wisePct: 0.005,
+    bankWireFee: 20,
     bankFxMargin: 0.02,
     intermediaryFee: 12,
   },
