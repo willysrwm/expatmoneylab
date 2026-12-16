@@ -14,6 +14,7 @@ export const SITE = {
 
 export const NAV_ITEMS = [
   { id: "home", label: "Home" },
+  { id: "finder", label: "Money Finder" },
   { id: "calculator", label: "Fee Calculator" },
   { id: "guides", label: "Guides" },
   { id: "trust", label: "How We Test" },

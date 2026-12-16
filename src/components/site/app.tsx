@@ -44,6 +44,25 @@ export default function App() {
         <Hero onNavigate={scrollToSection} />
         <Pillars />
         <CalculatorSection />
+        <div className="px-4 pb-10">
+          <div className="mx-auto max-w-3xl rounded-xl border border-primary/30 bg-primary/5 p-6 text-center sm:p-8">
+            <p className="text-xs font-semibold uppercase tracking-wide text-primary">New</p>
+            <h2 className="mt-1 text-xl font-extrabold tracking-tight sm:text-2xl">
+              Not sure where to start?
+            </h2>
+            <p className="mx-auto mt-2 max-w-xl text-sm leading-6 text-muted-foreground">
+              Answer 4 quick questions and get a personalized money stack: the account to open
+              first, the cheapest way to receive or send money, and the guides that match your
+              situation.
+            </p>
+            <Link
+              href="/finder"
+              className="mt-4 inline-flex h-11 items-center justify-center rounded-md bg-primary px-6 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            >
+              Take the 60-second Money Finder
+            </Link>
+          </div>
+        </div>
         <GuidesSection />
         <div className="px-4 pb-10 text-center">
           <Link

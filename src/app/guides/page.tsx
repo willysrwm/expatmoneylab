@@ -92,6 +92,16 @@ export default function GuidesHubPage() {
               dollars. Every page is tested against official provider documentation and updated as
               rules change.
             </p>
+            <p className="mt-4 text-sm text-muted-foreground">
+              New here?{" "}
+              <Link
+                href="/finder"
+                className="font-medium text-primary underline underline-offset-4 hover:text-primary/80"
+              >
+                Take the 60-second Money Finder
+              </Link>{" "}
+              and get a personalized money stack before you dive into the guides.
+            </p>
           </div>
         </section>
         <GuidesSection />
