@@ -159,7 +159,7 @@ export default function MoneyStackHubPage() {
                         {stack.region}
                       </Badge>
                       <CardTitle className="text-base leading-snug group-hover:text-primary">
-                        The Expat Money Stack in {stack.countryShort}
+                        The Expat Money Stack in {stack.country}
                       </CardTitle>
                     </CardHeader>
                     <CardContent className="pb-5">
