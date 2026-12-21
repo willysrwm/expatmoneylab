@@ -191,9 +191,20 @@ export function GuideCalculator({
                     </TableBody>
                   </Table>
                   <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
-                    <p className="text-sm text-muted-foreground">
-                      Get the exact, guaranteed quote for your corridor — it takes 30 seconds on Wise.
-                    </p>
+                    <div className="flex items-center gap-3">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src="/images/wise/globe-web.png"
+                        alt="Wise — official illustration"
+                        width={48}
+                        height={48}
+                        className="size-12 shrink-0"
+                        aria-hidden
+                      />
+                      <p className="text-sm text-muted-foreground">
+                        Get the exact, guaranteed quote for your corridor — it takes 30 seconds on Wise.
+                      </p>
+                    </div>
                     <AffiliateButton partnerId="wise" label="Check the live quote on Wise" />
                   </div>
                 </CardContent>

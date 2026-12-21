@@ -8,9 +8,10 @@ export type ArticleBlock =
   | { type: "h3"; text: string }
   | { type: "list"; items: string[] }
   | { type: "table"; head: string[]; rows: string[][] }
-  | { type: "cta"; partnerId: string; heading: string; text: string; buttonLabel: string }
+  | { type: "cta"; partnerId: string; heading: string; text: string; buttonLabel: string; visual?: string }
   | { type: "tip"; text: string }
   | { type: "calculator" }
+  | { type: "image"; src: string; alt: string; caption?: string }
   | { type: "faq"; items: { q: string; a: string }[] };
 
 export type Article = {
@@ -94,6 +95,7 @@ export const ARTICLES: Article[] = [
       {
         type: "cta",
         partnerId: "wise",
+        visual: "/images/wise/globe-web.png",
         heading: "Our pick for the first-week account",
         text: "Wise lets you hold and convert USD and 40+ currencies at the mid-market rate, with fees shown upfront.",
         buttonLabel: "Check Wise eligibility",
@@ -228,6 +230,7 @@ export const ARTICLES: Article[] = [
       {
         type: "cta",
         partnerId: "wise",
+        visual: "/images/wise/globe-web.png",
         heading: "See your real quote before sending",
         text: "Wise shows the exact fee and the guaranteed mid-market rate before you confirm any transfer — no estimate games.",
         buttonLabel: "Get a live quote on Wise",
@@ -431,6 +434,7 @@ export const ARTICLES: Article[] = [
       {
         type: "cta",
         partnerId: "wise",
+        visual: "/images/wise/globe-web.png",
         heading: "Open your landing account before you fly",
         text: "Wise lets you hold and convert 40+ currencies at the mid-market rate, with the fee shown before you confirm anything.",
         buttonLabel: "Check Wise eligibility",
@@ -444,6 +448,12 @@ export const ARTICLES: Article[] = [
           "Pay your first deposits: rent holds, tuition, agency fees.",
           "Order the physical card to your verified address, or pay with the digital card immediately.",
         ],
+      },
+      {
+        type: "image",
+        src: "/images/wise/smoney-article-review.png",
+        alt: "The Wise debit card — explanation page from wise.com",
+        caption: "The Wise debit card ships with the multi-currency account. Screenshot: wise.com.",
       },
       { type: "h2", text: "Limits, timing and honest caveats" },
       {
@@ -535,6 +545,7 @@ export const ARTICLES: Article[] = [
       {
         type: "cta",
         partnerId: "wise",
+        visual: "/images/wise/globe-web.png",
         heading: "Arrive with working money",
         text: "Hold and convert GBP alongside 40+ currencies at the mid-market rate, with fees shown upfront.",
         buttonLabel: "Check Wise eligibility",
@@ -833,6 +844,7 @@ export const ARTICLES: Article[] = [
       {
         type: "cta",
         partnerId: "wise",
+        visual: "/images/wise/globe-web.png",
         heading: "The transparent option we use ourselves",
         text: "Wise shows the exact fee and uses the real mid-market rate before you confirm — on many corridors it is the cheapest or second-cheapest option, and the price you see is the price you pay.",
         buttonLabel: "Check the rate for your corridor",
@@ -924,6 +936,7 @@ export const ARTICLES: Article[] = [
       {
         type: "cta",
         partnerId: "wise",
+        visual: "/images/wise/globe-web.png",
         heading: "The receiving layer we recommend",
         text: "Wise gives you local account details in multiple currencies and converts at the mid-market rate with the fee shown upfront — built for people paid across borders.",
         buttonLabel: "Open a Wise account",
@@ -1049,6 +1062,7 @@ export const ARTICLES: Article[] = [
       {
         type: "cta",
         partnerId: "wise",
+        visual: "/images/wise/globe-web.png",
         heading: "Receive like a local in multiple currencies",
         text: "Wise account details let clients pay you with a simple local transfer in USD, EUR, GBP and more — you keep the mid-market rate and see every fee upfront.",
         buttonLabel: "Get your account details",

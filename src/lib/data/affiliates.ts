@@ -23,8 +23,9 @@ export const PARTNERS: Record<string, Partner> = {
     id: "wise",
     name: "Wise",
     officialUrl: "https://wise.com",
-    // TODO: replace YOUR_WISE_ID after joining the Wise Partner/affiliate program
-    affiliateUrl: "https://wise.com/?ref=YOUR_WISE_ID",
+    // LIVE: Wise campaign on Partnerize (commission payout currency USD), camref 1100l6B77e.
+    // The EUR/GBP payout campaigns have their own camrefs — Partnerize > Tracking > Create tracking link.
+    affiliateUrl: "https://wise.prf.hn/click/camref:1100l6B77e",
     category: "money-transfer",
     highlight: "Multi-currency account, mid-market rate, transparent fees",
   },
