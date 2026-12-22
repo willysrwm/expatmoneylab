@@ -21,6 +21,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { CORRIDORS, estimateFees, formatMoney, type CorridorId, type FeeResult } from "@/lib/fees";
+import { wisePartnerForCurrency } from "@/lib/data/affiliates";
 import { AffiliateButton } from "./affiliate-button";
 import { useSubscribe } from "./use-subscribe";
 
@@ -39,6 +40,10 @@ export function GuideCalculator({
   const availableCorridors = corridors?.length
     ? CORRIDORS.filter((c) => corridors.includes(c.id))
     : CORRIDORS;
+  // Wise Partnerize campaign follows the currency the visitor converts FROM:
+  // EUR routes → wise-eur, GBP routes → wise-gbp, everything else → wise (USD).
+  const selectedCorridor = availableCorridors.find((c) => c.id === corridorId) ?? availableCorridors[0];
+  const wisePartnerId = selectedCorridor ? wisePartnerForCurrency(selectedCorridor.from).id : "wise";
   const [amount, setAmount] = useState("5000");
   const [result, setResult] = useState<FeeResult | null>(null);
   const [unlocked, setUnlocked] = useState(false);
@@ -205,7 +210,7 @@ export function GuideCalculator({
                         Get the exact, guaranteed quote for your corridor — it takes 30 seconds on Wise.
                       </p>
                     </div>
-                    <AffiliateButton partnerId="wise" label="Check the live quote on Wise" />
+                    <AffiliateButton partnerId={wisePartnerId} label="Check the live quote on Wise" />
                   </div>
                 </CardContent>
               </Card>

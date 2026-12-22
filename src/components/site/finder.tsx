@@ -129,6 +129,9 @@ const DEST_STACK_HREF: Record<Dest, string> = {
 type StackItem = { partnerId: string; stepLabel: string; label: string; why: string };
 
 function buildStack(a: Answers): StackItem[] {
+  // Wise Partnerize campaign follows the destination's main currency:
+  // UK → wise-gbp, Eurozone → wise-eur, everything else → wise (USD).
+  const wiseId = a.dest === "uk" ? "wise-gbp" : a.dest === "eu" ? "wise-eur" : "wise";
   if (a.goal === "investing") {
     return [
       {
@@ -141,7 +144,7 @@ function buildStack(a: Answers): StackItem[] {
             : "Beginner-friendly broker with a free demo account — practice first, then invest small real amounts when you are ready.",
       },
       {
-        partnerId: "wise",
+        partnerId: wiseId,
         stepLabel: "Step 2 — the banking rail",
         label: "Fund it from a multi-currency account",
         why: "Moving money through a bank that marks up the exchange rate quietly taxes every deposit — a transparent provider does not.",
@@ -151,7 +154,7 @@ function buildStack(a: Answers): StackItem[] {
 
   const items: StackItem[] = [
     {
-      partnerId: "wise",
+      partnerId: wiseId,
       stepLabel: "Step 1 — the account that receives",
       label:
         a.goal === "payments"

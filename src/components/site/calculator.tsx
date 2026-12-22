@@ -17,6 +17,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { CORRIDORS, estimateFees, formatMoney, type CorridorId, type FeeResult } from "@/lib/fees";
+import { wisePartnerForCurrency } from "@/lib/data/affiliates";
 import { AffiliateButton } from "./affiliate-button";
 import { useSubscribe } from "./use-subscribe";
 
@@ -28,6 +29,11 @@ export function CalculatorSection() {
   const { subscribe, loading } = useSubscribe();
   const [email, setEmail] = useState("");
   const [emailError, setEmailError] = useState<string | null>(null);
+
+  // Wise Partnerize campaign follows the currency the visitor converts FROM:
+  // EUR routes → wise-eur, GBP routes → wise-gbp, everything else → wise (USD).
+  const selectedCorridor = CORRIDORS.find((c) => c.id === corridorId) ?? CORRIDORS[0];
+  const wisePartnerId = selectedCorridor ? wisePartnerForCurrency(selectedCorridor.from).id : "wise";
 
   const numericAmount = useMemo(() => {
     const n = Number.parseFloat(amount.replace(/[^0-9.]/g, ""));
@@ -208,7 +214,7 @@ export function CalculatorSection() {
                       </p>
                     </div>
                     <AffiliateButton
-                      partnerId="wise"
+                      partnerId={wisePartnerId}
                       label={`Check the live quote on Wise`}
                     />
                   </div>
