@@ -544,7 +544,7 @@ export const ARTICLES: Article[] = [
       },
       {
         type: "cta",
-        partnerId: "wise",
+        partnerId: "wise-gbp",
         visual: "/images/wise/globe-web.png",
         heading: "Arrive with working money",
         text: "Hold and convert GBP alongside 40+ currencies at the mid-market rate, with fees shown upfront.",
