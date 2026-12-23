@@ -42,7 +42,7 @@ export default function HowWeTestPage() {
             <img src="/logo.svg" alt="" aria-hidden className="size-8 shrink-0" />
             <span className="text-sm sm:text-base">{SITE.name}</span>
           </Link>
-          <Link href="/guides" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
+          <Link href="/#guides" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
             All guides
           </Link>
         </div>

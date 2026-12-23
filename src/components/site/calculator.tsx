@@ -17,7 +17,6 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { CORRIDORS, estimateFees, formatMoney, type CorridorId, type FeeResult } from "@/lib/fees";
-import { wisePartnerForCurrency } from "@/lib/data/affiliates";
 import { AffiliateButton } from "./affiliate-button";
 import { useSubscribe } from "./use-subscribe";
 
@@ -29,11 +28,6 @@ export function CalculatorSection() {
   const { subscribe, loading } = useSubscribe();
   const [email, setEmail] = useState("");
   const [emailError, setEmailError] = useState<string | null>(null);
-
-  // Wise Partnerize campaign follows the currency the visitor converts FROM:
-  // EUR routes → wise-eur, GBP routes → wise-gbp, everything else → wise (USD).
-  const selectedCorridor = CORRIDORS.find((c) => c.id === corridorId) ?? CORRIDORS[0];
-  const wisePartnerId = selectedCorridor ? wisePartnerForCurrency(selectedCorridor.from).id : "wise";
 
   const numericAmount = useMemo(() => {
     const n = Number.parseFloat(amount.replace(/[^0-9.]/g, ""));
@@ -199,22 +193,11 @@ export function CalculatorSection() {
                     </TableBody>
                   </Table>
                   <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
-                    <div className="flex items-center gap-3">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src="/images/wise/globe-web.png"
-                        alt="Wise — official illustration"
-                        width={48}
-                        height={48}
-                        className="size-12 shrink-0"
-                        aria-hidden
-                      />
-                      <p className="text-sm text-muted-foreground">
-                        Get the exact, guaranteed quote for your corridor — it takes 30 seconds on Wise.
-                      </p>
-                    </div>
+                    <p className="text-sm text-muted-foreground">
+                      Get the exact, guaranteed quote for your corridor — it takes 30 seconds on Wise.
+                    </p>
                     <AffiliateButton
-                      partnerId={wisePartnerId}
+                      partnerId="wise"
                       label={`Check the live quote on Wise`}
                     />
                   </div>

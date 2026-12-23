@@ -6,7 +6,7 @@ export const SITE = {
   // Custom domain bought on Cloudflare. IMPORTANT: add this domain in Vercel
   // (Settings → Domains) and wait for "Valid Configuration" BEFORE uploading
   // this file, so canonical/sitemap/OG URLs point to a live domain.
-  url: "https://www.expatmoneylab.com",
+  url: "https://expatmoneylab.com",
   author: "The Expat Money Lab Team", // TODO: replace with your real author name (E-E-A-T matters for SEO)
   foundedYear: 2026,
   locale: "en_US",
@@ -14,10 +14,8 @@ export const SITE = {
 
 export const NAV_ITEMS = [
   { id: "home", label: "Home" },
-  { id: "finder", label: "Money Finder" },
   { id: "calculator", label: "Fee Calculator" },
   { id: "guides", label: "Guides" },
-  { id: "money-stacks", label: "Money Stacks" },
   { id: "trust", label: "How We Test" },
   { id: "newsletter", label: "Newsletter" },
 ] as const;

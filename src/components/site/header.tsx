@@ -47,14 +47,6 @@ export function Header({ onNavigate, activeSection }: Props) {
               >
                 {item.label}
               </Link>
-            ) : item.id === "finder" ? (
-              <Link
-                key={item.id}
-                href="/finder"
-                className="rounded-md bg-primary/10 px-3 py-1.5 text-sm font-medium text-primary transition-colors hover:bg-primary/20"
-              >
-                {item.label}
-              </Link>
             ) : (
               <button
                 key={item.id}
@@ -96,15 +88,6 @@ export function Header({ onNavigate, activeSection }: Props) {
                       href="/how-we-test"
                       onClick={() => setOpen(false)}
                       className="rounded-md px-3 py-2.5 text-left text-sm transition-colors hover:bg-accent"
-                    >
-                      {item.label}
-                    </Link>
-                  ) : item.id === "finder" ? (
-                    <Link
-                      key={item.id}
-                      href="/finder"
-                      onClick={() => setOpen(false)}
-                      className="rounded-md px-3 py-2.5 text-left text-sm font-medium text-primary transition-colors hover:bg-accent"
                     >
                       {item.label}
                     </Link>
