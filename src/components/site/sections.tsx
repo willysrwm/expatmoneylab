@@ -223,7 +223,11 @@ export function Footer({ onNavigate }: { onNavigate: (id: string) => void }) {
       <div className="mx-auto max-w-5xl">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
           <div className="max-w-sm">
-            <p className="font-bold">{SITE.name}</p>
+            <div className="flex items-center gap-2">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/logo.svg" alt="" aria-hidden className="size-8 shrink-0" />
+              <p className="font-bold">{SITE.name}</p>
+            </div>
             <p className="mt-1 text-sm text-muted-foreground">{SITE.tagline}.</p>
             <p className="mt-2 text-xs leading-5 text-muted-foreground">
               {FTC_DISCLOSURE}
