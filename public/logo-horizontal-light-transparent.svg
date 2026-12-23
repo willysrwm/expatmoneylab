@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" font-family="Liberation Sans">
+  
+  <g transform="translate(46,100) scale(0.390625)">  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#00AE78"/>
+      <stop offset="0.55" stop-color="#009966"/>
+      <stop offset="1" stop-color="#007A4C"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <g stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="13" fill="none">
+    <circle cx="256" cy="248" r="138"/>
+    <ellipse cx="256" cy="248" rx="60" ry="138"/>
+    <ellipse cx="256" cy="248" rx="138" ry="60"/>
+  </g>
+  <g stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="170" y1="350" x2="350" y2="170" stroke-width="30"/>
+    <path d="M 376 144 L 367.6 183.6 L 336.4 152.4 Z" fill="#FFFFFF" stroke-width="16"/>
+  </g>
+  <circle cx="166" cy="354" r="36" fill="#FFB900" stroke="#FFFFFF" stroke-width="14"/>
+</g>
+  <text x="292" y="214" font-size="56" font-weight="bold" fill="#0A0A0A">Expat Money <tspan fill="#009966">Lab</tspan></text>
+  <text x="294" y="268" font-size="19" fill="#737373">Banking · Insurance · Transfers — starting fresh abroad</text>
+</svg>
