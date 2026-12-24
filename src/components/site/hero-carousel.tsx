@@ -1,12 +1,15 @@
 // FILE LOCATION: src/components/site/hero-carousel.tsx — homepage hero image carousel.
-// Seven auto-rotating illustrations (public/hero-1..7.jpg), full-width under the headline.
-// Arrows, dots + counter, per-slide call-to-action. Pauses on hover; disables
-// auto-rotation when the user prefers reduced motion.
+// Seven auto-rotating illustrations (public/hero-1..7.jpg). Mobile: full-bleed,
+// 4/3 photos for maximum image size. Desktop: sits beside the headline at the
+// native 7/4 ratio of the illustrations (no crop), vertically centered so the
+// whole carousel stays visible on 14" laptop screens.
+// Navigation: clickable dots at the bottom (no arrows, no counter) + touch swipe.
+// Pauses on hover; disables auto-rotation when the user prefers reduced motion.
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 type HeroSlide = {
   src: string;
@@ -86,11 +89,14 @@ const SLIDES: HeroSlide[] = [
 ];
 
 const ROTATE_MS = 5500;
+/** Minimum horizontal swipe distance (px) that triggers prev/next on touch devices. */
+const SWIPE_THRESHOLD_PX = 48;
 
 export function HeroCarousel({ onNavigate }: { onNavigate?: (id: string) => void }) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const reduceMotion = useRef(false);
+  const touchStartX = useRef<number | null>(null);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -102,7 +108,8 @@ export function HeroCarousel({ onNavigate }: { onNavigate?: (id: string) => void
   const goTo = useCallback((i: number) => setIndex(i), []);
 
   // Auto-rotation — restarting on every manual navigation (index in deps) so the
-  // timer feels fair: after clicking an arrow, the next auto-slide comes 5.5 s later.
+  // timer feels fair: after tapping a dot or swiping, the next auto-slide comes
+  // 5.5 s later.
   useEffect(() => {
     if (paused || reduceMotion.current) return;
     const id = setInterval(next, ROTATE_MS);
@@ -114,31 +121,47 @@ export function HeroCarousel({ onNavigate }: { onNavigate?: (id: string) => void
     <button
       type="button"
       onClick={() => onNavigate(slide.targetId as string)}
-      className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3.5 py-1.5 text-sm font-semibold text-white backdrop-blur transition-colors hover:bg-white hover:text-[#062B1D]"
+      className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-white backdrop-blur transition-colors hover:bg-white hover:text-[#062B1D] sm:px-3.5 sm:py-1.5 sm:text-sm"
     >
       {slide.cta}
-      <ArrowRight className="size-4" aria-hidden />
+      <ArrowRight className="size-3.5 sm:size-4" aria-hidden />
     </button>
   ) : (
     <Link
       href={slide.href}
-      className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3.5 py-1.5 text-sm font-semibold text-white backdrop-blur transition-colors hover:bg-white hover:text-[#062B1D]"
+      className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-white backdrop-blur transition-colors hover:bg-white hover:text-[#062B1D] sm:px-3.5 sm:py-1.5 sm:text-sm"
     >
       {slide.cta}
-      <ArrowRight className="size-4" aria-hidden />
+      <ArrowRight className="size-3.5 sm:size-4" aria-hidden />
     </Link>
   );
 
   return (
     <div
-      className="group relative w-full overflow-hidden rounded-2xl border bg-card shadow-xl ring-1 ring-black/5"
+      className="group relative w-full overflow-hidden rounded-none bg-card shadow-none ring-0 sm:rounded-2xl sm:border sm:shadow-xl sm:ring-1 sm:ring-black/5"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
+      onTouchStart={(e) => {
+        touchStartX.current = e.touches[0].clientX;
+        setPaused(true);
+      }}
+      onTouchEnd={(e) => {
+        const start = touchStartX.current;
+        touchStartX.current = null;
+        setPaused(false);
+        if (start === null) return;
+        const dx = e.changedTouches[0].clientX - start;
+        if (Math.abs(dx) >= SWIPE_THRESHOLD_PX) {
+          if (dx < 0) next();
+          else prev();
+        }
+      }}
       role="region"
       aria-label="Featured topics carousel"
       aria-roledescription="carousel"
     >
-      <div className="relative aspect-[16/9] w-full">
+      {/* Mobile: 4/3 full-bleed (bigger photos). Desktop: native 7/4, beside the headline. */}
+      <div className="relative aspect-[4/3] w-full sm:aspect-[7/4]">
         {SLIDES.map((s, i) => (
           // eslint-disable-next-line @next/next/no-img-element
           <img
@@ -154,52 +177,32 @@ export function HeroCarousel({ onNavigate }: { onNavigate?: (id: string) => void
         ))}
 
         {/* Caption + call-to-action for the CURRENT slide only */}
-        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent p-5 pt-16 text-white sm:p-6 sm:pt-20">
-          <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#7EE0B0]">
+        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent p-4 pt-12 pb-11 text-white sm:p-6 sm:pt-16 sm:pb-12">
+          <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#7EE0B0] sm:text-xs">
             {slide.kicker}
           </p>
           <div className="mt-1 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-            <p className="text-lg font-semibold sm:text-xl">{slide.caption}</p>
+            <p className="text-sm font-semibold sm:text-lg sm:text-xl">{slide.caption}</p>
             {slideCta}
           </div>
         </div>
 
-        {/* Arrows */}
-        <button
-          type="button"
-          onClick={prev}
-          aria-label="Previous slide"
-          className="absolute left-3 top-1/2 grid size-10 -translate-y-1/2 place-items-center rounded-full bg-black/35 text-white backdrop-blur transition hover:bg-black/60 md:opacity-60 md:group-hover:opacity-100"
-        >
-          <ChevronLeft className="size-5" aria-hidden />
-        </button>
-        <button
-          type="button"
-          onClick={next}
-          aria-label="Next slide"
-          className="absolute right-3 top-1/2 grid size-10 -translate-y-1/2 place-items-center rounded-full bg-black/35 text-white backdrop-blur transition hover:bg-black/60 md:opacity-60 md:group-hover:opacity-100"
-        >
-          <ChevronRight className="size-5" aria-hidden />
-        </button>
-
-        {/* Dots + counter */}
-        <div className="absolute right-4 top-4 flex items-center gap-2 rounded-full bg-black/45 px-3 py-1.5 backdrop-blur">
-          <div className="flex items-center gap-1.5">
-            {SLIDES.map((s, i) => (
-              <button
-                key={s.src}
-                type="button"
-                onClick={() => goTo(i)}
-                aria-label={`Show slide ${i + 1}: ${s.kicker}`}
-                className={`size-2 rounded-full transition-colors ${
-                  i === index ? "bg-[#FFB900]" : "bg-white/45 hover:bg-white/80"
-                }`}
-              />
-            ))}
-          </div>
-          <span className="text-xs font-semibold tabular-nums text-white">
-            {index + 1} / {SLIDES.length}
-          </span>
+        {/* Clickable dots — bottom center, no arrows, no numeric counter */}
+        <div className="absolute inset-x-0 bottom-2.5 z-10 flex items-center justify-center gap-2 sm:bottom-3">
+          {SLIDES.map((s, i) => (
+            <button
+              key={s.src}
+              type="button"
+              onClick={() => goTo(i)}
+              aria-label={`Show slide ${i + 1}: ${s.kicker}`}
+              aria-current={i === index ? "true" : undefined}
+              className={`rounded-full transition-all duration-200 ${
+                i === index
+                  ? "h-2.5 w-2.5 bg-[#FFB900]"
+                  : "size-2 bg-white/45 hover:bg-white/80"
+              }`}
+            />
+          ))}
         </div>
       </div>
     </div>
