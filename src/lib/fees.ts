@@ -8,7 +8,19 @@
  * The UI always shows a disclaimer and links to the live Wise quote.
  */
 
-export type CorridorId = "usd-eur" | "eur-usd" | "usd-gbp" | "gbp-usd" | "eur-gbp";
+export type CorridorId =
+  | "usd-eur"
+  | "eur-usd"
+  | "usd-gbp"
+  | "gbp-usd"
+  | "eur-gbp"
+  | "usd-php"
+  | "usd-inr"
+  | "eur-mad"
+  | "usd-mxn"
+  | "gbp-inr"
+  | "gbp-php"
+  | "eur-inr";
 
 export type Corridor = {
   id: CorridorId;
@@ -81,6 +93,85 @@ export const CORRIDORS: Corridor[] = [
     bankWireFee: 18,
     bankFxMargin: 0.018,
     intermediaryFee: 10,
+  },
+  // Remittance corridors — same conservative model, tuned to typical
+  // published pricing on high-volume family-remittance routes.
+  {
+    id: "usd-php",
+    label: "USD → PHP (US to Philippines)",
+    from: "USD",
+    to: "PHP",
+    wiseFixed: 0.9,
+    wisePct: 0.005,
+    bankWireFee: 25,
+    bankFxMargin: 0.02,
+    intermediaryFee: 12,
+  },
+  {
+    id: "usd-inr",
+    label: "USD → INR (US to India)",
+    from: "USD",
+    to: "INR",
+    wiseFixed: 1.1,
+    wisePct: 0.005,
+    bankWireFee: 25,
+    bankFxMargin: 0.02,
+    intermediaryFee: 12,
+  },
+  {
+    id: "eur-mad",
+    label: "EUR → MAD (Europe to Morocco)",
+    from: "EUR",
+    to: "MAD",
+    wiseFixed: 1.0,
+    wisePct: 0.005,
+    bankWireFee: 18,
+    bankFxMargin: 0.02,
+    intermediaryFee: 12,
+  },
+  {
+    id: "usd-mxn",
+    label: "USD → MXN (US to Mexico)",
+    from: "USD",
+    to: "MXN",
+    wiseFixed: 0.8,
+    wisePct: 0.0045,
+    bankWireFee: 25,
+    bankFxMargin: 0.02,
+    intermediaryFee: 12,
+  },
+  {
+    id: "gbp-inr",
+    label: "GBP → INR (UK to India)",
+    from: "GBP",
+    to: "INR",
+    wiseFixed: 1.0,
+    wisePct: 0.005,
+    bankWireFee: 20,
+    bankFxMargin: 0.02,
+    intermediaryFee: 10,
+  },
+  {
+    id: "gbp-php",
+    label: "GBP → PHP (UK to Philippines)",
+    from: "GBP",
+    to: "PHP",
+    wiseFixed: 0.9,
+    wisePct: 0.005,
+    bankWireFee: 20,
+    bankFxMargin: 0.02,
+    intermediaryFee: 10,
+  },
+  {
+    id: "eur-inr",
+    label: "EUR → INR (Europe to India)",
+    from: "EUR",
+    to: "INR",
+    wiseFixed: 1.0,
+    wisePct: 0.005,
+    bankWireFee: 20,
+    bankFxMargin: 0.02,
+    intermediaryFee: 12,
   },
 ];
 

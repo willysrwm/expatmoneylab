@@ -8,8 +8,10 @@ export type ArticleBlock =
   | { type: "h3"; text: string }
   | { type: "list"; items: string[] }
   | { type: "table"; head: string[]; rows: string[][] }
-  | { type: "cta"; partnerId: string; heading: string; text: string; buttonLabel: string }
+  | { type: "cta"; partnerId: string; heading: string; text: string; buttonLabel: string; visual?: string }
   | { type: "tip"; text: string }
+  | { type: "calculator" }
+  | { type: "image"; src: string; alt: string; caption?: string }
   | { type: "faq"; items: { q: string; a: string }[] };
 
 export type Article = {
@@ -93,6 +95,7 @@ export const ARTICLES: Article[] = [
       {
         type: "cta",
         partnerId: "wise",
+        visual: "/images/wise/globe-web.png",
         heading: "Our pick for the first-week account",
         text: "Wise lets you hold and convert USD and 40+ currencies at the mid-market rate, with fees shown upfront.",
         buttonLabel: "Check Wise eligibility",
@@ -221,11 +224,13 @@ export const ARTICLES: Article[] = [
       },
       {
         type: "p",
-        text: "Assumptions for this estimate: a typical bank wire ($25 fee, a 2% exchange-rate margin, up to $15 in correspondent charges) versus Wise priced as its small fixed fee plus roughly 0.45% on a major corridor such as USD to EUR. Exact figures vary by corridor and payment method — always check the live quote before sending. On a single $5,000 transfer the traditional route costs about five times more, and a family sending one transfer a month loses a new phone every year without ever seeing a fee on a statement. Use our calculator above to run your own amount and corridor: the headline is free, and the full breakdown unlocks with the free newsletter.",
+        text: "Assumptions for this estimate: a typical bank wire ($25 fee, a 2% exchange-rate margin, up to $15 in correspondent charges) versus Wise priced as its small fixed fee plus roughly 0.45% on a major corridor such as USD to EUR. Exact figures vary by corridor and payment method — always check the live quote before sending. On a single $5,000 transfer the traditional route costs about five times more, and a family sending one transfer a month loses a new phone every year without ever seeing a fee on a statement. Use the calculator below to run your own amount and corridor: the headline is free, and the full breakdown unlocks with the free newsletter.",
       },
+      { type: "calculator" },
       {
         type: "cta",
         partnerId: "wise",
+        visual: "/images/wise/globe-web.png",
         heading: "See your real quote before sending",
         text: "Wise shows the exact fee and the guaranteed mid-market rate before you confirm any transfer — no estimate games.",
         buttonLabel: "Get a live quote on Wise",
@@ -429,6 +434,7 @@ export const ARTICLES: Article[] = [
       {
         type: "cta",
         partnerId: "wise",
+        visual: "/images/wise/globe-web.png",
         heading: "Open your landing account before you fly",
         text: "Wise lets you hold and convert 40+ currencies at the mid-market rate, with the fee shown before you confirm anything.",
         buttonLabel: "Check Wise eligibility",
@@ -442,6 +448,12 @@ export const ARTICLES: Article[] = [
           "Pay your first deposits: rent holds, tuition, agency fees.",
           "Order the physical card to your verified address, or pay with the digital card immediately.",
         ],
+      },
+      {
+        type: "image",
+        src: "/images/wise/smoney-article-review.png",
+        alt: "The Wise debit card — explanation page from wise.com",
+        caption: "The Wise debit card ships with the multi-currency account. Screenshot: wise.com.",
       },
       { type: "h2", text: "Limits, timing and honest caveats" },
       {
@@ -532,7 +544,8 @@ export const ARTICLES: Article[] = [
       },
       {
         type: "cta",
-        partnerId: "wise",
+        partnerId: "wise-gbp",
+        visual: "/images/wise/globe-web.png",
         heading: "Arrive with working money",
         text: "Hold and convert GBP alongside 40+ currencies at the mid-market rate, with fees shown upfront.",
         buttonLabel: "Check Wise eligibility",
@@ -741,11 +754,13 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "send-money-home-low-fees-any-country",
-    title: "Send Money Home Without Losing 10%: The Global Remittance Guide",
+    title: "Cheapest Way to Send Money Home: Real Costs by Corridor (2026)",
     metaDescription:
-      "The global average remittance cost has hovered around 6% for years. Here is exactly where transfer fees hide, corridor by corridor, and how to keep more of every paycheck.",
+      "What is the cheapest way to send money home? Real costs on four major corridors, the three fee layers, and how to keep 2–4% more of every paycheck.",
     targetKeyword: "cheapest way to send money home",
     secondaryKeywords: [
+      "send money home low fees",
+      "cheap international money transfer",
       "international money transfer fees",
       "remittance fees by country",
       "send money abroad low fees",
@@ -757,7 +772,11 @@ export const ARTICLES: Article[] = [
     blocks: [
       {
         type: "p",
-        text: "You worked the whole month, the money finally arrives — and by the time it reaches your family, somewhere between 4% and 10% of it has evaporated. The global remittance market moves hundreds of billions every year, and the World Bank has tracked a global average cost stuck around 6% for years. On a $300 transfer, that is a phone bill plus groceries — gone. This guide explains exactly where that money goes, corridor by corridor, and how to get it back.",
+        text: "The cheapest way to send money home is almost never your bank: on a typical $300 remittance, a multi-currency provider such as Wise charges a small fixed fee plus roughly 0.5% and uses the real mid-market rate, while a bank wire stacks a $25–45 fee, a hidden 2% margin and intermediary deductions. Real corridor examples below.",
+      },
+      {
+        type: "p",
+        text: "This matters because remittance fees are a silent tax: the World Bank has tracked a global average cost stuck around 6% for years, and on a $300 transfer that is a phone bill plus groceries — gone. Here is exactly where that money goes, corridor by corridor, and how to get it back.",
       },
       { type: "h2", text: "Where the money actually goes" },
       {
@@ -802,9 +821,30 @@ export const ARTICLES: Article[] = [
         type: "p",
         text: "For currencies with capital controls or low liquidity, options shrink. There, priorities change: confirm the recipient can actually receive the money (some platforms do not deliver to local banks), check whether a mobile-wallet payout is supported, and be extra careful with informal channels — \"cheap\" is not worth the risk when there is no recourse if something goes wrong.",
       },
+      { type: "h2", text: "Real examples: what a $300 transfer costs on four major corridors" },
+      {
+        type: "p",
+        text: "Illustrative totals for a $300 (or £250 / €280) transfer, built from typical published pricing ranges for each corridor — always confirm with a live quote for your exact pair and amount:",
+      },
+      {
+        type: "table",
+        head: ["Corridor", "Bank wire (SWIFT)", "Cash agent", "Wise-style provider"],
+        rows: [
+          ["US → Philippines", "$30–45", "$9–30 (3–10%)", "≈ $2–4"],
+          ["UK → India", "£25–40", "£8–20 (3–8%)", "≈ £2–3"],
+          ["EU → Morocco", "€24–40", "€8–25 (3–9%)", "≈ €2–4"],
+          ["US → Mexico", "$30–45", "$9–18 (3–6%)", "≈ $2–3"],
+        ],
+      },
+      {
+        type: "p",
+        text: "On a $300 monthly remittance, the spread between the most expensive and the cheapest option is typically $25–40 per transfer — $300–480 a year, enough to fund a flight home. Use the calculator below to run your own amount and corridor: the headline is free, and the full breakdown unlocks with the free newsletter.",
+      },
+      { type: "calculator" },
       {
         type: "cta",
         partnerId: "wise",
+        visual: "/images/wise/globe-web.png",
         heading: "The transparent option we use ourselves",
         text: "Wise shows the exact fee and uses the real mid-market rate before you confirm — on many corridors it is the cheapest or second-cheapest option, and the price you see is the price you pay.",
         buttonLabel: "Check the rate for your corridor",
@@ -848,6 +888,14 @@ export const ARTICLES: Article[] = [
             q: "Are there limits on how much I can send?",
             a: "Yes, but they are usually generous for verified accounts: identity verification unlocks higher limits, and large transfers are perfectly normal. Expect extra questions about the source of funds on very large amounts — that is anti-fraud regulation, not hostility.",
           },
+          {
+            q: "What is the cheapest way to send money home?",
+            a: "For most corridors: a multi-currency provider that pays out to local banks or mobile wallets at the mid-market rate with a small transparent fee — not a bank wire, and not a storefront cash agent for routine monthly transfers. Compare two or three providers on your exact corridor, and batch smaller transfers into larger, less frequent ones to dilute fixed fees.",
+          },
+          {
+            q: "How do I avoid hidden fees when sending money abroad?",
+            a: "Check all three cost layers, not just the advertised fee: the fixed fee, the exchange-rate margin (compare the rate you are offered against the mid-market rate on Google), and receiving-side charges. The number that matters is how much your recipient actually receives — compare that, and send on weekdays to avoid weekend markups.",
+          },
         ],
       },
     ],
@@ -888,6 +936,7 @@ export const ARTICLES: Article[] = [
       {
         type: "cta",
         partnerId: "wise",
+        visual: "/images/wise/globe-web.png",
         heading: "The receiving layer we recommend",
         text: "Wise gives you local account details in multiple currencies and converts at the mid-market rate with the fee shown upfront — built for people paid across borders.",
         buttonLabel: "Open a Wise account",
@@ -965,19 +1014,26 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "get-paid-remote-work-anywhere",
-    title: "Getting Paid From Abroad: How Remote Workers and Freelancers Receive International Payments",
+    title: "How to Receive International Payments as a Freelancer (2026)",
     metaDescription:
-      "Clients in the US, UK or EU, and you somewhere else? Compare SWIFT wires, platforms and multi-currency account details — and keep 2–4% of every invoice instead of losing it.",
+      "How to receive international payments as a freelancer without losing 2–4% — local account details for USD, EUR and GBP clients, compared to SWIFT wires.",
     targetKeyword: "how to receive international payments as a freelancer",
     secondaryKeywords: [
       "get paid in usd as a freelancer abroad",
       "wise account details for clients",
       "receive money from foreign clients",
+      "how to get paid from abroad",
+      "get paid in usd while living abroad",
+      "receive international payments without fees",
     ],
     category: "Freelance income",
     readMinutes: 8,
     updated: "December 2026",
     blocks: [
+      {
+        type: "p",
+        text: "The fastest way to receive international payments as a freelancer is a multi-currency account with local account details: your US client pays a domestic transfer into your USD account number, your EU client into your IBAN — and you convert at the mid-market rate with a small transparent fee, instead of losing $15–50 in wire fees plus a hidden 2% margin on every invoice.",
+      },
       {
         type: "p",
         text: "The contract is signed, the invoice sent, and then reality: the client in New York pays $2,000, and $60 disappears in wire fees, correspondent charges and a bad exchange rate before the money reaches you. Getting paid internationally is a solved problem — most freelancers just have not been shown the solved version. Here are the four rails, honestly compared, and the setup that keeps 2–4% more of every invoice.",
@@ -999,8 +1055,14 @@ export const ARTICLES: Article[] = [
         text: "Open a multi-currency account and request local account details in your clients' currencies. With Wise, that means a US account number and ACH routing number for American clients, an IBAN for European ones, a UK sort code for British ones. You then invoice those clients exactly like a local vendor: they make a domestic transfer (free or nearly), and the money arrives in your multi-currency balance. You convert to your home currency when the rate and your needs align — not at invoice time, when the provider picks the rate for you.",
       },
       {
+        type: "p",
+        text: "Run the math on a real invoice below: choose the route your client pays from, enter the invoice amount, and see what a traditional bank wire quietly deducts versus a transparent provider — the headline result is free, and the full fee-by-fee breakdown unlocks with the free newsletter.",
+      },
+      { type: "calculator" },
+      {
         type: "cta",
         partnerId: "wise",
+        visual: "/images/wise/globe-web.png",
         heading: "Receive like a local in multiple currencies",
         text: "Wise account details let clients pay you with a simple local transfer in USD, EUR, GBP and more — you keep the mid-market rate and see every fee upfront.",
         buttonLabel: "Get your account details",
@@ -1048,6 +1110,14 @@ export const ARTICLES: Article[] = [
           {
             q: "How do I prove my income for visas or loans?",
             a: "Keep a paper trail: contracts, invoices, and account statements showing the deposits. Multi-currency accounts generate proper statements; ask support for them. Consistency (same name on contracts and account) matters more than the amount.",
+          },
+          {
+            q: "How do I receive international payments as a freelancer?",
+            a: "Set up local account details in your client's currency — a US account number and routing number for American clients, an IBAN for European ones, a UK sort code for British ones. Invoice in the client's currency, let them pay you with a domestic transfer, and convert to your home currency when the rate suits you. That one setup typically keeps 2–4% more of every invoice than accepting a SWIFT wire.",
+          },
+          {
+            q: "How can I get paid in USD while living abroad?",
+            a: "Open a multi-currency account that issues USD account details, share those details with your US clients, and they pay you exactly like a local vendor. The dollars sit in your balance until you decide to convert — no forced conversion at the provider's rate on arrival day, and no US bank account required.",
           },
         ],
       },

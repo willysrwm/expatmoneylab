@@ -15,9 +15,10 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { ARTICLES, type Article, type ArticleBlock } from "@/lib/data/articles";
-import { FTC_DISCLOSURE, NO_ADVICE_NOTICE } from "@/lib/data/affiliates";
+import { FTC_DISCLOSURE, NO_ADVICE_NOTICE, PARTNERS } from "@/lib/data/affiliates";
 import { SITE } from "@/lib/data/site";
 import { AffiliateButton } from "./affiliate-button";
+import { GuideCalculator } from "./guide-calculator";
 
 export function Block({ block }: { block: ArticleBlock }) {
   switch (block.type) {
@@ -65,7 +66,32 @@ export function Block({ block }: { block: ArticleBlock }) {
           </table>
         </div>
       );
-    case "cta":
+    case "cta": {
+      const partnerName = PARTNERS[block.partnerId]?.name ?? block.partnerId;
+      if (block.visual) {
+        return (
+          <Card className="my-6 border-primary/30 bg-primary/5">
+            <div className="flex flex-col items-center gap-5 p-6 sm:flex-row sm:items-center">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={block.visual}
+                alt={`${partnerName} — official illustration`}
+                width={80}
+                height={80}
+                className="size-20 shrink-0 object-contain"
+                loading="lazy"
+              />
+              <div className="min-w-0 flex-1">
+                <p className="text-base font-semibold tracking-tight">{block.heading}</p>
+                <p className="mt-1 text-sm leading-6 text-muted-foreground">{block.text}</p>
+                <div className="mt-3">
+                  <AffiliateButton partnerId={block.partnerId} label={block.buttonLabel} />
+                </div>
+              </div>
+            </div>
+          </Card>
+        );
+      }
       return (
         <Card className="my-6 border-primary/30 bg-primary/5">
           <CardHeader className="pb-2">
@@ -77,11 +103,31 @@ export function Block({ block }: { block: ArticleBlock }) {
           </CardContent>
         </Card>
       );
+    }
     case "tip":
       return (
         <div className="my-4 rounded-lg border-l-4 border-primary bg-primary/10 p-4 text-[15px] leading-7">
           {block.text}
         </div>
+      );
+    case "calculator":
+      return <GuideCalculator />;
+    case "image":
+      return (
+        <figure className="my-6">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={block.src}
+            alt={block.alt}
+            className="w-full rounded-lg border"
+            loading="lazy"
+          />
+          {block.caption && (
+            <figcaption className="mt-2 text-xs leading-5 text-muted-foreground">
+              {block.caption}
+            </figcaption>
+          )}
+        </figure>
       );
     case "faq":
       return (
@@ -108,7 +154,7 @@ export function ArticleView({ article, related = [] }: ArticleViewProps) {
   return (
     <article className="mx-auto max-w-3xl px-4 pb-10 pt-6">
       <Button asChild variant="ghost" size="sm" className="mb-6 -ml-2 text-muted-foreground">
-        <Link href="/#guides">
+        <Link href="/guides">
           <ArrowLeft className="mr-1 size-4" aria-hidden />
           All guides
         </Link>
@@ -211,7 +257,10 @@ export function GuidesSection() {
         </div>
 
         <p className="mt-6 text-center text-sm text-muted-foreground">
-          New guides are published monthly — subscribers vote on the next topics in the newsletter.
+          New guides are published monthly — subscribers vote on the next topics in the newsletter.{" "}
+          <Link href="/money-stack" className="font-medium text-primary underline underline-offset-4">
+            Settling into a specific country? Read your Money Stack.
+          </Link>
         </p>
       </div>
     </section>

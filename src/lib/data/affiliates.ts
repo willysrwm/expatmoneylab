@@ -23,8 +23,35 @@ export const PARTNERS: Record<string, Partner> = {
     id: "wise",
     name: "Wise",
     officialUrl: "https://wise.com",
-    // TODO: replace YOUR_WISE_ID after joining the Wise Partner/affiliate program
-    affiliateUrl: "https://wise.com/?ref=YOUR_WISE_ID",
+    // LIVE: Wise USD campaign on Partnerize — camref 1100l6B77e.
+    // Default entry: US/global pages, USD routes, Finder "other" destination.
+    affiliateUrl: "https://wise.prf.hn/click/camref:1100l6B77e",
+    category: "money-transfer",
+    highlight: "Multi-currency account, mid-market rate, transparent fees",
+  },
+  "wise-eur": {
+    id: "wise-eur",
+    name: "Wise",
+    officialUrl: "https://wise.com",
+    // LIVE: Wise EUR campaign on Partnerize — camref 1100l6B77f
+    // (tracking link created in Partnerize > Wise EUR > Tracking).
+    // Used by: the 5 eurozone Money Stack pages (Germany, France, Netherlands, Spain,
+    // Ireland), the calculators when the selected route starts from EUR, and the
+    // Finder when the destination is the Eurozone.
+    affiliateUrl: "https://wise.prf.hn/click/camref:1100l6B77f",
+    category: "money-transfer",
+    highlight: "Multi-currency account, mid-market rate, transparent fees",
+  },
+  "wise-gbp": {
+    id: "wise-gbp",
+    name: "Wise",
+    officialUrl: "https://wise.com",
+    // LIVE: Wise GBP campaign on Partnerize — camref 1100l6B775
+    // (tracking link created in Partnerize > Wise GBP > Tracking).
+    // Used by: the UK Money Stack page, the UK banking guide's Wise CTA, the
+    // calculators when the selected route starts from GBP, and the Finder when
+    // the destination is the UK.
+    affiliateUrl: "https://wise.prf.hn/click/camref:1100l6B775",
     category: "money-transfer",
     highlight: "Multi-currency account, mid-market rate, transparent fees",
   },
@@ -65,6 +92,22 @@ export const PARTNERS: Record<string, Partner> = {
     highlight: "Full US banking suite, no account fees, referral bonuses",
   },
 };
+
+/**
+ * Returns the Wise partner entry matching a currency context.
+ *
+ * Wise runs three separate Partnerize campaigns (USD / EUR / GBP payout) — the
+ * customer always lands on wise.com, but the commission is booked on the
+ * campaign whose tracking link was used. Use the currency the visitor is
+ * actually dealing in:
+ * - "EUR" → wise-eur (eurozone Money Stacks, EUR routes, Finder EU destination)
+ * - "GBP" → wise-gbp (UK Money Stack, UK guide, GBP routes, Finder UK destination)
+ * - anything else (default) → wise (USD campaign)
+ */
+export function wisePartnerForCurrency(currency?: string): Partner {
+  const id = currency === "EUR" ? "wise-eur" : currency === "GBP" ? "wise-gbp" : "wise";
+  return PARTNERS[id] ?? PARTNERS.wise;
+}
 
 export const FTC_DISCLOSURE =
   "Affiliate Disclosure: some links on this page are affiliate links. If you open an account through them, we may earn a commission at no extra cost to you. We only recommend services we have tested and would use ourselves. This does not influence our rankings or opinions.";

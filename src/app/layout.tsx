@@ -10,6 +10,31 @@ import { SITE } from "@/lib/data/site";
 // NEXT_PUBLIC_GA_MEASUREMENT_ID without touching the code again.
 const GA_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || "G-B4KXC1YLC3";
 
+// JSON-LD structured data — Organization + WebSite, present on every page.
+// Referenced by @id so Article/CollectionPage schemas on sub-pages can
+// point back to these entities without duplicating them.
+const globalJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${SITE.url}/#organization`,
+      name: SITE.name,
+      url: SITE.url,
+      logo: `${SITE.url}/logo.svg`,
+      description: SITE.description,
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE.url}/#website`,
+      name: SITE.name,
+      url: SITE.url,
+      publisher: { "@id": `${SITE.url}/#organization` },
+      inLanguage: "en",
+    },
+  ],
+};
+
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -21,6 +46,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  other: {
+  "impact-site-verification": "09e13fd2-1863-42cc-8c2f-6ffd81a0c115",
+},
   metadataBase: new URL(SITE.url),
   title: {
     default: `${SITE.name} — ${SITE.tagline}`,
@@ -72,6 +100,10 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased bg-background text-foreground`}
       >
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(globalJsonLd) }}
+        />
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
           {children}
           <Toaster />
