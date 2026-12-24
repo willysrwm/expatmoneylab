@@ -217,58 +217,6 @@ export function TrustSection() {
 }
 
 export function Footer({ onNavigate }: { onNavigate: (id: string) => void }) {
-  const year = new Date().getFullYear();
-  return (
-    <footer className="mt-auto border-t bg-background px-4 py-8 pb-[max(2rem,env(safe-area-inset-bottom))]">
-      <div className="mx-auto max-w-5xl">
-        <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
-          <div className="max-w-sm">
-            <div className="flex items-center gap-2">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/logo.svg" alt="" aria-hidden className="size-8 shrink-0" />
-              <p className="font-bold">{SITE.name}</p>
-            </div>
-            <p className="mt-1 text-sm text-muted-foreground">{SITE.tagline}.</p>
-            <p className="mt-2 text-xs leading-5 text-muted-foreground">
-              {FTC_DISCLOSURE}
-            </p>
-          </div>
-          <nav className="grid grid-cols-2 gap-x-10 gap-y-1.5 text-sm" aria-label="Footer navigation">
-            {SITE && NAV_LINKS.map((l) => (
-              <button
-                key={l.id}
-                onClick={() => onNavigate(l.id)}
-                className="text-left text-muted-foreground transition-colors hover:text-foreground"
-              >
-                {l.label}
-              </button>
-            ))}
-            <Link
-              href="/how-we-test"
-              className="text-left text-muted-foreground transition-colors hover:text-foreground"
-            >
-              Editorial policy
-            </Link>
-            <Link
-              href="/how-we-test"
-              className="text-left text-muted-foreground transition-colors hover:text-foreground"
-            >
-              Affiliate disclosure
-            </Link>
-            <a
-              href="/privacy"
-              className="text-left text-muted-foreground transition-colors hover:text-foreground"
-            >
-              Privacy Policy
-            </a>
-          </nav>
-        </div>
-        <Separator className="my-5" />
-        <p className="text-center text-xs text-muted-foreground">
-          © {year} {SITE.name}. Independent publisher — not a bank, broker or financial adviser.
-          Content is for information only.
-        </p>
-      </div>
-    </footer>
-  );
+  // Bi-color footer shared by every page — see ./site-footer.tsx
+  return <SiteFooter onNavigate={onNavigate} />;
 }
