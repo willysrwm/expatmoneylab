@@ -2,11 +2,13 @@
 
 // FILE LOCATION: src/components/site/site-footer.tsx
 // Bi-color site-wide footer, used by the homepage AND every other page.
-// Block 1 — deep forest green: brand column (logo, tagline, trust line, legal),
-//           three link columns, decorative globe watermark echoing the logo.
+// Block 1 — deep forest green: brand column (logo, tagline, trust line, CTA)
+//           + three link columns, then a FULL-WIDTH legal strip (no dead space),
+//           decorative globe watermark echoing the logo.
 // Block 2 — bright emerald strip: copyright + no-advice line.
 // A thin yellow→emerald hairline sits on top of the whole footer.
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { SITE } from "@/lib/data/site";
 import { FTC_DISCLOSURE, NO_ADVICE_NOTICE } from "@/lib/data/affiliates";
 
@@ -82,6 +84,30 @@ function LinkColumn({
   );
 }
 
+const CTA_CLASS =
+  "mt-5 inline-flex h-10 items-center gap-2 rounded-md border border-[#7EE0B0]/50 bg-white/5 px-4 text-sm font-semibold text-[#7EE0B0] transition-colors hover:bg-white/10 hover:text-white";
+
+function StarterKitCta({ onNavigate }: { onNavigate?: (id: string) => void }) {
+  const label = (
+    <>
+      Get the free Starter Kit
+      <ArrowRight className="size-4" aria-hidden />
+    </>
+  );
+  if (onNavigate) {
+    return (
+      <button onClick={() => onNavigate("newsletter")} className={CTA_CLASS}>
+        {label}
+      </button>
+    );
+  }
+  return (
+    <Link href="/#newsletter" className={CTA_CLASS}>
+      {label}
+    </Link>
+  );
+}
+
 export function SiteFooter({ onNavigate }: { onNavigate?: (id: string) => void }) {
   const year = new Date().getFullYear();
   return (
@@ -135,9 +161,7 @@ export function SiteFooter({ onNavigate }: { onNavigate?: (id: string) => void }
                 <span aria-hidden className="inline-block size-2 shrink-0 rounded-full bg-[#FFB900]" />
                 Trusted by readers landing in the US, UK &amp; EU
               </p>
-              <p className="mt-4 text-xs leading-5 text-[#8FC7AC]">
-                {FTC_DISCLOSURE} {NO_ADVICE_NOTICE}
-              </p>
+              <StarterKitCta onNavigate={onNavigate} />
             </div>
 
             <LinkColumn title="Explore" links={EXPLORE_LINKS} onNavigate={onNavigate} />
@@ -145,6 +169,13 @@ export function SiteFooter({ onNavigate }: { onNavigate?: (id: string) => void }
             <div className="col-span-2 sm:col-span-1">
               <LinkColumn title="Legal" links={LEGAL_LINKS} />
             </div>
+          </div>
+
+          {/* Full-width legal strip — fills the space below the columns */}
+          <div className="mt-10 border-t border-white/10 pt-5">
+            <p className="text-xs leading-5 text-[#8FC7AC]">
+              {FTC_DISCLOSURE} {NO_ADVICE_NOTICE}
+            </p>
           </div>
         </div>
       </div>
