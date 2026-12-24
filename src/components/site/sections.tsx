@@ -27,24 +27,34 @@ import { SiteFooter } from "./site-footer";
 
 export function Hero({ onNavigate }: { onNavigate: (id: string) => void }) {
   return (
-    <section id="home" className="scroll-mt-20 border-b bg-gradient-to-b from-primary/10 via-primary/5 to-background px-4 py-14 sm:py-20">
-      <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[1.05fr_1fr]">
-        <div className="text-center lg:text-left">
-          <Badge variant="outline" className="mb-4 max-w-full shrink whitespace-normal border-primary/40 bg-primary/10 text-primary">
+    <section
+      id="home"
+      className="relative scroll-mt-20 overflow-hidden border-b bg-gradient-to-b from-primary/10 via-primary/5 to-background px-4 pb-14 pt-12 sm:pb-16 sm:pt-16"
+    >
+      {/* Decorative brand glows (echo of the footer) */}
+      <div aria-hidden className="pointer-events-none absolute inset-0">
+        <div className="absolute inset-0 bg-[radial-gradient(45%_60%_at_12%_0%,rgba(0,174,120,0.14),transparent_60%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(40%_55%_at_88%_18%,rgba(255,185,0,0.10),transparent_60%)]" />
+      </div>
+
+      <div className="relative mx-auto max-w-6xl">
+        {/* Headline block — centered */}
+        <div className="mx-auto max-w-3xl text-center">
+          <Badge variant="outline" className="max-w-full whitespace-normal border-primary/40 bg-primary/10 text-primary">
             <Globe2 className="mr-1 size-3" aria-hidden />
             For expats, students &amp; remote workers — anywhere in the world
           </Badge>
-          <h1 className="text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
+          <h1 className="mt-4 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
             Set up your money life abroad,{" "}
             <span className="text-primary">without the trial and error</span>
           </h1>
-          <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg lg:mx-0">
+          <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
             Clear, tested guides for people starting from zero — whether you are settling in the US,
             the UK, the EU or anywhere else: open a bank account with no credit history, stop
             overpaying on international transfers, and choose your first broker confidently. Every
             recommendation is checked against official provider documentation.
           </p>
-          <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row lg:justify-start">
+          <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Button size="lg" className="h-12 px-6 text-base" onClick={() => onNavigate("calculator")}>
               <Send className="mr-2 size-4" aria-hidden />
               Check my transfer fees
@@ -54,7 +64,7 @@ export function Hero({ onNavigate }: { onNavigate: (id: string) => void }) {
               Read the guides
             </Button>
           </div>
-          <ul className="mx-auto mt-8 flex max-w-xl flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-muted-foreground lg:justify-start">
+          <ul className="mx-auto mt-6 flex max-w-xl flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-muted-foreground">
             {["100% free content", "Tested method, published openly", "No hidden promotions"].map((item) => (
               <li key={item} className="flex items-center gap-1.5">
                 <CheckCircle2 className="size-4 text-primary" aria-hidden />
@@ -63,8 +73,10 @@ export function Hero({ onNavigate }: { onNavigate: (id: string) => void }) {
             ))}
           </ul>
         </div>
-        <div className="mx-auto w-full max-w-xl lg:max-w-none">
-          <HeroCarousel />
+
+        {/* Full-width featured carousel — bigger, 7 rotating slides */}
+        <div className="mt-10 sm:mt-12">
+          <HeroCarousel onNavigate={onNavigate} />
         </div>
       </div>
     </section>
