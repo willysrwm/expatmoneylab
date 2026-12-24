@@ -6,8 +6,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SITE } from "@/lib/data/site";
-import { FTC_DISCLOSURE, NO_ADVICE_NOTICE } from "@/lib/data/affiliates";
 import { FinderQuiz } from "@/components/site/finder";
+import { SiteFooter } from "@/components/site/site-footer";
 
 const FINDER_TITLE = "Expat Money Finder — Your Money Setup in 60 Seconds";
 const FINDER_DESCRIPTION =
@@ -124,19 +124,7 @@ export default function FinderPage() {
         </section>
       </main>
 
-      <footer className="border-t border-border/60 px-4 py-8">
-        <div className="mx-auto max-w-3xl text-center text-xs leading-relaxed text-muted-foreground">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logo.svg" alt="" aria-hidden className="mx-auto mb-3 size-8" />
-          <p>{FTC_DISCLOSURE} {NO_ADVICE_NOTICE}</p>
-          <p className="mt-2">
-            © {SITE.foundedYear} {SITE.name} · Independent guides for people starting their money life abroad. ·{" "}
-            <Link href="/privacy" className="underline underline-offset-2 hover:text-foreground">
-              Privacy Policy
-            </Link>
-          </p>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }
