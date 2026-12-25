@@ -30,8 +30,10 @@ const EXPLORE_LINKS: FooterLinkDef[] = [
 
 const COMPANY_LINKS: FooterLinkDef[] = [
   { label: "How we test", href: "/how-we-test" },
+  // The big green "Get the free Starter Kit" CTA (next to the brand) and this
+  // Newsletter link are the only kit entry points — both go through the email
+  // signup, never a direct file download (PDF offered after subscribing).
   { label: "Newsletter", href: "/#newsletter", sectionId: "newsletter" },
-  { label: "Free Starter Kit (PDF)", href: "/Expat_Money_Starter_Kit.pdf" },
 ];
 
 const LEGAL_LINKS: FooterLinkDef[] = [
