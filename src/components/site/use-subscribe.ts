@@ -2,11 +2,10 @@
 
 import { useCallback, useState } from "react";
 
-// Optional real email capture: create a free form at formspree.com, then set
-// NEXT_PUBLIC_FORMSPREE_ENDPOINT in Vercel (Project -> Settings -> Environment
-// Variables) to your form URL (https://formspree.io/f/XXXX). Until then the
-// demo API records emails temporarily (Vercel storage is ephemeral).
-const FORMSPREE_ENDPOINT = process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT;
+// All email captures on the site (newsletter section, calculators, money
+// finder) go through /api/subscribe. The server stores each lead in every
+// provider configured via Vercel environment variables (Brevo contacts,
+// Vercel Blob, generic webhook) and always logs it as a backup.
 
 export type SubscribeResult = {
   ok: boolean;
@@ -18,20 +17,14 @@ export function useSubscribe() {
   const [loading, setLoading] = useState(false);
 
   const subscribe = useCallback(
-    async (email: string, source: string): Promise<SubscribeResult> => {
+    async (email: string, source: string, website = ""): Promise<SubscribeResult> => {
       setLoading(true);
       try {
-        const res = FORMSPREE_ENDPOINT
-          ? await fetch(FORMSPREE_ENDPOINT, {
-              method: "POST",
-              headers: { Accept: "application/json", "Content-Type": "application/json" },
-              body: JSON.stringify({ email, source }),
-            })
-          : await fetch("/api/subscribe", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ email, source }),
-            });
+        const res = await fetch("/api/subscribe", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, source, website }),
+        });
         const data = await res.json().catch(() => ({}));
         if (!res.ok || (data && data.ok === false)) {
           return { ok: false, error: data?.error ?? "Please try again in a moment." };

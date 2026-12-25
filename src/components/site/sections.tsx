@@ -4,7 +4,9 @@
 // TrustSection is still defined and exported from THIS file, but it renders on its own
 // page /how-we-test (src/app/how-we-test/page.tsx) — the homepage stays spacious.
 
+import Link from "next/link";
 import {
+  ArrowRight,
   BookOpen,
   Building2,
   CheckCircle2,
@@ -101,14 +103,28 @@ export function Hero({ onNavigate }: { onNavigate: (id: string) => void }) {
   );
 }
 
-const PILLARS = [
+// Every listed item links to its matching explainer text, so visitors can go
+// straight from the pillar overview to the corresponding guide.
+const PILLARS: {
+  icon: typeof Building2;
+  title: string;
+  period: string;
+  description: string;
+  items: { label: string; href: string }[];
+  cta: { label: string; href: string };
+}[] = [
   {
     icon: Building2,
     title: "Neo-banking",
     period: "Guides live now",
     description:
       "Wise, Revolut and newcomer-friendly accounts: who accepts you without credit history, what documents you need, and in what order to apply.",
-    items: ["No-credit-history accounts", "Multi-currency setups", "Cards & everyday spending"],
+    items: [
+      { label: "No-credit-history accounts", href: "/guides/us-bank-account-new-arrivals-no-credit-history" },
+      { label: "Multi-currency setups", href: "/guides/multi-currency-account-digital-nomads" },
+      { label: "Cards & everyday spending", href: "/guides/revolut-without-credit-history-newcomer-guide" },
+    ],
+    cta: { label: "All banking guides", href: "/guides" },
   },
   {
     icon: Landmark,
@@ -116,7 +132,12 @@ const PILLARS = [
     period: "Calculator + global guide",
     description:
       "The real cost of moving money between countries — wire fees, FX margins, correspondent charges — and the transparent alternative.",
-    items: ["Fee calculator", "Bank vs Wise comparisons", "Global remittances guide"],
+    items: [
+      { label: "Fee calculator", href: "/#calculator" },
+      { label: "Bank vs Wise comparisons", href: "/guides/wise-vs-traditional-bank-transfer-fees" },
+      { label: "Global remittances guide", href: "/guides/send-money-home-low-fees-any-country" },
+    ],
+    cta: { label: "Open the fee calculator", href: "/#calculator" },
   },
   {
     icon: TrendingUp,
@@ -124,7 +145,12 @@ const PILLARS = [
     period: "Guide live now",
     description:
       "Your first broker as a newcomer: eligibility, safety checks, and simple setups — no day-trading fantasies, just the boring path that works.",
-    items: ["Broker eligibility guides", "First portfolio basics", "Safety & regulation checks"],
+    items: [
+      { label: "Broker eligibility guides", href: "/guides/start-investing-small-amounts-newcomer-broker" },
+      { label: "First portfolio basics", href: "/guides/start-investing-small-amounts-newcomer-broker" },
+      { label: "Safety & regulation checks", href: "/how-we-test" },
+    ],
+    cta: { label: "Read the investing guide", href: "/guides/start-investing-small-amounts-newcomer-broker" },
   },
 ];
 
@@ -157,12 +183,34 @@ export function Pillars() {
                 <Separator className="my-4" />
                 <ul className="space-y-1.5">
                   {p.items.map((item) => (
-                    <li key={item} className="flex items-center gap-2 text-sm text-muted-foreground">
-                      <PiggyBank className="size-3.5 text-primary" aria-hidden />
-                      {item}
+                    <li key={item.label}>
+                      <Link
+                        href={item.href}
+                        className="group flex items-center gap-2 rounded-md text-sm text-muted-foreground transition-colors hover:text-foreground"
+                      >
+                        <PiggyBank
+                          className="size-3.5 shrink-0 text-primary transition-transform duration-200 group-hover:scale-110"
+                          aria-hidden
+                        />
+                        <span className="underline-offset-4 group-hover:underline">{item.label}</span>
+                        <ArrowRight
+                          className="ml-auto size-3.5 -translate-x-1 text-primary opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100"
+                          aria-hidden
+                        />
+                      </Link>
                     </li>
                   ))}
                 </ul>
+                <Link
+                  href={p.cta.href}
+                  className="group mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary transition-colors hover:text-primary/80"
+                >
+                  {p.cta.label}
+                  <ArrowRight
+                    className="size-4 transition-transform duration-200 group-hover:translate-x-1"
+                    aria-hidden
+                  />
+                </Link>
               </Card>
             </Reveal>
           ))}

@@ -11,6 +11,7 @@ import { Reveal } from "./reveal";
 export function NewsletterSection() {
   const { subscribe, loading } = useSubscribe();
   const [email, setEmail] = useState("");
+  const [website, setWebsite] = useState(""); // honeypot — hidden from humans
   const [done, setDone] = useState(false);
 
   const trackDownload = () => {
@@ -22,7 +23,7 @@ export function NewsletterSection() {
 
   const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (await subscribe(email, "newsletter-section")) setDone(true);
+    if (await subscribe(email, "newsletter-section", website)) setDone(true);
   };
 
   return (
@@ -71,6 +72,19 @@ export function NewsletterSection() {
                   onChange={(e) => setEmail(e.target.value)}
                   className="h-11 flex-1"
                 />
+                {/* Honeypot: invisible to humans, bots tend to fill every input. */}
+                <div aria-hidden="true" className="hidden">
+                  <label htmlFor="newsletter-website">Website</label>
+                  <input
+                    id="newsletter-website"
+                    type="text"
+                    name="website"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={website}
+                    onChange={(e) => setWebsite(e.target.value)}
+                  />
+                </div>
                 <Button type="submit" disabled={loading} className="h-11">
                   {loading ? <Loader2 className="size-4 animate-spin" aria-hidden /> : "Get the free kit"}
                 </Button>
@@ -78,6 +92,8 @@ export function NewsletterSection() {
             )}
             <p className="mt-3 text-center text-xs text-muted-foreground">
               Join readers who landed in the US, UK and EU and set up their money in the right order.
+              By subscribing you agree to receive our monthly email — your address is stored
+              securely, never sold or shared, and you can unsubscribe anytime.
             </p>
           </CardContent>
         </Card>
