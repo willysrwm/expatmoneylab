@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { put } from "@vercel/blob";
+import { head, put } from "@vercel/blob";
 import { db } from "@/lib/db";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -75,6 +75,15 @@ async function storeBlob(email: string, source: string): Promise<StoreResult> {
       .map((b) => b.toString(16).padStart(2, "0"))
       .join("");
     const payload = JSON.stringify({ email, source, createdAt: new Date().toISOString() }, null, 2);
+    // The store rejects overwriting an existing pathname, so check first: if the
+    // address is already saved we are done (Brevo keeps its profile up to date
+    // via updateEnabled); only genuinely new addresses are written.
+    try {
+      await head(`leads/${hash}.json`);
+      return { provider: "vercel-blob", ok: true, detail: "already-stored" };
+    } catch {
+      // not found → first signup for this address, write it now
+    }
     await put(`leads/${hash}.json`, payload, {
       access: "private",
       addRandomSuffix: false,
