@@ -10,6 +10,8 @@ import { SiteFooter } from "@/components/site/site-footer";
 import { MONEY_STACKS } from "@/lib/data/money-stacks";
 import { FTC_DISCLOSURE, NO_ADVICE_NOTICE } from "@/lib/data/affiliates";
 import { SITE } from "@/lib/data/site";
+import { SiteHeader } from "@/components/site/header";
+import { Reveal } from "@/components/site/reveal";
 
 export const metadata: Metadata = {
   title: "The Expat Money Stack by Country (2026): Your Four-Layer Setup, Built Locally",
@@ -89,22 +91,11 @@ export default function MoneyStackHubPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(pageJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(listJsonLd) }} />
-
-      <header className="sticky top-0 z-50 border-b border-border/60 bg-background/85 backdrop-blur supports-[backdrop-filter]:bg-background/70">
-        <div className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-3 px-4">
-          <Link href="/" className="flex items-center gap-2 font-bold tracking-tight" aria-label={`${SITE.name} — home`}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/logo.svg" alt="" aria-hidden className="size-8 shrink-0" />
-            <span className="text-sm sm:text-base">{SITE.name}</span>
-          </Link>
-          <Link href="/guides" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
-            All guides
-          </Link>
-        </div>
-      </header>
+      <SiteHeader />
 
       <main className="flex-1">
         <article className="mx-auto max-w-3xl px-4 pb-10 pt-6">
+          <Reveal>
           <Badge variant="secondary" className="mb-3">
             Money Stacks · 7 countries · Updated December 2026
           </Badge>
@@ -114,6 +105,7 @@ export default function MoneyStackHubPage() {
           <p className="mt-2 text-xs text-muted-foreground">
             By {SITE.author} · A country-by-country blueprint for your first months of money life abroad
           </p>
+          </Reveal>
 
           <Alert className="mt-5">
             <AlertDescription className="text-xs leading-relaxed text-muted-foreground">
@@ -134,7 +126,7 @@ export default function MoneyStackHubPage() {
             <h2 className="text-xl font-bold tracking-tight sm:text-2xl">The four layers, always in this order</h2>
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
               {LAYERS.map((layer) => (
-                <Card key={layer.title} className="border-primary/25">
+                <Card key={layer.title} className="card-lift border-primary/25">
                   <CardHeader className="pb-2">
                     <CardTitle className="text-sm">{layer.title}</CardTitle>
                   </CardHeader>
@@ -151,7 +143,7 @@ export default function MoneyStackHubPage() {
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
               {MONEY_STACKS.map((stack) => (
                 <Link key={stack.slug} href={`/money-stack/${stack.slug}`} className="group">
-                  <Card className="h-full pt-0 transition-shadow group-hover:shadow-md">
+                  <Card className="card-lift h-full pt-0">
                     <CardHeader className="pb-2">
                       <Badge
                         variant="outline"

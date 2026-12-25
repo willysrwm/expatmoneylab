@@ -9,6 +9,8 @@ import { SITE } from "@/lib/data/site";
 import { GuidesSection } from "@/components/site/guides";
 import { NewsletterSection } from "@/components/site/newsletter";
 import { SiteFooter } from "@/components/site/site-footer";
+import { SiteHeader } from "@/components/site/header";
+import { Reveal } from "@/components/site/reveal";
 
 const HUB_TITLE = "All Guides — Banking, Transfers & Investing for New Arrivals";
 const HUB_DESCRIPTION =
@@ -65,22 +67,11 @@ export default function GuidesHubPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(hubJsonLd) }}
       />
-      <header className="sticky top-0 z-50 border-b border-border/60 bg-background/85 backdrop-blur supports-[backdrop-filter]:bg-background/70">
-        <div className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-3 px-4">
-          <Link href="/" className="flex items-center gap-2 font-bold tracking-tight" aria-label={`${SITE.name} — home`}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/logo.svg" alt="" aria-hidden className="size-8 shrink-0" />
-            <span className="text-sm sm:text-base">{SITE.name}</span>
-          </Link>
-          <Link href="/" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
-            Home
-          </Link>
-        </div>
-      </header>
+      <SiteHeader />
 
       <main className="flex-1">
         <section className="px-4 pb-2 pt-10">
-          <div className="mx-auto max-w-3xl">
+          <Reveal><div className="mx-auto max-w-3xl">
             <h1 className="text-2xl font-extrabold leading-tight tracking-tight sm:text-3xl">
               Every guide, on one page
             </h1>
@@ -102,7 +93,7 @@ export default function GuidesHubPage() {
               </Link>{" "}
               and get a personalized money stack before you dive into the guides.
             </p>
-          </div>
+          </div></Reveal>
         </section>
         <GuidesSection />
         <NewsletterSection />

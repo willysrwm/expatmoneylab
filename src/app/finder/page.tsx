@@ -8,6 +8,8 @@ import Link from "next/link";
 import { SITE } from "@/lib/data/site";
 import { FinderQuiz } from "@/components/site/finder";
 import { SiteFooter } from "@/components/site/site-footer";
+import { SiteHeader } from "@/components/site/header";
+import { Reveal } from "@/components/site/reveal";
 
 const FINDER_TITLE = "Expat Money Finder — Your Money Setup in 60 Seconds";
 const FINDER_DESCRIPTION =
@@ -79,22 +81,11 @@ export default function FinderPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(finderJsonLd) }}
       />
-      <header className="sticky top-0 z-50 border-b border-border/60 bg-background/85 backdrop-blur supports-[backdrop-filter]:bg-background/70">
-        <div className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-3 px-4">
-          <Link href="/" className="flex items-center gap-2 font-bold tracking-tight" aria-label={`${SITE.name} — home`}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/logo.svg" alt="" aria-hidden className="size-8 shrink-0" />
-            <span className="text-sm sm:text-base">{SITE.name}</span>
-          </Link>
-          <Link href="/" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
-            Home
-          </Link>
-        </div>
-      </header>
+      <SiteHeader />
 
       <main className="flex-1">
         <section className="px-4 pb-4 pt-10">
-          <div className="mx-auto max-w-2xl text-center">
+          <Reveal><div className="mx-auto max-w-2xl text-center">
             <h1 className="text-2xl font-extrabold leading-tight tracking-tight sm:text-3xl">
               Find your money setup in 60 seconds
             </h1>
@@ -104,10 +95,10 @@ export default function FinderPage() {
               cheapest way to receive or send money, beginner-friendly investing options — plus the
               guides that match your answers.
             </p>
-          </div>
+          </div></Reveal>
         </section>
         <section className="px-4 pb-12">
-          <FinderQuiz />
+          <Reveal><FinderQuiz /></Reveal>
         </section>
         <section className="px-4 pb-12">
           <div className="mx-auto max-w-2xl space-y-4">

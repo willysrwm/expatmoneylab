@@ -6,12 +6,13 @@ import { MapPin, Clock3 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { MONEY_STACKS } from "@/lib/data/money-stacks";
+import { Reveal } from "./reveal";
 
 export function MoneyStacksSection() {
   return (
     <section id="money-stacks" className="scroll-mt-20 px-4 py-14">
       <div className="mx-auto max-w-5xl">
-        <div className="mb-8 text-center">
+        <Reveal className="mb-8 text-center">
           <h2 className="flex items-center justify-center gap-2 text-2xl font-bold tracking-tight sm:text-3xl">
             <MapPin className="size-6 text-primary" aria-hidden />
             Money stacks by country
@@ -21,17 +22,18 @@ export function MoneyStacksSection() {
             the daily-life account, insurance that fits your status, and sending money home — with
             local documents, local banking realities and local remittance corridors.
           </p>
-        </div>
+        </Reveal>
 
         <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3">
-          {MONEY_STACKS.map((stack) => (
+          {MONEY_STACKS.map((stack, i) => (
+            <Reveal key={stack.slug} delay={(i % 3) * 90}>
             <Link
               key={stack.slug}
               href={`/money-stack/${stack.slug}`}
               className="group"
               aria-label={`Read the money stack for ${stack.countryShort}`}
             >
-              <Card className="h-full pt-0 transition-shadow group-hover:shadow-md">
+              <Card className="card-lift h-full pt-0">
                 <CardHeader className="pb-3">
                   <Badge
                     variant="outline"
@@ -52,6 +54,7 @@ export function MoneyStacksSection() {
                 </CardContent>
               </Card>
             </Link>
+            </Reveal>
           ))}
         </div>
 

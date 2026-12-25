@@ -8,6 +8,7 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Reveal } from "./reveal";
 import {
   Accordion,
   AccordionContent,
@@ -153,6 +154,7 @@ type ArticleViewProps = {
 export function ArticleView({ article, related = [] }: ArticleViewProps) {
   return (
     <article className="mx-auto max-w-3xl px-4 pb-10 pt-6">
+      <Reveal>
       <Button asChild variant="ghost" size="sm" className="mb-6 -ml-2 text-muted-foreground">
         <Link href="/guides">
           <ArrowLeft className="mr-1 size-4" aria-hidden />
@@ -168,6 +170,7 @@ export function ArticleView({ article, related = [] }: ArticleViewProps) {
       <p className="mt-2 text-xs text-muted-foreground">
         By {SITE.author} · Updated {article.updated} · Fact-checked against official provider pages
       </p>
+      </Reveal>
 
       <Alert className="mt-5">
         <AlertDescription className="text-xs leading-relaxed text-muted-foreground">
@@ -187,7 +190,7 @@ export function ArticleView({ article, related = [] }: ArticleViewProps) {
           <div className="mt-3 grid gap-3 sm:grid-cols-2">
             {related.map((r) => (
               <Link key={r.slug} href={`/guides/${r.slug}`} className="group">
-                <Card className="h-full pt-0 transition-shadow group-hover:shadow-md">
+                <Card className="card-lift h-full pt-0">
                   <CardHeader className="pb-2">
                     <CardTitle className="text-sm leading-snug group-hover:text-primary">{r.title}</CardTitle>
                   </CardHeader>
@@ -219,7 +222,7 @@ export function GuidesSection() {
   return (
     <section id="guides" className="scroll-mt-20 px-4 py-14">
       <div className="mx-auto max-w-5xl">
-        <div className="mb-8 text-center">
+        <Reveal className="mb-8 text-center">
           <h2 className="flex items-center justify-center gap-2 text-2xl font-bold tracking-tight sm:text-3xl">
             <Search className="size-6 text-primary" aria-hidden />
             Guides for newcomers, nomads &amp; freelancers
@@ -229,12 +232,13 @@ export function GuidesSection() {
             official provider documentation, no fluff. From no-credit-history banking to worldwide
             remittances, the US, UK, EU and beyond.
           </p>
-        </div>
+        </Reveal>
 
         <div className="grid gap-4 md:grid-cols-3">
-          {ARTICLES.map((article) => (
-            <Link key={article.slug} href={`/guides/${article.slug}`} className="group" aria-label={`Read guide: ${article.title}`}>
-              <Card className="h-full pt-0 transition-shadow group-hover:shadow-md">
+          {ARTICLES.map((article, i) => (
+            <Reveal key={article.slug} delay={(i % 3) * 90}>
+            <Link href={`/guides/${article.slug}`} className="group" aria-label={`Read guide: ${article.title}`}>
+              <Card className="card-lift h-full pt-0">
                 <CardHeader className="pb-3">
                   <Badge
                     variant="outline"
@@ -253,6 +257,7 @@ export function GuidesSection() {
                 </CardContent>
               </Card>
             </Link>
+            </Reveal>
           ))}
         </div>
 

@@ -7,6 +7,7 @@ import { SITE } from "@/lib/data/site";
 import { TrustSection } from "@/components/site/sections";
 import { NewsletterSection } from "@/components/site/newsletter";
 import { SiteFooter } from "@/components/site/site-footer";
+import { SiteHeader } from "@/components/site/header";
 
 export const metadata: Metadata = {
   title: "How We Test — and how we make money",
@@ -35,18 +36,7 @@ export const metadata: Metadata = {
 export default function HowWeTestPage() {
   return (
     <div className="flex min-h-screen flex-col">
-      <header className="sticky top-0 z-50 border-b border-border/60 bg-background/85 backdrop-blur supports-[backdrop-filter]:bg-background/70">
-        <div className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-3 px-4">
-          <Link href="/" className="flex items-center gap-2 font-bold tracking-tight" aria-label={`${SITE.name} — home`}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/logo.svg" alt="" aria-hidden className="size-8 shrink-0" />
-            <span className="text-sm sm:text-base">{SITE.name}</span>
-          </Link>
-          <Link href="/guides" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
-            All guides
-          </Link>
-        </div>
-      </header>
+      <SiteHeader />
 
       <main className="flex-1">
         <TrustSection />

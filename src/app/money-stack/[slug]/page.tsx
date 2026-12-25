@@ -18,6 +18,8 @@ import { moneyStackBySlug, MONEY_STACKS } from "@/lib/data/money-stacks";
 import { FTC_DISCLOSURE, NO_ADVICE_NOTICE } from "@/lib/data/affiliates";
 import { SITE } from "@/lib/data/site";
 import { estimateFees, corridorById, formatMoney } from "@/lib/fees";
+import { SiteHeader } from "@/components/site/header";
+import { Reveal } from "@/components/site/reveal";
 
 type Params = { slug: string };
 
@@ -115,22 +117,11 @@ export default async function MoneyStackPage({ params }: { params: Promise<Param
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(pageJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
-
-      <header className="sticky top-0 z-50 border-b border-border/60 bg-background/85 backdrop-blur supports-[backdrop-filter]:bg-background/70">
-        <div className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-3 px-4">
-          <Link href="/" className="flex items-center gap-2 font-bold tracking-tight" aria-label={`${SITE.name} — home`}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/logo.svg" alt="" aria-hidden className="size-8 shrink-0" />
-            <span className="text-sm sm:text-base">{SITE.name}</span>
-          </Link>
-          <Link href="/money-stack" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
-            All money stacks
-          </Link>
-        </div>
-      </header>
+      <SiteHeader />
 
       <main className="flex-1">
         <article className="mx-auto max-w-3xl px-4 pb-10 pt-6">
+          <Reveal>
           <Button asChild variant="ghost" size="sm" className="mb-6 -ml-2 text-muted-foreground">
             <Link href="/money-stack">
               All money stacks
@@ -146,6 +137,7 @@ export default async function MoneyStackPage({ params }: { params: Promise<Param
           <p className="mt-2 text-xs text-muted-foreground">
             By {SITE.author} · Updated {stack.updated} · Transfer figures from our own conservative fee model
           </p>
+          </Reveal>
 
           <Alert className="mt-5">
             <AlertDescription className="text-xs leading-relaxed text-muted-foreground">
@@ -271,7 +263,7 @@ export default async function MoneyStackPage({ params }: { params: Promise<Param
               <div className="mt-3 grid gap-3 sm:grid-cols-2">
                 {related.map((r) => (
                   <Link key={r.slug} href={`/guides/${r.slug}`} className="group">
-                    <Card className="h-full pt-0 transition-shadow group-hover:shadow-md">
+                    <Card className="card-lift h-full pt-0">
                       <CardHeader className="pb-2">
                         <CardTitle className="text-sm leading-snug group-hover:text-primary">{r.title}</CardTitle>
                       </CardHeader>

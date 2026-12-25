@@ -1,95 +1,152 @@
 "use client";
 
-// FILE LOCATION: src/components/site/header.tsx — homepage header.
-// Two stacked parts: a non-sticky emerald announcement bar (free Starter Kit PDF)
-// and the sticky navigation bar below it (it stays pinned once you scroll past
-// the announcement). "How We Test" links to /how-we-test instead of scrolling.
+// FILE LOCATION: src/components/site/header.tsx — shared sticky header for ALL pages.
+// Single sticky bar: gradient hairline on top, animated underlines on desktop links,
+// emerald "Free Starter Kit" CTA (→ email signup, never a direct file download),
+// dark-mode toggle, and the 3-bar hidden menu on EVERY viewport (drawer with the
+// full sitemap: sections, country stacks, legal).
+// Homepage mode (onNavigate + activeSection): smooth-scrolls to sections.
+// Page mode (no props): plain links.
 import Link from "next/link";
-import { useState } from "react";
-import { ArrowRight, Gift, Menu, Moon, Sun } from "lucide-react";
+import { useEffect, useState } from "react";
+import {
+  ArrowRight,
+  Compass,
+  FileText,
+  Gift,
+  MapPin,
+  Menu,
+  Moon,
+  Sun,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Sheet, SheetContent, SheetTrigger, SheetTitle } from "@/components/ui/sheet";
+import { Sheet, SheetContent, SheetDescription, SheetTrigger, SheetTitle } from "@/components/ui/sheet";
 import { useTheme } from "next-themes";
 import { NAV_ITEMS, SITE } from "@/lib/data/site";
 
 type Props = {
-  onNavigate: (sectionId: string) => void;
-  activeSection: string;
+  onNavigate?: (sectionId: string) => void;
+  activeSection?: string;
 };
 
-export function Header({ onNavigate, activeSection }: Props) {
+/** Page-mode hrefs for the main nav items (homepage mode uses onNavigate instead). */
+const NAV_HREFS: Record<string, string> = {
+  home: "/",
+  finder: "/finder",
+  calculator: "/#calculator",
+  guides: "/guides",
+  "money-stacks": "/money-stack",
+  trust: "/how-we-test",
+  newsletter: "/#newsletter",
+};
+
+const COUNTRY_LINKS = [
+  { label: "United States", href: "/money-stack/usa" },
+  { label: "United Kingdom", href: "/money-stack/uk" },
+  { label: "Germany", href: "/money-stack/germany" },
+  { label: "France", href: "/money-stack/france" },
+  { label: "Netherlands", href: "/money-stack/netherlands" },
+  { label: "Spain", href: "/money-stack/spain" },
+  { label: "Ireland", href: "/money-stack/ireland" },
+];
+
+export function SiteHeader({ onNavigate, activeSection }: Props) {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const { setTheme } = useTheme();
+
+  // Distinguished "lifted" shadow once the visitor starts scrolling.
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const homeMode = typeof onNavigate === "function";
 
   const go = (id: string) => {
     setOpen(false);
-    onNavigate(id);
+    onNavigate?.(id);
   };
 
-  const navClass = "whitespace-nowrap rounded-md px-2.5 py-1.5 text-sm transition-colors hover:bg-accent hover:text-accent-foreground xl:px-3";
+  const navLinkClass =
+    "nav-link whitespace-nowrap rounded-md px-2.5 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground xl:px-3";
+
+  const renderNavItem = (item: (typeof NAV_ITEMS)[number], isDrawer: boolean, idx: number) => {
+    const delay = { animationDelay: `${120 + idx * 40}ms` };
+    const itemClass = isDrawer
+      ? "drawer-item flex w-full items-center gap-3 rounded-md px-3 py-2.5 text-left text-sm transition-colors hover:bg-accent"
+      : navLinkClass;
+
+    if (item.id === "trust") {
+      return (
+        <Link key={item.id} href="/how-we-test" onClick={() => setOpen(false)} className={itemClass} style={isDrawer ? delay : undefined}>
+          {item.label}
+        </Link>
+      );
+    }
+    if (item.id === "finder") {
+      return (
+        <Link
+          key={item.id}
+          href="/finder"
+          onClick={() => setOpen(false)}
+          className={
+            isDrawer
+              ? "drawer-item flex w-full items-center gap-3 rounded-md px-3 py-2.5 text-left text-sm font-medium text-primary transition-colors hover:bg-accent"
+              : "nav-link whitespace-nowrap rounded-md bg-primary/10 px-2.5 py-1.5 text-sm font-medium text-primary transition-colors hover:bg-primary/20 xl:px-3"
+          }
+          style={isDrawer ? delay : undefined}
+        >
+          {item.label}
+        </Link>
+      );
+    }
+    if (homeMode && !isDrawer) {
+      return (
+        <button
+          key={item.id}
+          onClick={() => go(item.id)}
+          className={`${navLinkClass} ${activeSection === item.id ? "bg-accent font-medium text-accent-foreground" : ""}`}
+          data-active={activeSection === item.id ? "true" : undefined}
+          aria-current={activeSection === item.id ? "true" : undefined}
+        >
+          {item.label}
+        </button>
+      );
+    }
+    return (
+      <Link key={item.id} href={NAV_HREFS[item.id]} onClick={() => setOpen(false)} className={itemClass} style={isDrawer ? delay : undefined}>
+        {item.label}
+      </Link>
+    );
+  };
 
   return (
     <>
-      {/* ── Announcement bar (scrolls away) ─────────────────────────────── */}
-      <div className="bg-[#00AE78] px-4 text-[#042518]">
-        <div className="mx-auto flex h-9 max-w-6xl items-center justify-center gap-2 text-xs font-semibold sm:text-[13px]">
-          <Gift className="size-3.5 shrink-0" aria-hidden />
-          <p className="truncate">
-            Free 2026 Starter Kit — the exact order to set up your money abroad
-          </p>
-          <Link
-            href="/Expat_Money_Starter_Kit.pdf"
-            className="ml-1 inline-flex shrink-0 items-center gap-1 rounded-full bg-[#042518] px-2.5 py-1 text-[11px] font-bold text-white transition-colors hover:bg-[#0A3D2A]"
-          >
-            Download
-            <ArrowRight className="size-3" aria-hidden />
-          </Link>
-        </div>
-      </div>
-
-      {/* ── Sticky navigation bar ───────────────────────────────────────── */}
-      <div className="sticky top-0 z-50 border-b border-border/60 bg-background/85 backdrop-blur supports-[backdrop-filter]:bg-background/70">
+      {/* ── Sticky navigation bar — always at the top of every page ───────── */}
+      <div
+        className={`sticky top-0 z-50 border-b border-border/60 bg-background/85 backdrop-blur supports-[backdrop-filter]:bg-background/70 transition-shadow duration-300 ${
+          scrolled ? "shadow-[0_10px_30px_-15px_rgba(6,43,29,0.35)]" : ""
+        }`}
+      >
+        {/* Brand gradient hairline (echo of the footer emerald strip) */}
+        <div aria-hidden className="h-0.5 bg-gradient-to-r from-[#FFB900] via-[#00AE78] to-[#007A4C]" />
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4">
           <button
-            onClick={() => go("home")}
-            className="flex items-center gap-2 font-bold tracking-tight"
+            onClick={() => (homeMode ? go("home") : undefined)}
+            className="group flex items-center gap-2.5 font-bold tracking-tight"
             aria-label={`${SITE.name} — go to top`}
           >
-            <img src="/logo.svg" alt="" aria-hidden className="size-9 shrink-0" />
+            <span className="grid size-10 place-items-center rounded-xl bg-primary/10 ring-1 ring-primary/25 transition-transform duration-300 group-hover:scale-105 group-hover:-rotate-3">
+              <img src="/logo.svg" alt="" aria-hidden className="size-8 shrink-0" />
+            </span>
             <span className="whitespace-nowrap text-base sm:text-lg">{SITE.name}</span>
           </button>
 
           <nav className="hidden items-center gap-0.5 xl:flex" aria-label="Main navigation">
-            {NAV_ITEMS.map((item) =>
-              item.id === "trust" ? (
-                <Link
-                  key={item.id}
-                  href="/how-we-test"
-                  className={navClass + " text-muted-foreground"}
-                >
-                  {item.label}
-                </Link>
-              ) : item.id === "finder" ? (
-                <Link
-                  key={item.id}
-                  href="/finder"
-                  className="whitespace-nowrap rounded-md bg-primary/10 px-2.5 py-1.5 text-sm font-medium text-primary transition-colors hover:bg-primary/20 xl:px-3"
-                >
-                  {item.label}
-                </Link>
-              ) : (
-                <button
-                  key={item.id}
-                  onClick={() => go(item.id)}
-                  className={`whitespace-nowrap rounded-md px-2.5 py-1.5 text-sm transition-colors hover:bg-accent hover:text-accent-foreground xl:px-3 ${
-                    activeSection === item.id ? "bg-accent font-medium text-accent-foreground" : "text-muted-foreground"
-                  }`}
-                  aria-current={activeSection === item.id ? "true" : undefined}
-                >
-                  {item.label}
-                </button>
-              )
-            )}
+            {NAV_ITEMS.map((item) => renderNavItem(item, false, 0))}
           </nav>
 
           <div className="flex items-center gap-1.5">
@@ -102,54 +159,115 @@ export function Header({ onNavigate, activeSection }: Props) {
               <Sun className="size-4 dark:hidden" aria-hidden />
               <Moon className="size-4 hidden dark:block" aria-hidden />
             </Button>
-            <Button
-              size="sm"
-              className="hidden h-9 gap-1.5 px-3.5 sm:inline-flex"
-              onClick={() => go("newsletter")}
-            >
-              <Gift className="size-4" aria-hidden />
-              Free Starter Kit
-            </Button>
+            {homeMode ? (
+              <Button
+                size="sm"
+                className="btn-shine hidden h-9 gap-1.5 bg-gradient-to-r from-[#00AE78] to-[#007A4C] px-3.5 text-white shadow-md shadow-primary/25 transition-transform hover:scale-[1.03] sm:inline-flex"
+                onClick={() => go("newsletter")}
+              >
+                <Gift className="size-4" aria-hidden />
+                Free Starter Kit
+              </Button>
+            ) : (
+              <Button
+                size="sm"
+                className="btn-shine hidden h-9 gap-1.5 bg-gradient-to-r from-[#00AE78] to-[#007A4C] px-3.5 text-white shadow-md shadow-primary/25 transition-transform hover:scale-[1.03] sm:inline-flex"
+                asChild
+              >
+                <Link href="/#newsletter">
+                  <Gift className="size-4" aria-hidden />
+                  Free Starter Kit
+                </Link>
+              </Button>
+            )}
+            {/* 3-bar hidden menu — present on EVERY page, EVERY viewport */}
             <Sheet open={open} onOpenChange={setOpen}>
               <SheetTrigger asChild>
-                <Button variant="ghost" size="icon" className="xl:hidden" aria-label="Open menu">
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="transition-transform hover:scale-110"
+                  aria-label="Open menu"
+                >
                   <Menu className="size-5" />
                 </Button>
               </SheetTrigger>
-              <SheetContent side="right" className="w-64">
+              <SheetContent side="right" className="w-72 overflow-y-auto p-0">
                 <SheetTitle className="sr-only">Menu</SheetTitle>
-                <nav className="mt-6 flex flex-col gap-1" aria-label="Mobile navigation">
-                  {NAV_ITEMS.map((item) =>
-                    item.id === "trust" ? (
-                      <Link
-                        key={item.id}
-                        href="/how-we-test"
-                        onClick={() => setOpen(false)}
-                        className="rounded-md px-3 py-2.5 text-left text-sm transition-colors hover:bg-accent"
+                <SheetDescription className="sr-only">Site navigation menu</SheetDescription>
+                <div className="bg-gradient-to-br from-[#062B1D] via-[#0A3D2A] to-[#062B1D] px-5 py-6 text-white">
+                  <div className="flex items-center gap-2.5">
+                    <span className="grid size-10 place-items-center rounded-xl bg-white/10 ring-1 ring-white/25">
+                      <img src="/logo.svg" alt="" aria-hidden className="size-8" />
+                    </span>
+                    <div>
+                      <p className="text-sm font-bold">{SITE.name}</p>
+                      <p className="text-[11px] text-[#C9E5D6]">Your money life, in the right order</p>
+                    </div>
+                  </div>
+                </div>
+
+                <nav className="flex flex-col gap-1 px-3 py-4" aria-label="Site menu">
+                  <p className="drawer-item px-3 pb-1 text-[11px] font-bold uppercase tracking-wider text-muted-foreground" style={{ animationDelay: "80ms" }}>
+                    <Compass className="mr-1.5 inline size-3.5 text-primary" aria-hidden />
+                    Explore
+                  </p>
+                  {NAV_ITEMS.map((item, i) => renderNavItem(item, true, i))}
+
+                  <p className="drawer-item mt-3 px-3 pb-1 text-[11px] font-bold uppercase tracking-wider text-muted-foreground" style={{ animationDelay: "420ms" }}>
+                    <MapPin className="mr-1.5 inline size-3.5 text-primary" aria-hidden />
+                    Money stacks by country
+                  </p>
+                  {COUNTRY_LINKS.map((c, i) => (
+                    <Link
+                      key={c.href}
+                      href={c.href}
+                      onClick={() => setOpen(false)}
+                      className="drawer-item flex w-full items-center gap-3 rounded-md px-3 py-2 text-left text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+                      style={{ animationDelay: `${460 + i * 35}ms` }}
+                    >
+                      <span className="size-1.5 shrink-0 rounded-full bg-primary/60" aria-hidden />
+                      {c.label}
+                    </Link>
+                  ))}
+
+                  <p className="drawer-item mt-3 px-3 pb-1 text-[11px] font-bold uppercase tracking-wider text-muted-foreground" style={{ animationDelay: "740ms" }}>
+                    <FileText className="mr-1.5 inline size-3.5 text-primary" aria-hidden />
+                    More
+                  </p>
+                  <Link
+                    href="/privacy"
+                    onClick={() => setOpen(false)}
+                    className="drawer-item flex w-full items-center gap-3 rounded-md px-3 py-2 text-left text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+                    style={{ animationDelay: "780ms" }}
+                  >
+                    <span className="size-1.5 shrink-0 rounded-full bg-primary/60" aria-hidden />
+                    Privacy policy
+                  </Link>
+
+                  <div className="drawer-item mt-4 border-t pt-4" style={{ animationDelay: "840ms" }}>
+                    {homeMode ? (
+                      <Button
+                        className="btn-shine h-11 w-full gap-1.5 bg-gradient-to-r from-[#00AE78] to-[#007A4C] text-white shadow-md shadow-primary/25"
+                        onClick={() => go("newsletter")}
                       >
-                        {item.label}
-                      </Link>
-                    ) : item.id === "finder" ? (
-                      <Link
-                        key={item.id}
-                        href="/finder"
-                        onClick={() => setOpen(false)}
-                        className="rounded-md px-3 py-2.5 text-left text-sm font-medium text-primary transition-colors hover:bg-accent"
-                      >
-                        {item.label}
-                      </Link>
+                        <Gift className="size-4" aria-hidden />
+                        Get the free Starter Kit
+                        <ArrowRight className="size-4" aria-hidden />
+                      </Button>
                     ) : (
-                      <button
-                        key={item.id}
-                        onClick={() => go(item.id)}
-                        className={`rounded-md px-3 py-2.5 text-left text-sm transition-colors hover:bg-accent ${
-                          activeSection === item.id ? "bg-accent font-medium" : ""
-                        }`}
+                      <Button
+                        className="btn-shine h-11 w-full gap-1.5 bg-gradient-to-r from-[#00AE78] to-[#007A4C] text-white shadow-md shadow-primary/25"
+                        asChild
                       >
-                        {item.label}
-                      </button>
-                    )
-                  )}
+                        <Link href="/#newsletter" onClick={() => setOpen(false)}>
+                          <Gift className="size-4" aria-hidden />
+                          Get the free Starter Kit
+                          <ArrowRight className="size-4" aria-hidden />
+                        </Link>
+                      </Button>
+                    )}
+                  </div>
                 </nav>
               </SheetContent>
             </Sheet>
@@ -159,3 +277,6 @@ export function Header({ onNavigate, activeSection }: Props) {
     </>
   );
 }
+
+// Backwards-compatible name used by the homepage composition.
+export { SiteHeader as Header };

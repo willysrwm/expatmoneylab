@@ -7,6 +7,7 @@ import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { Header } from "./header";
 import { Hero, Pillars, Footer } from "./sections";
+import { Reveal } from "./reveal";
 import { CalculatorSection } from "./calculator";
 import { GuidesSection } from "./guides";
 import { MoneyStacksSection } from "./money-stacks";
@@ -46,7 +47,9 @@ export default function App() {
         <Pillars />
         <CalculatorSection />
         <div className="px-4 pb-10">
-          <div className="mx-auto max-w-3xl rounded-xl border border-primary/30 bg-primary/5 p-6 text-center sm:p-8">
+          <Reveal>
+          <div className="card-lift relative mx-auto max-w-3xl overflow-hidden rounded-xl border border-primary/30 bg-primary/5 p-6 text-center sm:p-8">
+            <span aria-hidden className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#FFB900] via-[#00AE78] to-[#007A4C] opacity-80" />
             <p className="text-xs font-semibold uppercase tracking-wide text-primary">New</p>
             <h2 className="mt-1 text-xl font-extrabold tracking-tight sm:text-2xl">
               Not sure where to start?
@@ -58,11 +61,12 @@ export default function App() {
             </p>
             <Link
               href="/finder"
-              className="mt-4 inline-flex h-11 items-center justify-center rounded-md bg-primary px-6 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+              className="btn-shine mt-4 inline-flex h-11 items-center justify-center rounded-md bg-gradient-to-r from-[#00AE78] to-[#007A4C] px-6 text-sm font-medium text-white shadow-md shadow-primary/25 transition-transform hover:scale-[1.03]"
             >
               Take the 60-second Money Finder
             </Link>
           </div>
+          </Reveal>
         </div>
         <GuidesSection />
         <div className="px-4 pb-10 text-center">

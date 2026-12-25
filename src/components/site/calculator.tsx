@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Reveal } from "./reveal";
 import {
   Table,
   TableBody,
@@ -62,7 +63,7 @@ export function CalculatorSection() {
 
   return (
     <section id="calculator" className="scroll-mt-20 bg-muted/40 px-4 py-14">
-      <div className="mx-auto max-w-3xl">
+      <Reveal className="mx-auto max-w-3xl">
         <div className="mb-8 text-center">
           <h2 className="flex items-center justify-center gap-2 text-2xl font-bold tracking-tight sm:text-3xl">
             <Calculator className="size-6 text-primary" aria-hidden />
@@ -281,7 +282,7 @@ export function CalculatorSection() {
             </Alert>
           </div>
         )}
-      </div>
+      </Reveal>
     </section>
   );
 }

@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { useSubscribe } from "./use-subscribe";
+import { Reveal } from "./reveal";
 
 export function NewsletterSection() {
   const { subscribe, loading } = useSubscribe();
@@ -27,7 +28,8 @@ export function NewsletterSection() {
   return (
     <section id="newsletter" className="scroll-mt-20 px-4 py-14">
       <div className="mx-auto max-w-2xl">
-        <Card className="border-primary/30 bg-gradient-to-br from-primary/10 via-background to-background">
+        <Reveal>
+        <Card className="card-lift border-primary/30 bg-gradient-to-br from-primary/10 via-background to-background">
           <CardHeader className="text-center">
             <div className="mx-auto mb-2 grid size-12 place-items-center rounded-full bg-primary/15 text-primary">
               <Gift className="size-6" aria-hidden />
@@ -79,6 +81,7 @@ export function NewsletterSection() {
             </p>
           </CardContent>
         </Card>
+        </Reveal>
       </div>
     </section>
   );

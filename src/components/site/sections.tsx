@@ -24,6 +24,7 @@ import { FTC_DISCLOSURE, NO_ADVICE_NOTICE } from "@/lib/data/affiliates";
 import { SITE } from "@/lib/data/site";
 import { HeroCarousel } from "./hero-carousel";
 import { SiteFooter } from "./site-footer";
+import { Reveal } from "./reveal";
 
 export function Hero({ onNavigate }: { onNavigate: (id: string) => void }) {
   return (
@@ -43,31 +44,43 @@ export function Hero({ onNavigate }: { onNavigate: (id: string) => void }) {
         <div className="grid items-center gap-8 lg:grid-cols-[1fr_1.15fr] lg:gap-12">
           {/* Text column — centered when stacked, left-aligned beside the carousel on desktop */}
           <div className="mx-auto w-full max-w-2xl text-center lg:mx-0 lg:max-w-none lg:text-left">
-            <Badge variant="outline" className="max-w-full whitespace-normal border-primary/40 bg-primary/10 text-primary">
+            <Badge variant="outline" className="anim-fade-up max-w-full whitespace-normal border-primary/40 bg-primary/10 text-primary">
               <Globe2 className="mr-1 size-3" aria-hidden />
               For expats, students &amp; remote workers — anywhere in the world
             </Badge>
-            <h1 className="mt-4 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl lg:text-[2.5rem] lg:leading-[1.15] xl:text-5xl">
+            <h1
+              className="anim-fade-up mt-4 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl lg:text-[2.5rem] lg:leading-[1.15] xl:text-5xl"
+              style={{ animationDelay: "90ms" }}
+            >
               Set up your money life abroad,{" "}
               <span className="text-primary">without the trial and error</span>
             </h1>
-            <p className="mt-4 text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
+            <p
+              className="anim-fade-up mt-4 text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8"
+              style={{ animationDelay: "180ms" }}
+            >
               Clear, tested guides for people starting from zero — whether you are settling in the US,
               the UK, the EU or anywhere else: open a bank account with no credit history, stop
               overpaying on international transfers, and choose your first broker confidently. Every
               recommendation is checked against official provider documentation.
             </p>
-            <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row lg:justify-start">
-              <Button size="lg" className="h-12 px-6 text-base" onClick={() => onNavigate("calculator")}>
+            <div
+              className="anim-fade-up mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row lg:justify-start"
+              style={{ animationDelay: "270ms" }}
+            >
+              <Button size="lg" className="btn-shine h-12 bg-gradient-to-r from-[#00AE78] to-[#007A4C] px-6 text-base shadow-md shadow-primary/25 transition-transform hover:scale-[1.03]" onClick={() => onNavigate("calculator")}>
                 <Send className="mr-2 size-4" aria-hidden />
                 Check my transfer fees
               </Button>
-              <Button size="lg" variant="outline" className="h-12 px-6 text-base" onClick={() => onNavigate("guides")}>
+              <Button size="lg" variant="outline" className="h-12 px-6 text-base transition-transform hover:scale-[1.03] hover:border-primary/50 hover:text-primary" onClick={() => onNavigate("guides")}>
                 <BookOpen className="mr-2 size-4" aria-hidden />
                 Read the guides
               </Button>
             </div>
-            <ul className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-muted-foreground lg:justify-start">
+            <ul
+              className="anim-fade-up mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-muted-foreground lg:justify-start"
+              style={{ animationDelay: "360ms" }}
+            >
               {["100% free content", "Tested method, published openly", "No hidden promotions"].map((item) => (
                 <li key={item} className="flex items-center gap-1.5">
                   <CheckCircle2 className="size-4 text-primary" aria-hidden />
@@ -79,7 +92,7 @@ export function Hero({ onNavigate }: { onNavigate: (id: string) => void }) {
 
           {/* Featured carousel — full-bleed on mobile (bigger photos); sits beside
               the text on desktop, vertically centered, always fully on screen */}
-          <div className="-mx-4 mt-2 sm:mx-auto sm:mt-0 sm:w-full sm:max-w-3xl lg:max-w-none">
+          <div className="anim-fade-in -mx-4 mt-2 sm:mx-auto sm:mt-0 sm:w-full sm:max-w-3xl lg:max-w-none" style={{ animationDelay: "450ms" }}>
             <HeroCarousel onNavigate={onNavigate} />
           </div>
         </div>
@@ -119,36 +132,39 @@ export function Pillars() {
   return (
     <section className="px-4 py-14">
       <div className="mx-auto max-w-5xl">
-        <div className="mb-8 text-center">
+        <Reveal className="mb-8 text-center">
           <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">Three pillars, one order of operations</h2>
           <p className="mx-auto mt-2 max-w-xl text-muted-foreground">
             Most newcomers do these in the wrong order and pay for it for years. Banking first,
             transfers second, investing third.
           </p>
-        </div>
+        </Reveal>
         <div className="grid gap-4 md:grid-cols-3">
-          {PILLARS.map((p) => (
-            <Card key={p.title} className="p-6">
-              <div className="mb-3 grid size-10 place-items-center rounded-lg bg-primary/10 text-primary">
-                <p.icon className="size-5" aria-hidden />
-              </div>
-              <div className="flex items-center gap-2">
-                <CardTitle className="text-base">{p.title}</CardTitle>
-                <Badge variant="secondary" className="text-[10px]">
-                  {p.period}
-                </Badge>
-              </div>
-              <CardDescription className="mt-2 leading-6">{p.description}</CardDescription>
-              <Separator className="my-4" />
-              <ul className="space-y-1.5">
-                {p.items.map((item) => (
-                  <li key={item} className="flex items-center gap-2 text-sm text-muted-foreground">
-                    <PiggyBank className="size-3.5 text-primary" aria-hidden />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </Card>
+          {PILLARS.map((p, i) => (
+            <Reveal key={p.title} delay={i * 130}>
+              <Card className="card-lift relative h-full overflow-hidden p-6">
+                <span aria-hidden className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#FFB900] via-[#00AE78] to-[#007A4C] opacity-80" />
+                <div className="mb-3 grid size-10 place-items-center rounded-lg bg-gradient-to-br from-primary/20 to-primary/5 text-primary ring-1 ring-primary/25">
+                  <p.icon className="size-5" aria-hidden />
+                </div>
+                <div className="flex items-center gap-2">
+                  <CardTitle className="text-base">{p.title}</CardTitle>
+                  <Badge variant="secondary" className="text-[10px]">
+                    {p.period}
+                  </Badge>
+                </div>
+                <CardDescription className="mt-2 leading-6">{p.description}</CardDescription>
+                <Separator className="my-4" />
+                <ul className="space-y-1.5">
+                  {p.items.map((item) => (
+                    <li key={item} className="flex items-center gap-2 text-sm text-muted-foreground">
+                      <PiggyBank className="size-3.5 text-primary" aria-hidden />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </Card>
+            </Reveal>
           ))}
         </div>
       </div>
@@ -172,8 +188,8 @@ export function TrustSection() {
         </div>
 
         <div className="grid gap-4 md:grid-cols-3">
-          <Card className="p-6">
-            <div className="mb-3 grid size-10 place-items-center rounded-lg bg-primary/10 text-primary">
+          <Reveal><Card className="card-lift h-full p-6">
+            <div className="mb-3 grid size-10 place-items-center rounded-lg bg-gradient-to-br from-primary/20 to-primary/5 text-primary ring-1 ring-primary/25">
               <ClipboardCheck className="size-5" aria-hidden />
             </div>
             <CardTitle className="text-base">Our testing method</CardTitle>
@@ -185,20 +201,20 @@ export function TrustSection() {
                 <li>Corrections are published at the top of the affected guide, never silently.</li>
               </ol>
             </CardContent>
-          </Card>
+          </Card></Reveal>
 
-          <Card className="p-6">
-            <div className="mb-3 grid size-10 place-items-center rounded-lg bg-primary/10 text-primary">
+          <Reveal delay={130}><Card className="card-lift h-full p-6">
+            <div className="mb-3 grid size-10 place-items-center rounded-lg bg-gradient-to-br from-primary/20 to-primary/5 text-primary ring-1 ring-primary/25">
               <Landmark className="size-5" aria-hidden />
             </div>
             <CardTitle className="text-base">Affiliate disclosure</CardTitle>
             <CardContent className="px-0 pt-3">
               <p className="text-sm leading-6 text-muted-foreground">{FTC_DISCLOSURE}</p>
             </CardContent>
-          </Card>
+          </Card></Reveal>
 
-          <Card className="p-6">
-            <div className="mb-3 grid size-10 place-items-center rounded-lg bg-primary/10 text-primary">
+          <Reveal delay={260}><Card className="card-lift h-full p-6">
+            <div className="mb-3 grid size-10 place-items-center rounded-lg bg-gradient-to-br from-primary/20 to-primary/5 text-primary ring-1 ring-primary/25">
               <BookOpen className="size-5" aria-hidden />
             </div>
             <CardTitle className="text-base">Editorial policy</CardTitle>
@@ -209,10 +225,10 @@ export function TrustSection() {
                 personalized financial advice. {NO_ADVICE_NOTICE}
               </p>
             </CardContent>
-          </Card>
+          </Card></Reveal>
         </div>
 
-        <Card className="mt-4 p-6">
+        <Reveal><Card className="card-lift mt-4 p-6">
           <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
             <div className="grid size-12 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground font-bold">
               {SITE.author.slice(0, 2).toUpperCase()}
@@ -227,7 +243,7 @@ export function TrustSection() {
               </p>
             </div>
           </div>
-        </Card>
+        </Card></Reveal>
       </div>
     </section>
   );
