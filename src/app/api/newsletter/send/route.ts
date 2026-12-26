@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { readLeads } from "@/lib/leads";
 import { SITE } from "@/lib/data/site";
-import { brevoSender, unsubscribeLink } from "@/lib/email";
+import { brevoSender, emailLogoHeader, unsubscribeLink } from "@/lib/email";
 
 // ── Monthly newsletter sender ────────────────────────────────────────────────
 // The site promises "one short update per month: new guides, fee changes that
@@ -86,9 +86,7 @@ function renderHtml(c: Content, unsubUrl: string | null): string {
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f6f5;padding:24px 12px;">
     <tr><td align="center">
       <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#ffffff;border-radius:12px;overflow:hidden;border:1px solid #e5e7eb;">
-        <tr><td style="background:#0f766e;padding:20px 32px;">
-          <span style="color:#ffffff;font-size:15px;font-weight:bold;letter-spacing:2px;">EXPAT&nbsp;MONEY&nbsp;LAB</span>
-        </td></tr>
+        ${emailLogoHeader(SITE.url)}
         <tr><td style="padding:32px;">
           <h1 style="margin:0 0 12px;font-size:22px;color:#0f172a;">${esc(c.title)}</h1>
           <p style="margin:0 0 22px;font-size:15px;line-height:1.6;color:#334155;">${esc(c.intro)}</p>

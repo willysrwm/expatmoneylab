@@ -109,9 +109,29 @@ export async function clearBrevoBlocks(email: string): Promise<string | null> {
   return cleared.length > 0 ? cleared.join("+") : null;
 }
 
+// ── Email brand header (shared by every outgoing email) ─────────────────────
+// Horizontal logo on a white band with a thin teal rule — email-client-safe
+// table rows, meant to sit at the top of the 600px content table. The logo is
+// a real PNG hosted on the site (Gmail does not render SVG or data-URIs), and
+// the whole block links back to the site.
+
+export const EMAIL_LOGO_PATH = "/logo-email.png";
+
+export function emailLogoHeader(base: string): string {
+  const root = base.replace(/\/+$/, "");
+  return `<tr>
+        <td align="center" style="background:#ffffff;padding:28px 32px 20px;">
+          <a href="${root}" style="text-decoration:none;" target="_blank">
+            <img src="${root}${EMAIL_LOGO_PATH}" alt="Expat Money Lab" width="240" height="70" style="display:block;width:240px;max-width:100%;height:auto;border:0;outline:none;text-decoration:none;">
+          </a>
+        </td>
+      </tr>
+      <tr><td bgcolor="#0f766e" style="background:#0f766e;height:4px;line-height:4px;font-size:0;">&nbsp;</td></tr>`;
+}
+
 // ── Welcome email ("One free email when you join") ───────────────────────────
 
-export function welcomeEmailHtml(name: string, kitUrl: string, unsubUrl: string | null): string {
+export function welcomeEmailHtml(name: string, kitUrl: string, unsubUrl: string | null, siteBase: string): string {
   const year = new Date().getFullYear();
   return `<!DOCTYPE html>
 <html lang="en">
@@ -120,9 +140,7 @@ export function welcomeEmailHtml(name: string, kitUrl: string, unsubUrl: string 
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f6f5;padding:24px 12px;">
     <tr><td align="center">
       <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#ffffff;border-radius:12px;overflow:hidden;border:1px solid #e5e7eb;">
-        <tr><td style="background:#0f766e;padding:20px 32px;">
-          <span style="color:#ffffff;font-size:15px;font-weight:bold;letter-spacing:2px;">EXPAT&nbsp;MONEY&nbsp;LAB</span>
-        </td></tr>
+        ${emailLogoHeader(siteBase)}
         <tr><td style="padding:32px;">
           <h1 style="margin:0 0 12px;font-size:22px;color:#0f172a;">Welcome aboard — your Starter Kit is ready</h1>
           <p style="margin:0 0 16px;font-size:15px;line-height:1.6;color:#334155;">
@@ -209,7 +227,7 @@ export async function sendWelcomeEmail(email: string, origin: string): Promise<W
         sender,
         to: [{ email }],
         subject: "Welcome to Expat Money Lab — your free Starter Kit",
-        htmlContent: welcomeEmailHtml(sender.name, kitUrl, unsubUrl),
+        htmlContent: welcomeEmailHtml(sender.name, kitUrl, unsubUrl, url),
         textContent: welcomeEmailText(kitUrl, unsubUrl),
         headers: unsubUrl ? { "List-Unsubscribe": `<${unsubUrl}>` } : undefined,
       }),

@@ -151,8 +151,15 @@ Dès qu'un visiteur s'inscrit, le site envoie automatiquement via Brevo
 Transactional :
 
 - objet : *« Welcome to Expat Money Lab — your free Starter Kit »*
+- **en-tête de marque** : logo horizontal complet (icône globe + nom + tagline)
+  sur bande blanche avec liseré teal — fichier `public/logo-email.png`,
+  hébergé sur le site et référencé par URL absolue (Gmail ne rend ni SVG ni
+  data-URI) ; le bloc entier est un lien vers le site
 - bouton **Download the Starter Kit (PDF)** → `https://www.expatmoneylab.com/Expat_Money_Starter_Kit.pdf`
 - rappel de la mise à jour mensuelle + lien **Unsubscribe** en un clic
+
+Le même en-tête de marque est utilisé par la newsletter mensuelle
+(`emailLogoHeader()` dans `src/lib/email.ts` — un seul endroit à modifier).
 
 Chaque fiche abonné porte un drapeau `welcomeSent` (horodatage) :
 
