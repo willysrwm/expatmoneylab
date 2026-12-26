@@ -123,3 +123,76 @@ articles — c'est l'unique dépense tant que le budget est < 100 €.
 Les articles vivent dans `src/lib/data/articles.ts` (tableau `ARTICLES`).
 Copiez un bloc existant, changez slug/titre/blocs — le site crée automatiquement
 la carte du guide et la page de lecture. Poussez sur GitHub → Vercel redéploie.
+
+## 8. Emails : bienvenue, newsletter mensuelle, désabonnement
+
+Le site tient exactement ce que la section Newsletter promet aux visiteurs :
+**« One free email when you join, then one short update per month. No spam,
+unsubscribe anytime. »**
+
+### 8.1 Variables d'environnement (Vercel → Settings → Environment Variables)
+
+| Variable | Obligatoire ? | Rôle |
+|---|---|---|
+| `BREVO_API_KEY` | Oui (déjà configurée) | Stockage des contacts + envoi des emails |
+| `BREVO_SENDER_EMAIL` | **Oui pour l'email de bienvenue** | Adresse expéditeur, doit être validée dans Brevo → **Senders & Accounts** (l'email du compte Brevo est utilisé en secours) |
+| `BREVO_SENDER_NAME` | Non (défaut « Expat Money Lab ») | Nom affiché dans la boîte du visiteur |
+| `BREVO_LIST_ID` | Non | Ajoute chaque contact à une liste Brevo (id numérique) |
+| `BLOB_READ_WRITE_TOKEN` | Oui (déjà configurée) | Copie durable de chaque email dans Vercel Blob |
+| `LEADS_ADMIN_KEY` | Oui | Protège `/admin`, `/api/leads` et l'envoi mensuel |
+| `UNSUBSCRIBE_SECRET` | Non (reprend `LEADS_ADMIN_KEY` sinon) | Signe les liens de désabonnement |
+
+Après chaque ajout/modification de variable → **Redeploy** (Deployments → dernier
+déploiement → ⋯ → Redeploy).
+
+### 8.2 Email de bienvenue (le « free email » promis à l'inscription)
+
+Dès qu'un **nouveau** visiteur s'inscrit, le site envoie automatiquement via
+Brevo Transactional :
+
+- objet : *« Welcome to Expat Money Lab — your free Starter Kit »*
+- bouton **Download the Starter Kit (PDF)** → `https://www.expatmoneylab.com/Expat_Money_Starter_Kit.pdf`
+- rappel de la mise à jour mensuelle + lien **Unsubscribe** en un clic
+
+Une adresse déjà connue qui se réinscrit ne reçoit pas l'email une seconde fois.
+
+**Test en 30 secondes** : ouvrez le site, inscrivez une vraie adresse que vous
+consultez → l'email doit arriver en 1-2 minutes. Toujours rien ? Vérifiez les
+spams, puis Vercel → Logs (cherchez `[WELCOME]`) : le journal indique la cause
+exacte (expéditeur non validé, quota, etc.). Ajoutez ensuite l'adresse de test
+à Brevo → Contacts → décocher « blacklisted » si besoin.
+
+### 8.3 Voir qui s'est inscrit : la page `/admin`
+
+Ouvrez **`https://www.expatmoneylab.com/admin`** (page cachée, non indexée),
+saisissez `LEADS_ADMIN_KEY` :
+
+- **Abonnés newsletter** : tableau complet (email, source, date d'inscription),
+  bouton **Rafraîchir**, export **CSV** ; la source des données est affichée
+  (`vercel-blob` = stockage durable, `+ brevo` = contacts Brevo).
+- Les mêmes contacts existent aussi dans **Brevo → Contacts**.
+
+### 8.4 Newsletter mensuelle (l'envoi convenu)
+
+Dans `/admin`, section **Newsletter mensuelle** :
+
+1. Modifiez l'objet, l'introduction et les deux liens du mois (guides réels pré-remplis).
+2. Cliquez **Aperçu** → vérifiez le rendu exact de l'email (rien n'est envoyé).
+3. Cliquez **Envoyer maintenant à N abonné(s)** → confirmation, envoi à toute la
+   liste, rapport envoyés/échecs affiché.
+
+Chaque envoi passe par Brevo Transactional, contient un lien **Unsubscribe**
+personnalisé et l'en-tête `List-Unsubscribe`. L'envoi manuel par URL marche
+aussi : `https://www.expatmoneylab.com/api/newsletter/send?key=VOTRE_CLE&confirm=yes`.
+
+Le plan gratuit Brevo autorise ≈ 300 emails/jour : amplement suffisant au
+démarrage ; quand la liste grandit, passez au plan Starter Brevo ou aux
+campagnes Brevo (l'API n'est pas obligatoire pour cette étape).
+
+### 8.5 Désabonnement (« unsubscribe anytime »)
+
+Chaque email se termine par un lien signé (HMAC) :
+`/api/unsubscribe?email=…&token=…`. Un clic → page de confirmation, et
+l'adresse est retirée **partout d'un coup** : blacklistée dans Brevo, supprimée
+de Vercel Blob et de la base locale. Personne ne peut désabonner l'adresse
+d'un autre en devinant l'URL.

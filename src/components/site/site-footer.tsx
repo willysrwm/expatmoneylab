@@ -52,8 +52,9 @@ function FooterLink({
   const cls =
     "text-sm text-[#C9E5D6] underline-offset-4 transition-colors hover:text-white hover:underline";
   if (onNavigate && link.sectionId) {
+    const sectionId: string = link.sectionId;
     return (
-      <button onClick={() => onNavigate(link.sectionId)} className={`${cls} text-left`}>
+      <button onClick={() => onNavigate(sectionId)} className={`${cls} text-left`}>
         {link.label}
       </button>
     );

@@ -1,70 +1,15 @@
 import { NextRequest, NextResponse } from "next/server";
-import { get, list } from "@vercel/blob";
-import { db } from "@/lib/db";
+import { readBlobLeads, readSqliteLeads, toCsv, type Lead } from "@/lib/leads";
 
 // ── Admin export of the newsletter email database ────────────────────────────
 //   GET /api/leads?key=LEADS_ADMIN_KEY            → JSON  { count, leads }
 //   GET /api/leads?key=LEADS_ADMIN_KEY&format=csv → CSV download
 //
 // LEADS_ADMIN_KEY is set in Vercel → Settings → Environment Variables.
-// Contacts live in Brevo (BREVO_API_KEY) and/or Vercel Blob
-// (BLOB_READ_WRITE_TOKEN); if only the ephemeral SQLite cache exists, it is
-// used as a fallback so the endpoint still answers locally.
-
-type Lead = { email: string; source: string; createdAt: string };
-
-const CREATE_TABLE = `CREATE TABLE IF NOT EXISTS "Subscriber" (
-  "id" TEXT PRIMARY KEY NOT NULL,
-  "email" TEXT NOT NULL UNIQUE,
-  "source" TEXT NOT NULL DEFAULT 'website',
-  "createdAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
-)`;
-
-async function readBlobLeads(): Promise<Lead[] | null> {
-  if (!process.env.BLOB_READ_WRITE_TOKEN) return null;
-  try {
-    const { blobs } = await list({ prefix: "leads/" });
-    const leads: Lead[] = [];
-    for (const blob of blobs) {
-      const res = await get(blob.pathname, { access: "private", useCache: false });
-      if (!res) continue;
-      const text = await new Response(res.stream).text();
-      try {
-        const parsed = JSON.parse(text) as Lead;
-        if (parsed && typeof parsed.email === "string") leads.push(parsed);
-      } catch {
-        // skip malformed records
-      }
-    }
-    return leads;
-  } catch (error) {
-    console.error("leads blob read error:", error);
-    return null;
-  }
-}
-
-async function readSqliteLeads(): Promise<Lead[]> {
-  try {
-    await db.$executeRawUnsafe(CREATE_TABLE);
-    const rows = await db.$queryRawUnsafe<Record<string, unknown>>(
-      `SELECT email, source, createdAt FROM "Subscriber" ORDER BY createdAt DESC LIMIT 10000`
-    );
-    return (Array.isArray(rows) ? rows : []).map((r) => ({
-      email: String(r.email ?? ""),
-      source: String(r.source ?? "website"),
-      createdAt: String(r.createdAt ?? ""),
-    }));
-  } catch (error) {
-    console.error("leads sqlite read error:", error);
-    return [];
-  }
-}
-
-function toCsv(leads: Lead[]): string {
-  const esc = (v: string) => `"${v.replace(/"/g, '""')}"`;
-  const rows = leads.map((l) => [esc(l.email), esc(l.source), esc(l.createdAt)].join(","));
-  return ["email,source,createdAt", ...rows].join("\n");
-}
+// The friendly way to browse the database is the /admin page (same key):
+// table of addresses, dates, sources, CSV export and one-click monthly send.
+// Contacts also live in Brevo (BREVO_API_KEY); if only the ephemeral SQLite
+// cache exists, it is used as a fallback so the endpoint still answers locally.
 
 export async function GET(req: NextRequest) {
   const params = req.nextUrl.searchParams;
