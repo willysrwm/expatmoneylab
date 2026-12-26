@@ -105,6 +105,11 @@ async function storeBrevo(email: string): Promise<StoreResult> {
       body: JSON.stringify({
         email,
         updateEnabled: true, // existing contact → update instead of an error
+        // Fresh form signup = explicit new consent. If the contact was
+        // blacklisted before (unsubscribed, bounced…), clear the flag here so
+        // Brevo does not silently block the welcome email that follows
+        // ("blocked: due to blacklist user").
+        emailBlacklisted: false,
         ...(Number.isFinite(listId) && listId > 0 ? { listIds: [listId] } : {}),
       }),
     });

@@ -204,3 +204,20 @@ Chaque email se termine par un lien signé (HMAC) :
 l'adresse est retirée **partout d'un coup** : blacklistée dans Brevo, supprimée
 de Vercel Blob et de la base locale. Personne ne peut désabonner l'adresse
 d'un autre en devinant l'URL.
+
+#### Piège connu : « blocked: due to blacklist user »
+
+Brevo **accepte** l'appel d'envoi transactionnel vers un contact blacklisté
+(HTTP 201) puis **bloque silencieusement** la livraison — l'événement du
+contact passe de « Envoyé » à « Bloqué ». C'est normal après un
+désabonnement : c'est même ce qui garantit le respect du refus.
+
+Le code gère le cas : une **nouvelle inscription via le formulaire** (=
+nouveau consentement explicite) retire automatiquement le contact des listes
+noires Brevo (`emailBlacklisted: false` + retrait de la liste SMTP
+« blocked contacts ») avant l'envoi du kit. L'outil de diagnostic
+`/admin → Email de test` fait pareil.
+
+Pour débloquer manuellement un contact dans Brevo :
+**Contacts → recherchez l'email → ouvrez la fiche → ⋮ → Débloquer**, ou
+**Transactionnel → Paramètres → Contacts bloqués → retirer l'adresse**.

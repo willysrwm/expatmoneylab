@@ -67,6 +67,48 @@ export function brevoSender(): Promise<{ name: string; email: string } | null> {
   return senderCache;
 }
 
+// ── Brevo blocklists ─────────────────────────────────────────────────────────
+// Brevo silently accepts a transactional send to a blacklisted recipient
+// (HTTP 201, messageId…) and then blocks delivery with the event
+// "blocked: due to blacklist user" — the inbox never receives anything while
+// our API believes the send succeeded. Two separate lists can cause it:
+//   1. the CRM contact flag "emailBlacklisted" (set by /api/unsubscribe),
+//   2. the SMTP "blocked contacts" list (hard bounces, spam complaints…).
+// A fresh signup through the website form is explicit new consent, so the
+// WELCOME flow clears both before sending. The monthly campaign route must
+// NEVER call this: people who unsubscribed have to stay blacklisted.
+
+/** Removes the address from every Brevo blocklist. Returns a short note of
+ *  what was actually cleared, or null when nothing was blocked (also null
+ *  when Brevo is not configured). Idempotent and harmless when clean. */
+export async function clearBrevoBlocks(email: string): Promise<string | null> {
+  const key = process.env.BREVO_API_KEY;
+  if (!key) return null;
+  const cleared: string[] = [];
+  try {
+    // 1. CRM contact flag (404 = contact not created yet — nothing to clear)
+    const contact = await fetch(`https://api.brevo.com/v3/contacts/${encodeURIComponent(email)}`, {
+      method: "PUT",
+      headers: brevoHeaders(key),
+      body: JSON.stringify({ emailBlacklisted: false }),
+    });
+    if (contact.ok) cleared.push("contact-blacklist");
+  } catch {
+    // network error — the send attempt below will surface it if it matters
+  }
+  try {
+    // 2. SMTP blocked contacts (404 = not on that list — fine)
+    const smtp = await fetch(
+      `https://api.brevo.com/v3/smtp/blockedContacts?email=${encodeURIComponent(email)}`,
+      { method: "DELETE", headers: brevoHeaders(key) }
+    );
+    if (smtp.ok) cleared.push("smtp-blocked-list");
+  } catch {
+    // same as above
+  }
+  return cleared.length > 0 ? cleared.join("+") : null;
+}
+
 // ── Welcome email ("One free email when you join") ───────────────────────────
 
 export function welcomeEmailHtml(name: string, kitUrl: string, unsubUrl: string | null): string {
@@ -149,6 +191,13 @@ export async function sendWelcomeEmail(email: string, origin: string): Promise<W
         "no sender available: add BREVO_SENDER_EMAIL (validated in Brevo → Senders) in Vercel → Environment Variables",
     };
   }
+  // Fresh signup = explicit consent → clear any previous unsubscribe/bounce
+  // block, otherwise Brevo accepts the send and silently blocks it
+  // ("blocked: due to blacklist user" on the contact's event history).
+  const cleared = await clearBrevoBlocks(email);
+  if (cleared) {
+    console.log(`[WELCOME] Brevo blocklist cleared for ${email}: ${cleared}`);
+  }
   try {
     const url = siteUrl(origin);
     const kitUrl = `${url}/Expat_Money_Starter_Kit.pdf`;
@@ -169,7 +218,12 @@ export async function sendWelcomeEmail(email: string, origin: string): Promise<W
       const text = await res.text().catch(() => "");
       return { ok: false, detail: `Brevo HTTP ${res.status}: ${text.slice(0, 200)}` };
     }
-    return { ok: true };
+    return {
+      ok: true,
+      ...(cleared
+        ? { detail: `contact was blocked in Brevo (${cleared}) — unblocked before sending` }
+        : {}),
+    };
   } catch (error) {
     return { ok: false, detail: String(error).slice(0, 160) };
   }

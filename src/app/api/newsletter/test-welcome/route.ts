@@ -53,7 +53,7 @@ export async function POST(req: NextRequest) {
   }
   return NextResponse.json({
     ok: true,
-    message: `Email envoyé à ${email}. Vérifiez la boîte de réception (et les spams) dans les 1-2 minutes.`,
+    message: `Email envoyé à ${email}.${result.detail ? ` Note : ${result.detail}.` : ""} Vérifiez la boîte de réception (et les spams) dans les 1-2 minutes.`,
   });
 }
 
