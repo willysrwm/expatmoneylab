@@ -417,6 +417,14 @@ export function AdminDashboard() {
           « Une brève mise à jour mensuelle : nouveaux guides, changements de tarifs importants et critères
           d&apos;admissibilité à connaître. Zéro spam, désabonnement possible à tout moment. »
         </p>
+        <p className="mb-4 rounded-lg border border-teal-200 bg-teal-50 p-3 text-xs leading-relaxed text-slate-700">
+          <strong>Envoi automatique :</strong> un cron Vercel envoie aussi une mise à jour le 1er de chaque
+          mois à 07:00 UTC (3 guides en rotation + lien « Browse all guides »), dès que la variable
+          d&apos;environnement <code className="rounded bg-white px-1">CRON_SECRET</code> existe dans Vercel
+          — sans elle, seule cette page déclenche des envois. Prévisualiser le contenu automatique :{" "}
+          <code className="rounded bg-white px-1">/api/newsletter/send?mode=auto&amp;preview=1</code> (en-tête{" "}
+          <code className="rounded bg-white px-1">Authorization: Bearer VOTRE_CLE</code>).
+        </p>
 
         <div className="mb-4 grid gap-3 sm:grid-cols-2">
           <label className="block text-sm">

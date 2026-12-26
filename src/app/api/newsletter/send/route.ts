@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { readLeads } from "@/lib/leads";
 import { SITE } from "@/lib/data/site";
+import { ARTICLES } from "@/lib/data/articles";
 import { brevoSender, emailLogoHeader, unsubscribeLink } from "@/lib/email";
 
 // ── Monthly newsletter sender ────────────────────────────────────────────────
@@ -165,14 +166,77 @@ function mergeContent(body: Partial<Content> | null): Content {
   };
 }
 
+// ── Automatic monthly content (Vercel Cron, mode=auto) ──────────────────────
+// Builds the promised "brief monthly update" straight from the guide catalog:
+// 3 guides picked by absolute month index (deterministic rotation — with 9
+// guides the whole catalog cycles every 3 months, so subscribers never get
+// the same trio two months in a row), plus the permanent "browse all" link.
+// Hand-written monthly content via /admin keeps working exactly as before.
+function buildAutoContent(): Content {
+  const now = new Date();
+  const monthAbs = now.getUTCFullYear() * 12 + now.getUTCMonth();
+  const guides = ARTICLES;
+  const perMonth = 3;
+  const start = guides.length > 0 ? (monthAbs * perMonth) % guides.length : 0;
+  const picked = Array.from(
+    { length: Math.min(perMonth, guides.length) },
+    (_, i) => guides[(start + i) % guides.length]
+  );
+  const monthName = now.toLocaleString("en-US", { month: "long", timeZone: "UTC" });
+  return {
+    subject: `Your monthly Expat Money update — ${monthName} ${now.getUTCFullYear()}`,
+    title: "This month at Expat Money Lab",
+    intro:
+      "Here is your short monthly update — new guides, fee changes that matter, and eligibility rules worth knowing. No spam, unsubscribe anytime.",
+    items: [
+      ...picked.map((g) => ({
+        title: `Guide — ${g.title}`,
+        text: g.metaDescription.slice(0, 220),
+        url: `${SITE.url}/guides/${g.slug}`,
+      })),
+      {
+        title: "Browse all guides",
+        text: "Banking, cards and investing for newcomers — updated regularly.",
+        url: `${SITE.url}/guides`,
+      },
+    ],
+  };
+}
+
+// ── Auth: /admin sends use ?key=LEADS_ADMIN_KEY (or the same key as Bearer);
+// Vercel Cron calls arrive with `Authorization: Bearer <CRON_SECRET>` when the
+// CRON_SECRET environment variable is set. No valid credential → 403, so an
+// unconfigured or missing secret can never trigger a real send.
+function authorize(req: NextRequest, params: URLSearchParams): "key" | "cron" | null {
+  const adminKey = process.env.LEADS_ADMIN_KEY;
+  const cronSecret = process.env.CRON_SECRET;
+  const bearer = (req.headers.get("authorization") ?? "").replace(/^Bearer\s+/i, "").trim();
+  if (adminKey && bearer !== "" && bearer === adminKey) return "key";
+  if (cronSecret && bearer !== "" && bearer === cronSecret) return "cron";
+  if (adminKey && (params.get("key") ?? "") === adminKey) return "key";
+  return null;
+}
+
 export async function GET(req: NextRequest) {
   const params = req.nextUrl.searchParams;
-  const adminKey = process.env.LEADS_ADMIN_KEY;
-  if (!adminKey) {
-    return NextResponse.json({ ok: false, error: "LEADS_ADMIN_KEY not configured on the server." }, { status: 403 });
+  if (!process.env.LEADS_ADMIN_KEY && !process.env.CRON_SECRET) {
+    return NextResponse.json(
+      { ok: false, error: "LEADS_ADMIN_KEY (or CRON_SECRET) not configured on the server." },
+      { status: 403 }
+    );
   }
-  if ((params.get("key") ?? "") !== adminKey) {
+  const via = authorize(req, params);
+  if (!via) {
     return NextResponse.json({ ok: false, error: "Invalid admin key." }, { status: 403 });
+  }
+
+  // mode=auto → the scheduled monthly update (Vercel Cron calls this without
+  // preview; humans can add &preview=1 to inspect what would be sent).
+  if (params.get("mode") === "auto") {
+    const content = buildAutoContent();
+    const { leads, provider } = await readLeads();
+    const emails = Array.from(new Set(leads.map((l) => l.email).filter(Boolean)));
+    return deliver({ content, emails, provider, confirm: params.get("preview") !== "1" });
   }
 
   const content = mergeContent({

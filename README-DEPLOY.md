@@ -200,6 +200,30 @@ Chaque envoi passe par Brevo Transactional, contient un lien **Unsubscribe**
 personnalisé et l'en-tête `List-Unsubscribe`. L'envoi manuel par URL marche
 aussi : `https://www.expatmoneylab.com/api/newsletter/send?key=VOTRE_CLE&confirm=yes`.
 
+#### Envoi automatique (Vercel Cron — déjà installé)
+
+Un cron Vercel (`vercel.json`) appelle `/api/newsletter/send?mode=auto` le
+**1er de chaque mois à 07:00 UTC** (10:00 Nairobi / 08:00–09:00 Paris). Le
+contenu est construit automatiquement : **3 guides en rotation** (le trio
+change chaque mois ; avec 9 guides, tout le catalogue défile en 3 mois) +
+lien permanent « Browse all guides ». Objet : *« Your monthly Expat Money
+update — <Mois> <Année> »*. En-tête de marque avec logo identique.
+
+**Activation en 1 minute** : dans Vercel → Settings → Environment Variables,
+créez `CRON_SECRET` (n'importe quel secret long — la même valeur que
+`LEADS_ADMIN_KEY` convient). Sans cette variable, le cron reçoit un 403 et
+**rien n'est envoyé** (sécurité) ; la newsletter reste alors manuelle via
+`/admin`, ce qui fonctionne aussi très bien.
+
+- **Aperçu de ce qui sera envoyé** :
+  `https://www.expatmoneylab.com/api/newsletter/send?mode=auto&preview=1`
+  avec l'en-tête `Authorization: Bearer VOTRE_CLE` — ou dans Vercel →
+  Deployments → onglet **Cron Jobs** (historique des exécutions).
+- S'il n'y a **aucun abonné**, le cron ne fait rien (aucun envoi, aucune erreur).
+- Pour un mois où vous préférez un contenu rédigé à la main : envoyez-le
+  simplement via `/admin` avant le 1er, puis retirez `CRON_SECRET` si vous ne
+  voulez pas du double envoi (ou laissez : le contenu auto reste différent).
+
 Le plan gratuit Brevo autorise ≈ 300 emails/jour : amplement suffisant au
 démarrage ; quand la liste grandit, passez au plan Starter Brevo ou aux
 campagnes Brevo (l'API n'est pas obligatoire pour cette étape).
