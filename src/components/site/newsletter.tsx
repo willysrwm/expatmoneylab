@@ -54,8 +54,8 @@ export function NewsletterSection() {
                   </a>
                 </Button>
                 <p className="text-xs text-muted-foreground">
-                  One short email per month with fee changes, eligibility updates and new guides.
-                  Unsubscribe anytime.
+                  A copy is on its way to your inbox — if it does not appear within a few minutes,
+                  please check your spam folder.
                 </p>
               </div>
             ) : (
@@ -90,11 +90,13 @@ export function NewsletterSection() {
                 </Button>
               </form>
             )}
-            <p className="mt-3 text-center text-xs text-muted-foreground">
-              Join readers who landed in the US, UK and EU and set up their money in the right order.
-              By subscribing you agree to receive our monthly email — your address is stored
-              securely, never sold or shared, and you can unsubscribe anytime.
-            </p>
+            {!done && (
+              <p className="mt-3 text-center text-xs text-muted-foreground">
+                Join readers who landed in the US, UK and EU and set up their money in the right order.
+                By subscribing you agree to receive our monthly email — your address is stored
+                securely, never sold or shared, and you can unsubscribe anytime.
+              </p>
+            )}
           </CardContent>
         </Card>
         </Reveal>

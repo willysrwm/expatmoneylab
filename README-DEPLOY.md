@@ -147,29 +147,37 @@ déploiement → ⋯ → Redeploy).
 
 ### 8.2 Email de bienvenue (le « free email » promis à l'inscription)
 
-Dès qu'un **nouveau** visiteur s'inscrit, le site envoie automatiquement via
-Brevo Transactional :
+Dès qu'un visiteur s'inscrit, le site envoie automatiquement via Brevo
+Transactional :
 
 - objet : *« Welcome to Expat Money Lab — your free Starter Kit »*
 - bouton **Download the Starter Kit (PDF)** → `https://www.expatmoneylab.com/Expat_Money_Starter_Kit.pdf`
 - rappel de la mise à jour mensuelle + lien **Unsubscribe** en un clic
 
-Une adresse déjà connue qui se réinscrit ne reçoit pas l'email une seconde fois.
+Chaque fiche abonné porte un drapeau `welcomeSent` (horodatage) :
 
-**Test en 30 secondes** : ouvrez le site, inscrivez une vraie adresse que vous
-consultez → l'email doit arriver en 1-2 minutes. Toujours rien ? Vérifiez les
-spams, puis Vercel → Logs (cherchez `[WELCOME]`) : le journal indique la cause
-exacte (expéditeur non validé, quota, etc.). Ajoutez ensuite l'adresse de test
-à Brevo → Contacts → décocher « blacklisted » si besoin.
+- un **nouveau** inscrit reçoit le kit immédiatement,
+- un inscrit **antérieur au système d'email** reçoit le kit à sa prochaine
+  inscription (ou via le bouton **Renvoyer** de `/admin`) — jamais deux fois.
+
+**Diagnostic en 30 secondes (sans inscription)** : dans `/admin`, section
+**Email de test (diagnostic Brevo)**, entrez une adresse que vous consultez et
+cliquez **Envoyer le kit de test**. La réponse exacte de Brevo s'affiche :
+succès (« vérifiez la boîte et les spams ») ou cause précise de l'échec
+(expéditeur non validé, quota atteint, clé sans droit SMTP…). Le journal
+Vercel (`[WELCOME]`, `[WELCOME-TEST]`) garde aussi chaque trace.
 
 ### 8.3 Voir qui s'est inscrit : la page `/admin`
 
 Ouvrez **`https://www.expatmoneylab.com/admin`** (page cachée, non indexée),
 saisissez `LEADS_ADMIN_KEY` :
 
-- **Abonnés newsletter** : tableau complet (email, source, date d'inscription),
-  bouton **Rafraîchir**, export **CSV** ; la source des données est affichée
-  (`vercel-blob` = stockage durable, `+ brevo` = contacts Brevo).
+- **Abonnés newsletter** : tableau complet (email, source, date d'inscription,
+  colonne **Kit** : badge « Envoyé » / « À renvoyer »), bouton **Rafraîchir**,
+  export **CSV** ; la source des données est affichée (`vercel-blob` = stockage
+  durable, `+ brevo` = contacts Brevo).
+- **Renvoyer le kit** : un clic sur « Renvoyer » à droite d'un abonné renvoie
+  l'email du Starter Kit à cette adresse (utile : « je n'ai rien reçu »).
 - Les mêmes contacts existent aussi dans **Brevo → Contacts**.
 
 ### 8.4 Newsletter mensuelle (l'envoi convenu)

@@ -6,7 +6,7 @@ import { db } from "@/lib/db";
 // Brevo holds the same contacts for campaigns, and SQLite (/tmp) is only an
 // ephemeral local cache. Readers here power /api/leads and /api/newsletter/send.
 
-export type Lead = { email: string; source: string; createdAt: string };
+export type Lead = { email: string; source: string; createdAt: string; welcomeSent?: string };
 
 const CREATE_TABLE = `CREATE TABLE IF NOT EXISTS "Subscriber" (
   "id" TEXT PRIMARY KEY NOT NULL,
@@ -26,7 +26,14 @@ export async function readBlobLeads(): Promise<Lead[] | null> {
       const text = await new Response(res.stream).text();
       try {
         const parsed = JSON.parse(text) as Lead;
-        if (parsed && typeof parsed.email === "string") leads.push(parsed);
+        if (parsed && typeof parsed.email === "string") {
+          leads.push({
+            email: parsed.email,
+            source: typeof parsed.source === "string" ? parsed.source : "website",
+            createdAt: typeof parsed.createdAt === "string" ? parsed.createdAt : "",
+            welcomeSent: typeof parsed.welcomeSent === "string" ? parsed.welcomeSent : undefined,
+          });
+        }
       } catch {
         // skip malformed records
       }

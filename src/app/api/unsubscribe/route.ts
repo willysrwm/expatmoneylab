@@ -1,7 +1,7 @@
 import { NextRequest } from "next/server";
-import { createHmac } from "node:crypto";
 import { del } from "@vercel/blob";
 import { db } from "@/lib/db";
+import { isValidEmail, unsubscribeToken } from "@/lib/email";
 
 // ── One-click unsubscribe (GDPR / CAN-SPAM friendly) ─────────────────────────
 // Every email the site sends (welcome + monthly newsletter) ends with a link:
@@ -16,15 +16,6 @@ import { db } from "@/lib/db";
 //   2. Blob   → deletes leads/<sha256>.json (address removed from export)
 //   3. SQLite → deletes the local row
 // Then it shows a small confirmation page.
-
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-
-function expectedToken(email: string): string | null {
-  const secret =
-    process.env.UNSUBSCRIBE_SECRET || process.env.LEADS_ADMIN_KEY || process.env.BREVO_API_KEY;
-  if (!secret) return null;
-  return createHmac("sha256", secret).update(email.toLowerCase()).digest("hex").slice(0, 32);
-}
 
 function page(title: string, body: string): string {
   return `<!DOCTYPE html>
@@ -61,11 +52,11 @@ export async function GET(req: NextRequest) {
   const email = (params.get("email") ?? "").trim().toLowerCase();
   const token = params.get("token") ?? "";
 
-  if (!EMAIL_RE.test(email)) {
+  if (!isValidEmail(email)) {
     return new Response(page("Invalid link", "This unsubscribe link is incomplete. Please use the exact link from your email."), { status: 400, headers: { "Content-Type": "text/html; charset=utf-8" } });
   }
 
-  const expected = expectedToken(email);
+  const expected = unsubscribeToken(email);
   if (!expected) {
     return new Response(
       page("Service unavailable", "Unsubscribe is not configured yet. Set UNSUBSCRIBE_SECRET (or LEADS_ADMIN_KEY) in Vercel → Settings → Environment Variables and redeploy."),

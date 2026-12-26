@@ -7,7 +7,7 @@ import { useCallback, useEffect, useState } from "react";
 // renvoyée par les endpoints. La clé est gardée uniquement dans ce navigateur
 // (localStorage) et jamais envoyée ailleurs qu'aux endpoints protégés.
 
-type Lead = { email: string; source: string; createdAt: string };
+type Lead = { email: string; source: string; createdAt: string; welcomeSent?: string };
 
 type LeadsResponse = {
   ok: boolean;
@@ -56,7 +56,11 @@ export function AdminDashboard() {
   const [leadsError, setLeadsError] = useState("");
   const [loadingLeads, setLoadingLeads] = useState(false);
 
-  // Newsletter
+  // Kit de démarrage : diagnostic + renvoi manuel
+  const [testEmail, setTestEmail] = useState("");
+  const [testResult, setTestResult] = useState<{ ok: boolean; text: string } | null>(null);
+  const [kitBusy, setKitBusy] = useState(false);
+  const [resendError, setResendError] = useState("");
   const [subject, setSubject] = useState("Your monthly Expat Money update");
   const [intro, setIntro] = useState(
     "Here is your short monthly update — new guides, fee changes that matter, and eligibility rules worth knowing. No spam, unsubscribe anytime."
@@ -125,6 +129,47 @@ export function AdminDashboard() {
     setLeads([]);
     setPreview(null);
     setSendResult(null);
+  };
+
+  /** Envoie le kit de démarrage à une adresse (panneau de test ou « Renvoyer »). */
+  const sendKit = async (email: string, fromPanel: boolean) => {
+    const target = email.trim().toLowerCase();
+    if (!target) return;
+    setKitBusy(true);
+    if (fromPanel) setTestResult(null);
+    else setResendError("");
+    try {
+      const res = await fetch("/api/newsletter/test-welcome", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ key, email: target }),
+      });
+      const data = (await res.json()) as { ok: boolean; message?: string; error?: string; detail?: string };
+      if (!res.ok || !data.ok) {
+        const text = [data.error, data.detail].filter(Boolean).join(" ") || "Échec de l'envoi.";
+        if (fromPanel) setTestResult({ ok: false, text });
+        else setResendError(text);
+        if (res.status === 403) {
+          window.localStorage.removeItem(KEY_STORAGE);
+          setConnected(false);
+        }
+        return;
+      }
+      if (fromPanel) {
+        setTestResult({ ok: true, text: data.message ?? `Email envoyé à ${target}.` });
+      } else {
+        // succès : le badge de la ligne passe à « Envoyé »
+        setLeads((prev) =>
+          prev.map((l) => (l.email === target ? { ...l, welcomeSent: new Date().toISOString() } : l))
+        );
+      }
+    } catch {
+      const text = "Impossible de contacter le serveur.";
+      if (fromPanel) setTestResult({ ok: false, text });
+      else setResendError(text);
+    } finally {
+      setKitBusy(false);
+    }
   };
 
   const refreshPreview = async () => {
@@ -269,6 +314,12 @@ export function AdminDashboard() {
           </p>
         )}
 
+        {resendError && (
+          <p className="mb-3 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
+            Renvoi impossible — {resendError}
+          </p>
+        )}
+
         {leadsError ? (
           <p className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">{leadsError}</p>
         ) : leads.length === 0 ? (
@@ -283,6 +334,7 @@ export function AdminDashboard() {
                   <th className="px-4 py-2.5 font-semibold">Email</th>
                   <th className="px-4 py-2.5 font-semibold">Source</th>
                   <th className="px-4 py-2.5 font-semibold">Inscrit le</th>
+                  <th className="px-4 py-2.5 font-semibold">Kit</th>
                 </tr>
               </thead>
               <tbody>
@@ -291,11 +343,70 @@ export function AdminDashboard() {
                     <td className="px-4 py-2.5 font-medium text-slate-900">{lead.email}</td>
                     <td className="px-4 py-2.5 text-slate-600">{lead.source}</td>
                     <td className="px-4 py-2.5 text-slate-600">{formatDate(lead.createdAt)}</td>
+                    <td className="px-4 py-2.5">
+                      <div className="flex items-center gap-2">
+                        <span
+                          className={
+                            lead.welcomeSent
+                              ? "rounded-full bg-teal-50 px-2 py-0.5 text-xs font-medium text-teal-700"
+                              : "rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-500"
+                          }
+                        >
+                          {lead.welcomeSent ? "Envoyé" : "À renvoyer"}
+                        </span>
+                        <button
+                          onClick={() => sendKit(lead.email, false)}
+                          disabled={kitBusy}
+                          className="text-xs font-medium text-teal-700 underline underline-offset-2 hover:text-teal-900 disabled:opacity-40"
+                        >
+                          Renvoyer
+                        </button>
+                      </div>
+                    </td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
+        )}
+      </section>
+
+      {/* ── Email de test (diagnostic Brevo) ── */}
+      <section className="mb-8 rounded-2xl border bg-white p-6 shadow-sm">
+        <h2 className="mb-1 text-lg font-bold text-slate-900">Email de test (diagnostic Brevo)</h2>
+        <p className="mb-4 text-sm text-slate-600">
+          Envoie le kit de démarrage à n&apos;importe quelle adresse et affiche la réponse exacte de
+          Brevo — pratique pour vérifier l&apos;expéditeur et la configuration sans attendre une
+          inscription réelle. Si l&apos;envoi échoue, la cause apparaît ci-dessous.
+        </p>
+        <div className="flex flex-col gap-2 sm:flex-row">
+          <label htmlFor="kit-test-email" className="sr-only">
+            Adresse de test
+          </label>
+          <input
+            id="kit-test-email"
+            type="email"
+            value={testEmail}
+            onChange={(e) => setTestEmail(e.target.value)}
+            placeholder="votre-adresse@exemple.com"
+            className="h-11 flex-1 rounded-lg border border-slate-300 px-3 text-sm outline-none focus:border-teal-600"
+          />
+          <button
+            onClick={() => sendKit(testEmail, true)}
+            disabled={kitBusy || !testEmail.trim()}
+            className="h-11 rounded-lg bg-teal-700 px-4 text-sm font-semibold text-white transition hover:bg-teal-800 disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            {kitBusy ? "Envoi en cours…" : "Envoyer le kit de test"}
+          </button>
+        </div>
+        {testResult && (
+          <p
+            className={`mt-3 rounded-lg px-4 py-3 text-sm ${
+              testResult.ok ? "bg-teal-50 text-teal-800" : "bg-red-50 text-red-700"
+            }`}
+          >
+            {testResult.text}
+          </p>
         )}
       </section>
 

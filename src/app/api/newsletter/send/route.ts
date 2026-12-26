@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
-import { createHmac } from "node:crypto";
 import { readLeads } from "@/lib/leads";
 import { SITE } from "@/lib/data/site";
+import { brevoSender, unsubscribeLink } from "@/lib/email";
 
 // ── Monthly newsletter sender ────────────────────────────────────────────────
 // The site promises "one short update per month: new guides, fee changes that
@@ -56,12 +56,10 @@ function esc(s: string): string {
   return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 
-function unsubscribeLink(email: string): string | null {
-  const secret =
-    process.env.UNSUBSCRIBE_SECRET || process.env.LEADS_ADMIN_KEY || process.env.BREVO_API_KEY;
-  if (!secret) return null;
-  const token = createHmac("sha256", secret).update(email.toLowerCase()).digest("hex").slice(0, 32);
-  return `${SITE.url}/api/unsubscribe?email=${encodeURIComponent(email)}&token=${token}`;
+function unsubscribeLinkFor(email: string): string | null {
+  // The shared helper needs an origin; the monthly email links always point to
+  // the canonical site URL, so pass SITE.url as the base.
+  return unsubscribeLink(email, SITE.url);
 }
 
 function renderHtml(c: Content, unsubUrl: string | null): string {
@@ -124,35 +122,13 @@ ${unsubUrl ? `\nUnsubscribe: ${unsubUrl}` : "\nUnsubscribe: reply to this email 
 Expat Money Lab`;
 }
 
-async function brevoSender(): Promise<{ name: string; email: string } | null> {
-  const key = process.env.BREVO_API_KEY;
-  if (!key) return null;
-  const envEmail = process.env.BREVO_SENDER_EMAIL?.trim();
-  if (envEmail) {
-    return { name: process.env.BREVO_SENDER_NAME?.trim() || "Expat Money Lab", email: envEmail };
-  }
-  // fallback: the Brevo account email (auto-validated as a sender)
-  try {
-    const res = await fetch("https://api.brevo.com/v3/account", {
-      headers: { "api-key": key, accept: "application/json" },
-    });
-    if (res.ok) {
-      const data = (await res.json()) as { email?: string };
-      if (data.email) return { name: process.env.BREVO_SENDER_NAME?.trim() || "Expat Money Lab", email: data.email };
-    }
-  } catch {
-    // fall through
-  }
-  return null;
-}
-
 async function sendOne(
   key: string,
   sender: { name: string; email: string },
   to: string,
   content: Content
 ): Promise<string | null> {
-  const unsubUrl = unsubscribeLink(to);
+  const unsubUrl = unsubscribeLinkFor(to);
   const res = await fetch("https://api.brevo.com/v3/smtp/email", {
     method: "POST",
     headers: { "api-key": key, "Content-Type": "application/json", accept: "application/json" },
@@ -249,7 +225,7 @@ async function deliver({
       recipients: emails.length,
       provider,
       subject: content.subject,
-      preview: renderHtml(content, unsubscribeLink(emails[0])),
+      preview: renderHtml(content, unsubscribeLinkFor(emails[0])),
     });
   }
 
