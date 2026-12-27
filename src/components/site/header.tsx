@@ -163,7 +163,17 @@ export function SiteHeader({ onNavigate, activeSection }: Props) {
               <Button
                 size="sm"
                 className="btn-shine hidden h-9 gap-1.5 bg-gradient-to-r from-[#00AE78] to-[#007A4C] px-3.5 text-white shadow-md shadow-primary/25 transition-transform hover:scale-[1.03] sm:inline-flex"
-                onClick={() => go("newsletter")}
+                onClick={() => {
+                  setOpen(false);
+                  document
+                    .getElementById("starter-kit")
+                    ?.scrollIntoView({ behavior: "smooth", block: "center" });
+                  window.setTimeout(() => {
+                    (document.getElementById("starter-kit-email") as HTMLInputElement | null)?.focus({
+                      preventScroll: true,
+                    });
+                  }, 500);
+                }}
               >
                 <Gift className="size-4" aria-hidden />
                 Free Starter Kit
@@ -174,7 +184,7 @@ export function SiteHeader({ onNavigate, activeSection }: Props) {
                 className="btn-shine hidden h-9 gap-1.5 bg-gradient-to-r from-[#00AE78] to-[#007A4C] px-3.5 text-white shadow-md shadow-primary/25 transition-transform hover:scale-[1.03] sm:inline-flex"
                 asChild
               >
-                <Link href="/#newsletter">
+                <Link href="/#starter-kit">
                   <Gift className="size-4" aria-hidden />
                   Free Starter Kit
                 </Link>
@@ -249,7 +259,17 @@ export function SiteHeader({ onNavigate, activeSection }: Props) {
                     {homeMode ? (
                       <Button
                         className="btn-shine h-11 w-full gap-1.5 bg-gradient-to-r from-[#00AE78] to-[#007A4C] text-white shadow-md shadow-primary/25"
-                        onClick={() => go("newsletter")}
+                        onClick={() => {
+                          setOpen(false);
+                          document
+                            .getElementById("starter-kit")
+                            ?.scrollIntoView({ behavior: "smooth", block: "center" });
+                          window.setTimeout(() => {
+                            (document.getElementById("starter-kit-email") as HTMLInputElement | null)?.focus({
+                              preventScroll: true,
+                            });
+                          }, 500);
+                        }}
                       >
                         <Gift className="size-4" aria-hidden />
                         Get the free Starter Kit
@@ -260,7 +280,7 @@ export function SiteHeader({ onNavigate, activeSection }: Props) {
                         className="btn-shine h-11 w-full gap-1.5 bg-gradient-to-r from-[#00AE78] to-[#007A4C] text-white shadow-md shadow-primary/25"
                         asChild
                       >
-                        <Link href="/#newsletter" onClick={() => setOpen(false)}>
+                        <Link href="/#starter-kit" onClick={() => setOpen(false)}>
                           <Gift className="size-4" aria-hidden />
                           Get the free Starter Kit
                           <ArrowRight className="size-4" aria-hidden />

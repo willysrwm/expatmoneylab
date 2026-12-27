@@ -8,9 +8,12 @@ import Link from "next/link";
 import {
   ArrowRight,
   BookOpen,
+  Briefcase,
   Building2,
   CheckCircle2,
   ClipboardCheck,
+  CreditCard,
+  Gauge,
   Globe2,
   Landmark,
   PiggyBank,
@@ -24,7 +27,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Separator } from "@/components/ui/separator";
 import { FTC_DISCLOSURE, NO_ADVICE_NOTICE } from "@/lib/data/affiliates";
 import { SITE } from "@/lib/data/site";
-import { HeroCarousel } from "./hero-carousel";
+import { HeroSignup } from "./hero-signup";
 import { SiteFooter } from "./site-footer";
 import { Reveal } from "./reveal";
 
@@ -41,9 +44,9 @@ export function Hero({ onNavigate }: { onNavigate: (id: string) => void }) {
       </div>
 
       <div className="relative mx-auto max-w-6xl">
-        {/* Two-column hero on desktop (text left, carousel right — everything
-            visible on a 14" laptop without scrolling); stacked on mobile/tablet. */}
-        <div className="grid items-center gap-8 lg:grid-cols-[1fr_1.15fr] lg:gap-12">
+        {/* Two-column hero on desktop (text left, signup card right — Credit
+            Karma-style: joining the list is the first action) */}
+        <div className="grid items-center gap-8 lg:grid-cols-[1.1fr_1fr] lg:gap-12">
           {/* Text column — centered when stacked, left-aligned beside the carousel on desktop */}
           <div className="mx-auto w-full max-w-2xl text-center lg:mx-0 lg:max-w-none lg:text-left">
             <Badge variant="outline" className="anim-fade-up max-w-full whitespace-normal border-primary/40 bg-primary/10 text-primary">
@@ -70,7 +73,7 @@ export function Hero({ onNavigate }: { onNavigate: (id: string) => void }) {
               className="anim-fade-up mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row lg:justify-start"
               style={{ animationDelay: "270ms" }}
             >
-              <Button size="lg" className="btn-shine h-12 bg-gradient-to-r from-[#00AE78] to-[#007A4C] px-6 text-base shadow-md shadow-primary/25 transition-transform hover:scale-[1.03]" onClick={() => onNavigate("calculator")}>
+              <Button size="lg" variant="outline" className="h-12 px-6 text-base transition-transform hover:scale-[1.03] hover:border-primary/50 hover:text-primary" onClick={() => onNavigate("calculator")}>
                 <Send className="mr-2 size-4" aria-hidden />
                 Check my transfer fees
               </Button>
@@ -92,10 +95,10 @@ export function Hero({ onNavigate }: { onNavigate: (id: string) => void }) {
             </ul>
           </div>
 
-          {/* Featured carousel — full-bleed on mobile (bigger photos); sits beside
-              the text on desktop, vertically centered, always fully on screen */}
-          <div className="anim-fade-in -mx-4 mt-2 sm:mx-auto sm:mt-0 sm:w-full sm:max-w-3xl lg:max-w-none" style={{ animationDelay: "450ms" }}>
-            <HeroCarousel onNavigate={onNavigate} />
+          {/* Signup-first card — the Starter Kit email is claimed from the very
+              first screen, exactly like a login box on consumer fintech sites */}
+          <div className="anim-fade-in mx-auto w-full max-w-md lg:mx-0 lg:max-w-none" style={{ animationDelay: "450ms" }}>
+            <HeroSignup />
           </div>
         </div>
       </div>
@@ -103,8 +106,10 @@ export function Hero({ onNavigate }: { onNavigate: (id: string) => void }) {
   );
 }
 
-// Every listed item links to its matching explainer text, so visitors can go
-// straight from the pillar overview to the corresponding guide.
+// Six activity areas (Credit-Karma-style breadth, expat focus). Every link
+// points to a real guide or tool; the "coming next" card collects the
+// verticals currently in production and converts that interest into
+// newsletter signups instead of a dead end.
 const PILLARS: {
   icon: typeof Building2;
   title: string;
@@ -115,57 +120,91 @@ const PILLARS: {
 }[] = [
   {
     icon: Building2,
-    title: "Neo-banking",
-    period: "Guides live now",
+    title: "Bank accounts",
+    period: "2 guides",
     description:
-      "Wise, Revolut and newcomer-friendly accounts: who accepts you without credit history, what documents you need, and in what order to apply.",
+      "Open a real bank account without a credit history — US and UK paths, the exact documents to prepare, and the order to follow.",
     items: [
-      { label: "No-credit-history accounts", href: "/guides/us-bank-account-new-arrivals-no-credit-history" },
-      { label: "Multi-currency setups", href: "/guides/multi-currency-account-digital-nomads" },
-      { label: "Cards & everyday spending", href: "/guides/revolut-without-credit-history-newcomer-guide" },
+      { label: "US accounts, no credit check", href: "/guides/us-bank-account-new-arrivals-no-credit-history" },
+      { label: "UK accounts, no credit check", href: "/guides/uk-bank-account-new-arrival-no-credit-history" },
     ],
     cta: { label: "All banking guides", href: "/guides" },
   },
   {
-    icon: Landmark,
-    title: "Money transfers",
-    period: "Calculator + global guide",
+    icon: CreditCard,
+    title: "Cards & neo-banking",
+    period: "3 guides",
+    description:
+      "Wise, Revolut and multi-currency setups: who accepts newcomers without local history, what it costs day to day, and what to avoid.",
+    items: [
+      { label: "Revolut without credit history", href: "/guides/revolut-without-credit-history-newcomer-guide" },
+      { label: "Open Wise before moving", href: "/guides/open-wise-account-before-moving-abroad" },
+      { label: "Multi-currency for nomads", href: "/guides/multi-currency-account-digital-nomads" },
+    ],
+    cta: { label: "Compare card options", href: "/guides" },
+  },
+  {
+    icon: Send,
+    title: "Send money home",
+    period: "Calculator + 2 guides",
     description:
       "The real cost of moving money between countries — wire fees, FX margins, correspondent charges — and the transparent alternative.",
     items: [
       { label: "Fee calculator", href: "/#calculator" },
-      { label: "Bank vs Wise comparisons", href: "/guides/wise-vs-traditional-bank-transfer-fees" },
-      { label: "Global remittances guide", href: "/guides/send-money-home-low-fees-any-country" },
+      { label: "Bank vs Wise, real fees", href: "/guides/wise-vs-traditional-bank-transfer-fees" },
+      { label: "Cheapest way, any corridor", href: "/guides/send-money-home-low-fees-any-country" },
     ],
     cta: { label: "Open the fee calculator", href: "/#calculator" },
   },
   {
+    icon: Briefcase,
+    title: "Work & getting paid",
+    period: "1 guide",
+    description:
+      "Freelancing or working remotely across borders: receive international payments without losing 5–10% on every invoice.",
+    items: [
+      { label: "Receive payments as a freelancer", href: "/guides/get-paid-remote-work-anywhere" },
+    ],
+    cta: { label: "Read the payments guide", href: "/guides/get-paid-remote-work-anywhere" },
+  },
+  {
     icon: TrendingUp,
     title: "Beginner investing",
-    period: "Guide live now",
+    period: "1 guide",
     description:
       "Your first broker as a newcomer: eligibility, safety checks, and simple setups — no day-trading fantasies, just the boring path that works.",
     items: [
-      { label: "Broker eligibility guides", href: "/guides/start-investing-small-amounts-newcomer-broker" },
-      { label: "First portfolio basics", href: "/guides/start-investing-small-amounts-newcomer-broker" },
+      { label: "Investing with small amounts", href: "/guides/start-investing-small-amounts-newcomer-broker" },
       { label: "Safety & regulation checks", href: "/how-we-test" },
     ],
     cta: { label: "Read the investing guide", href: "/guides/start-investing-small-amounts-newcomer-broker" },
+  },
+  {
+    icon: Gauge,
+    title: "Credit score & insurance",
+    period: "Coming next",
+    description:
+      "In production: building credit from zero abroad, your first credit card as a newcomer, and the insurance basics that actually matter on arrival.",
+    items: [
+      { label: "Be first to know — join the list", href: "/#starter-kit" },
+    ],
+    cta: { label: "Get notified when it lands", href: "/#starter-kit" },
   },
 ];
 
 export function Pillars() {
   return (
     <section className="px-4 py-14">
-      <div className="mx-auto max-w-5xl">
+      <div className="mx-auto max-w-6xl">
         <Reveal className="mb-8 text-center">
-          <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">Three pillars, one order of operations</h2>
-          <p className="mx-auto mt-2 max-w-xl text-muted-foreground">
-            Most newcomers do these in the wrong order and pay for it for years. Banking first,
-            transfers second, investing third.
+          <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">Six activities, one order of operations</h2>
+          <p className="mx-auto mt-2 max-w-2xl text-muted-foreground">
+            Banking first, transfers second, investing third — and the same discipline as we grow
+            into credit, insurance and taxes. Most newcomers do these in the wrong order and pay
+            for it for years.
           </p>
         </Reveal>
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {PILLARS.map((p, i) => (
             <Reveal key={p.title} delay={i * 130}>
               <Card className="card-lift relative h-full overflow-hidden p-6">
