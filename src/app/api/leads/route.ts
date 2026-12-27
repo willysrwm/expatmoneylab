@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { readBlobLeads, readSqliteLeads, toCsv, type Lead } from "@/lib/leads";
+import { safeEqual } from "@/lib/security";
 
 // ── Admin export of the newsletter email database ────────────────────────────
 //   GET /api/leads?key=LEADS_ADMIN_KEY            → JSON  { count, leads }
@@ -24,7 +25,7 @@ export async function GET(req: NextRequest) {
       { status: 403 }
     );
   }
-  if ((params.get("key") ?? "") !== adminKey) {
+  if (!safeEqual(params.get("key") ?? "", adminKey)) {
     return NextResponse.json({ ok: false, error: "Invalid admin key." }, { status: 403 });
   }
 

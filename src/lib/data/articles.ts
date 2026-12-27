@@ -1,4 +1,4 @@
-// FILE LOCATION: src/lib/data/articles.ts — all 9 guides' content lives here.
+// FILE LOCATION: src/lib/data/articles.ts — all 10 guides' content lives here.
 // To add a new guide: copy the shape of an existing entry and append it to ARTICLES.
 import { PARTNERS } from "./affiliates";
 
@@ -111,11 +111,8 @@ export const ARTICLES: Article[] = [
         text: "App-based US institutions such as SoFi bundle checking, savings and investing with no monthly account fees, and a checking account involves no credit check. They are full US financial institutions though: expect to provide an SSN or ITIN during signup. Once your number arrives, they become one of the smoothest accounts to run day to day.",
       },
       {
-        type: "cta",
-        partnerId: "sofi",
-        heading: "Once your SSN/ITIN is ready",
-        text: "SoFi combines checking, savings and investing in one app with no account fees on its core services.",
-        buttonLabel: "See SoFi's current offer",
+        type: "tip",
+        text: "Once your SSN or ITIN is in hand, app-based US institutions that bundle checking, savings and investing with no monthly account fees (SoFi and similar) become smooth everyday accounts — and a clean checking history strengthens your card applications.",
       },
       { type: "h3", text: "5–6. Traditional banks with newcomer-friendly branches" },
       {
@@ -1120,6 +1117,162 @@ export const ARTICLES: Article[] = [
             a: "Open a multi-currency account that issues USD account details, share those details with your US clients, and they pay you exactly like a local vendor. The dollars sit in your balance until you decide to convert — no forced conversion at the provider's rate on arrival day, and no US bank account required.",
           },
         ],
+      },
+    ],
+  },
+  {
+    slug: "first-credit-card-newcomer-no-credit-history",
+    title: "Your First Credit Card as a Newcomer: Build Credit From Zero (US, UK & EU, 2026)",
+    metaDescription:
+      "No credit history? Here is how newcomers actually get a first card — secured cards in the US, credit builder cards in the UK, the bank-first path in the EU — and the rules that make a score move.",
+    targetKeyword: "first credit card no credit history",
+    secondaryKeywords: [
+      "secured credit card for newcomers",
+      "credit builder card uk",
+      "first credit card for immigrants",
+      "how to build credit from zero",
+      "credit card without ssn",
+      "no credit history credit card",
+    ],
+    category: "Credit building",
+    readMinutes: 10,
+    updated: "December 2026",
+    blocks: [
+      {
+        type: "p",
+        text: "Every newcomer meets the same paradox: you need credit history to get credit, and you need credit to build history. The paradox is real but temporary. Each country on this site has starter products that are deliberately built for an empty file — deposit-secured cards in the US, credit builder cards in the UK, and a bank-relationship path across the EU — and each of them can put a real, clean history behind your name within six to twelve months. What decides success is not luck, it is sequence: account first, address registered, then exactly one starter card, used small and repaid in full. This guide walks through the options per region and the rules that make a score actually move.",
+      },
+      {
+        type: "image",
+        src: "/images/guides/first-credit-card-newcomer.png",
+        alt: "A newcomer holding their first credit card at a kitchen table, laptop showing a banking dashboard",
+        caption: "A first card is a tool for building history, not a source of rewards: small spend, full repayment, every month.",
+      },
+      { type: "h2", text: "Why issuers hesitate — and why a blank file is not a bad file" },
+      {
+        type: "p",
+        text: "Credit bureaus are national. Experian US does not know what your bank in São Paulo, Casablanca or Manila thinks of you, so a fresh arrival reads as \"no file\" — not as a bad file. Issuers know the difference: many have products that underwrite without a score at all, either against a refundable deposit you control or against your real banking behavior once you have a local account. That is why the first weeks in a new country are not wasted time — the account you open and the salary that lands in it are themselves your underwriting file.",
+      },
+      { type: "h2", text: "The US: secured cards are the default starter" },
+      {
+        type: "p",
+        text: "The classic American starter is the secured card: you place a refundable deposit (typically 200 dollars) and that deposit becomes your credit limit. The card works like any Visa or Mastercard, and — this is the part that matters — the issuer reports your payments to the three US bureaus (Experian, Equifax and TransUnion), which is what actually builds the file. Handle it well and you either graduate to a normal card or close it and get the deposit back. Realistic paths for someone with no SSN and no history:",
+      },
+      {
+        type: "list",
+        items: [
+          "Secured cards from mainstream issuers: the standard route. Most require an SSN or ITIN — if you work in the US without an SSN, filing the W-7 for an ITIN early removes the biggest paperwork block.",
+          "Bank-history underwriting: some fintech cards approve on your account activity instead of a score — no deposit, and the better-known ones carry no annual fee. You link your bank; they evaluate cash flow.",
+          "Credit-builder loans: a small amount held in savings while you make fixed monthly payments, reported like any installment loan. Pairing one with a secured card builds both account types at once.",
+          "The home-country bridge: if you held a card with a global issuer abroad, ask before applying anywhere — American Express runs a Global Card Transfer program for existing cardmembers moving between countries, and some US issuers evaluate foreign history through services like Nova Credit.",
+        ],
+      },
+      {
+        type: "tip",
+        text: "Before you apply anywhere, confirm the card reports to all three bureaus. A starter product that does not report to Experian, Equifax and TransUnion builds convenience, not credit.",
+      },
+      {
+        type: "cta",
+        partnerId: "wise",
+        visual: "/images/wise/globe-web.png",
+        heading: "Fund your deposit without losing 2–4% on the way",
+        text: "The hidden first step of a secured card is moving your own money over cheaply. A multi-currency account lets you bring the deposit and your first months of spending at the mid-market rate.",
+        buttonLabel: "Set up Wise before you apply",
+      },
+      { type: "h2", text: "The UK: credit builder cards and the electoral roll" },
+      {
+        type: "p",
+        text: "The UK has the most developed starter market of the three regions: cards explicitly designed for thin or empty files. Expect a low starting limit (typically a few hundred to around 1,500 pounds) and a high APR — often 25–35% — which is exactly why this only works as a paid-in-full tool. Managed that way, three to six months of on-time usage is usually enough for a first score to appear across Experian, Equifax and TransUnion. The playbook:",
+      },
+      {
+        type: "list",
+        items: [
+          "Credit builder cards from mainstream and specialist lenders — Barclaycard Forward, Capital One Classic, or builder cards from lenders such as Aqua and Vanquis — are designed to approve where standard cards refuse.",
+          "Run a soft-search eligibility check first. Every major lender and comparison site shows your approval odds without a hard search — never apply blind.",
+          "Register on the electoral roll at your new address if your visa status allows it. For UK credit checks, this is the single fastest credibility upgrade most newcomers can make.",
+          "Report your rent: services such as CreditLadder or Canopy add your monthly rent payments to your UK file, turning your biggest regular payment into history.",
+          "One card, one small recurring charge, autopay in full — the UK model rewards exactly the same boring rhythm as the US one.",
+        ],
+      },
+      { type: "h2", text: "The EU: you often don't need to build credit the American way" },
+      {
+        type: "p",
+        text: "Continental Europe mostly does not run US-style score marketplaces, and the honest advice is different: in most EU countries you build standing through ordinary, registered financial life rather than through a dedicated starter card. In Germany, your SCHUFA score forms from regular activity — a local bank account, a phone contract in your name, utility payments — and you can check it with one free self-inquiry per year. France has no everyday consumer score at all: the FICP register only lists payment incidents, so banks decide largely on income proof and account behavior. The Netherlands registers most consumer credit in the BKR database — card facilities above a small threshold included — which cuts both ways: the account builds your record, late payments mark it. Spain and Ireland lean on lighter registry checks and the bank's own judgment.",
+      },
+      {
+        type: "p",
+        text: "The local sequence is therefore: residence registration, local bank account, three to six months of salary and activity, then ask your own bank about their credit card or a deferred-debit card — decisions there lean on the account relationship you already have, more than on any score you must deliberately build. Until that day, a multi-currency debit card covers arrival spending without the 2–3% foreign transaction fee most local cards add.",
+      },
+      { type: "h2", text: "The rules that actually move a score" },
+      {
+        type: "table",
+        head: ["What is measured (US FICO model)", "Weight", "The newcomer's play"],
+        rows: [
+          ["Payment history", "35%", "Autopay the statement in full, every month, from day one"],
+          ["Amounts owed (utilization)", "30%", "Keep the balance under 30% of the limit — under 10% is even better"],
+          ["Length of history", "15%", "Keep your first card open; it becomes your oldest account"],
+          ["Credit mix", "10%", "Ignore it — one card is enough"],
+          ["New credit", "10%", "One application every few months, never a same-week spree"],
+        ],
+      },
+      {
+        type: "p",
+        text: "UK agencies weight these factors in broadly similar proportions, with model differences between Experian, Equifax and TransUnion. The strategy transfers unchanged to every region on this site: pay on time, use a little, stay patient. Nothing else you can do moves a file faster than those three habits.",
+      },
+      { type: "h2", text: "Your first 90 days, step by step" },
+      {
+        type: "list",
+        items: [
+          "Days 1–14: open the local account (plus a multi-currency account for cheap funding), register your address, and put a phone contract in your name — small registered contracts feed files like SCHUFA and anchor your address history.",
+          "Days 15–45: run one soft-search eligibility check, then apply to exactly ONE starter product. Put a small recurring cost on it — a streaming plan or the phone bill — so the activity is automatic.",
+          "Days 46–90: let autopay repay it in full, keep total spending under 30% of the limit, and verify the account actually appears on your reports — the free weekly reports at AnnualCreditReport.com in the US, free score services from the three UK agencies, or the annual SCHUFA self-inquiry in Germany.",
+          "After 6–12 months: request a product change to a no-fee unsecured card, or apply for a better one with your new history — and keep the old line open unless it charges an annual fee.",
+        ],
+      },
+      { type: "h2", text: "Five mistakes that cost newcomers real money" },
+      {
+        type: "list",
+        items: [
+          "Carrying a balance \"to build credit\". Myth: interest never helps a score. Payment history counts whether you pay in full or not — pay in full and pay zero interest.",
+          "Paying only the minimum. Starter-card APRs run high (often 25–35%); a carried balance costs more than any benefit the card will ever give you.",
+          "Applying to several cards in one week. Each application can leave a hard inquiry, and a spree reads as distress. Soft-search first, then one application at a time.",
+          "Paying an annual fee on your first card. Fee-free starter products are the norm at every bank on this page — rewards come with your second card, not your first.",
+          "Using the card for foreign-currency spending. Many first cards add a 2–3% foreign transaction fee. Keep FX spending on a multi-currency debit card and give the credit card your local-currency life.",
+        ],
+      },
+      {
+        type: "tip",
+        text: "A first card is for history, not for rewards. A 200-dollar-limit card used for one small subscription and repaid in full builds exactly the same history as a rewards card — without the risk.",
+      },
+      { type: "h2", text: "FAQ" },
+      {
+        type: "faq",
+        items: [
+          {
+            q: "Can I get a credit card without an SSN?",
+            a: "Some issuers accept an ITIN instead — you can file Form W-7 to request one — and some fintech cards underwrite on banking history with just a passport and US address. Traditional banks usually want the SSN. For a checking account it is rarely required at all; it is a paperwork question more than a credit one.",
+          },
+          {
+            q: "How long until I have a real score?",
+            a: "In the US, a FICO score needs roughly six months of reported history. UK scores often appear after one to three months of data. The EU does not always produce a score at all — registries like SCHUFA or BKR build entries from your ordinary activity, which is why the account-first sequence matters there.",
+          },
+          {
+            q: "Do I get my secured deposit back?",
+            a: "Yes. The deposit is collateral, not a fee: close the account or upgrade in good standing and it is refunded in full. Miss payments and the issuer uses it to cover the debt — that is its job.",
+          },
+          {
+            q: "Will one application hurt my (future) score?",
+            a: "A hard inquiry shaves a few points temporarily and stops mattering within months. Real damage comes from repeated applications in a short window — not from your one careful starter application.",
+          },
+          {
+            q: "Do I even need a credit card as a newcomer?",
+            a: "Not on day one — a multi-currency debit card covers arrival spending. But a credit line matters for car rentals and hotel holds, purchase protection, and above all for the day you apply for housing or a loan: a twelve-month-old clean file pays off exactly then.",
+          },
+        ],
+      },
+      {
+        type: "p",
+        text: "Sequence beats luck: account, address, one starter card, small spend, full repayment, patience. Six months of that rhythm does more for your file than any quick-score hack ever will — and when the better card arrives, you will already have the oldest account a future file needs.",
       },
     ],
   },

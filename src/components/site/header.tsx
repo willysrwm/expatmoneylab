@@ -23,6 +23,7 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetTrigger, SheetTitle } from "@/components/ui/sheet";
 import { useTheme } from "next-themes";
 import { NAV_ITEMS, SITE } from "@/lib/data/site";
+import { CtaSpotlight } from "./cta-spotlight";
 
 type Props = {
   onNavigate?: (sectionId: string) => void;
@@ -73,6 +74,9 @@ export function SiteHeader({ onNavigate, activeSection }: Props) {
   const navLinkClass =
     "nav-link whitespace-nowrap rounded-md px-2.5 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground xl:px-3";
 
+  // Every nav item uses the SAME theme-following classes, including "Money
+  // Finder": no item keeps a fixed color across dark/light mode, and all of
+  // them are plain text nodes so Google Translate treats them identically.
   const renderNavItem = (item: (typeof NAV_ITEMS)[number], isDrawer: boolean, idx: number) => {
     const delay = { animationDelay: `${120 + idx * 40}ms` };
     const itemClass = isDrawer
@@ -82,23 +86,6 @@ export function SiteHeader({ onNavigate, activeSection }: Props) {
     if (item.id === "trust") {
       return (
         <Link key={item.id} href="/how-we-test" onClick={() => setOpen(false)} className={itemClass} style={isDrawer ? delay : undefined}>
-          {item.label}
-        </Link>
-      );
-    }
-    if (item.id === "finder") {
-      return (
-        <Link
-          key={item.id}
-          href="/finder"
-          onClick={() => setOpen(false)}
-          className={
-            isDrawer
-              ? "drawer-item flex w-full items-center gap-3 rounded-md px-3 py-2.5 text-left text-sm font-medium text-primary transition-colors hover:bg-accent"
-              : "nav-link whitespace-nowrap rounded-md bg-primary/10 px-2.5 py-1.5 text-sm font-medium text-primary transition-colors hover:bg-primary/20 xl:px-3"
-          }
-          style={isDrawer ? delay : undefined}
-        >
           {item.label}
         </Link>
       );
@@ -125,6 +112,8 @@ export function SiteHeader({ onNavigate, activeSection }: Props) {
 
   return (
     <>
+      {/* Attention loop (spotlight + soft bip) on the Starter Kit CTA. */}
+      <CtaSpotlight />
       {/* ── Sticky navigation bar — always at the top of every page ───────── */}
       <div
         className={`sticky top-0 z-50 border-b border-border/60 bg-background/85 backdrop-blur supports-[backdrop-filter]:bg-background/70 transition-shadow duration-300 ${
@@ -162,20 +151,22 @@ export function SiteHeader({ onNavigate, activeSection }: Props) {
             {homeMode ? (
               <Button
                 size="sm"
+                data-attention-cta
                 className="btn-shine hidden h-9 gap-1.5 bg-gradient-to-r from-[#00AE78] to-[#007A4C] px-3.5 text-white shadow-md shadow-primary/25 transition-transform hover:scale-[1.03] sm:inline-flex"
                 onClick={() => go("newsletter")}
               >
-                <Gift className="size-4" aria-hidden />
+                <Gift className="gift-icon size-4" aria-hidden />
                 Free Starter Kit
               </Button>
             ) : (
               <Button
                 size="sm"
+                data-attention-cta
                 className="btn-shine hidden h-9 gap-1.5 bg-gradient-to-r from-[#00AE78] to-[#007A4C] px-3.5 text-white shadow-md shadow-primary/25 transition-transform hover:scale-[1.03] sm:inline-flex"
                 asChild
               >
                 <Link href="/#newsletter">
-                  <Gift className="size-4" aria-hidden />
+                  <Gift className="gift-icon size-4" aria-hidden />
                   Free Starter Kit
                 </Link>
               </Button>

@@ -3,6 +3,7 @@ import { readLeads } from "@/lib/leads";
 import { SITE } from "@/lib/data/site";
 import { ARTICLES } from "@/lib/data/articles";
 import { brevoSender, emailLogoHeader, unsubscribeLink } from "@/lib/email";
+import { safeEqual } from "@/lib/security";
 
 // ── Monthly newsletter sender ────────────────────────────────────────────────
 // The site promises "one short update per month: new guides, fee changes that
@@ -211,9 +212,9 @@ function authorize(req: NextRequest, params: URLSearchParams): "key" | "cron" | 
   const adminKey = process.env.LEADS_ADMIN_KEY;
   const cronSecret = process.env.CRON_SECRET;
   const bearer = (req.headers.get("authorization") ?? "").replace(/^Bearer\s+/i, "").trim();
-  if (adminKey && bearer !== "" && bearer === adminKey) return "key";
-  if (cronSecret && bearer !== "" && bearer === cronSecret) return "cron";
-  if (adminKey && (params.get("key") ?? "") === adminKey) return "key";
+  if (adminKey && bearer !== "" && safeEqual(bearer, adminKey)) return "key";
+  if (cronSecret && bearer !== "" && safeEqual(bearer, cronSecret)) return "cron";
+  if (adminKey && safeEqual(params.get("key") ?? "", adminKey)) return "key";
   return null;
 }
 
@@ -256,7 +257,7 @@ export async function POST(req: NextRequest) {
   if (!adminKey) {
     return NextResponse.json({ ok: false, error: "LEADS_ADMIN_KEY not configured on the server." }, { status: 403 });
   }
-  if (body?.key !== adminKey) {
+  if (body?.key === undefined || !safeEqual(String(body.key), adminKey)) {
     return NextResponse.json({ ok: false, error: "Invalid admin key." }, { status: 403 });
   }
   const content = mergeContent(body);

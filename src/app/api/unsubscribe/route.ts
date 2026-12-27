@@ -2,6 +2,7 @@ import { NextRequest } from "next/server";
 import { del } from "@vercel/blob";
 import { db } from "@/lib/db";
 import { isValidEmail, unsubscribeToken } from "@/lib/email";
+import { safeEqual } from "@/lib/security";
 
 // ── One-click unsubscribe (GDPR / CAN-SPAM friendly) ─────────────────────────
 // Every email the site sends (welcome + monthly newsletter) ends with a link:
@@ -63,7 +64,7 @@ export async function GET(req: NextRequest) {
       { status: 503, headers: { "Content-Type": "text/html; charset=utf-8" } }
     );
   }
-  if (token !== expected) {
+  if (token === "" || !safeEqual(token, expected)) {
     return new Response(page("Invalid link", "This unsubscribe link is not valid. Please use the exact link from your email, or contact us."), { status: 403, headers: { "Content-Type": "text/html; charset=utf-8" } });
   }
 

@@ -23,7 +23,11 @@ export function NewsletterSection() {
 
   const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (await subscribe(email, "newsletter-section", website)) setDone(true);
+    if (await subscribe(email, "newsletter-section", website)) {
+      setDone(true);
+      // Signals CtaSpotlight to end the attention loop (spotlight + bip).
+      window.dispatchEvent(new Event("starter-kit:claimed"));
+    }
   };
 
   return (

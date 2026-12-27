@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { del, get, head, put } from "@vercel/blob";
 import { db } from "@/lib/db";
 import { isValidEmail, sendWelcomeEmail } from "@/lib/email";
+import { clientIp, rateLimit, safeEqual } from "@/lib/security";
 
 // ── Email storage: redundant provider chain ──────────────────────────────────
 // Each lead is written to EVERY provider configured via Vercel environment
@@ -190,6 +191,16 @@ export async function POST(req: NextRequest) {
     const source = typeof body?.source === "string" ? body.source.slice(0, 60) : "website";
     const honeypot = typeof body?.website === "string" ? body.website.trim() : "";
 
+    // Per-IP throttle: 5 signups per 10 minutes. A human never hits this; it
+    // stops scripts from using the endpoint as an email-bombing cannon (each
+    // signup triggers a real welcome email) or from flooding Brevo.
+    if (!rateLimit(clientIp(req))) {
+      return NextResponse.json(
+        { ok: false, error: "Too many signup attempts. Please try again later." },
+        { status: 429 }
+      );
+    }
+
     if (!isValidEmail(email)) {
       return NextResponse.json({ ok: false, error: "Please enter a valid email address." }, { status: 400 });
     }
@@ -257,7 +268,16 @@ export async function POST(req: NextRequest) {
   }
 }
 
-export async function GET() {
+export async function GET(req: NextRequest) {
+  // The subscriber count is not public information — admin key required
+  // (same key as /api/leads; the /admin dashboard uses /api/leads).
+  const adminKey = process.env.LEADS_ADMIN_KEY;
+  if (!adminKey) {
+    return NextResponse.json({ ok: false, error: "Admin key not configured." }, { status: 403 });
+  }
+  if (!safeEqual(req.nextUrl.searchParams.get("key") ?? "", adminKey)) {
+    return NextResponse.json({ ok: false, error: "Invalid admin key." }, { status: 403 });
+  }
   try {
     const count = await db.$queryRaw`SELECT COUNT(*) as c FROM "Subscriber"`;
     const total = Array.isArray(count) && count.length > 0 ? Number((count[0] as { c: number }).c) : 0;

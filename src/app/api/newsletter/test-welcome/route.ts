@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { isValidEmail, sendWelcomeEmail } from "@/lib/email";
+import { safeEqual } from "@/lib/security";
 
 // ── Welcome-email diagnostic / resend tool (admin only) ──────────────────────
 // Sends the Starter Kit welcome email to ONE address and returns Brevo's exact
@@ -23,7 +24,7 @@ export async function POST(req: NextRequest) {
     );
   }
   const key = body?.key ?? params.get("key") ?? "";
-  if (key !== adminKey) {
+  if (!safeEqual(key, adminKey)) {
     return NextResponse.json({ ok: false, error: "Invalid admin key." }, { status: 403 });
   }
 
