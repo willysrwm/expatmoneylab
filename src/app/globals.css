@@ -155,6 +155,52 @@
   to { opacity: 1; transform: translateX(0); }
 }
 
+/* ── Starter Kit spotlight (homepage only) ──────────────────────────────────
+   Activated the moment the site opens: StarterKitSpotlight adds the class
+   "kit-spotlight" to <html> and removes it the instant the visitor clicks
+   the green "Free Starter Kit" button (or starts filling the signup card).
+   While active: a golden spotlight pulse around the green button + the gift
+   badge beside it, and the gift wiggles gently. See the matching soft bip
+   in starter-kit-spotlight.tsx. */
+
+@keyframes kit-spot-halo {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 185, 0, 0); }
+  50% { box-shadow: 0 0 22px 5px rgba(255, 185, 0, 0.55), 0 0 4px 1px rgba(255, 255, 255, 0.5); }
+}
+
+@keyframes kit-spot-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.045); }
+}
+
+@keyframes kit-gift-wiggle {
+  0%, 100% { transform: rotate(-9deg); }
+  50% { transform: rotate(9deg) translateY(-2px); }
+}
+
+html.kit-spotlight .kit-spot-target {
+  animation:
+    kit-spot-halo 1.7s ease-in-out infinite,
+    kit-spot-breathe 1.7s ease-in-out infinite;
+}
+
+html.kit-spotlight .kit-spot-gift {
+  animation: kit-gift-wiggle 0.85s ease-in-out infinite;
+  box-shadow: 0 0 16px 4px rgba(255, 185, 0, 0.65);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* No flashing for reduced-motion visitors — a calm steady glow instead. */
+  html.kit-spotlight .kit-spot-target {
+    animation: none !important;
+    box-shadow: 0 0 18px 4px rgba(255, 185, 0, 0.45) !important;
+  }
+  html.kit-spotlight .kit-spot-gift {
+    animation: none !important;
+    box-shadow: 0 0 14px 3px rgba(255, 185, 0, 0.5) !important;
+  }
+}
+
 @layer utilities {
   /* Entrance on load (above-the-fold elements, staggered via inline delay) */
   .anim-fade-up {
@@ -240,50 +286,17 @@
     animation: eml-drawer-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
 
+  /* Scrollable nav without a visible scrollbar (homepage menu below xl) */
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
   .anim-float {
     animation: eml-float 5s ease-in-out infinite;
-  }
-
-  /* ── Starter Kit CTA attention: soft spotlight flash + gift wiggle ─────────
-     Applied to the green "Free Starter Kit" header button by CtaSpotlight.
-     Runs from page load and loops until the visitor clicks the CTA. */
-  .spotlight-flash {
-    animation: eml-spotlight 1.8s ease-in-out infinite;
-    will-change: box-shadow, filter;
-  }
-  .spotlight-flash .gift-icon {
-    animation: eml-gift-wiggle 1.8s ease-in-out infinite;
-  }
-}
-
-@keyframes eml-spotlight {
-  0%,
-  100% {
-    box-shadow:
-      0 0 0 0 rgba(0, 174, 120, 0.55),
-      0 0 0 6px rgba(0, 174, 120, 0.12),
-      0 6px 18px -6px rgba(6, 43, 29, 0.45);
-    filter: brightness(1);
-  }
-  50% {
-    box-shadow:
-      0 0 0 10px rgba(0, 174, 120, 0.18),
-      0 0 30px 8px rgba(0, 174, 120, 0.6),
-      0 6px 18px -6px rgba(6, 43, 29, 0.45);
-    filter: brightness(1.14);
-  }
-}
-
-@keyframes eml-gift-wiggle {
-  0%,
-  100% {
-    transform: rotate(0deg) scale(1);
-  }
-  25% {
-    transform: rotate(-14deg) scale(1.12);
-  }
-  75% {
-    transform: rotate(14deg) scale(1.12);
   }
 }
 
@@ -309,13 +322,5 @@
   }
   .card-lift:hover {
     transform: none !important;
-  }
-  /* Reduced motion: keep a calm, static glow instead of the flashing spotlight. */
-  .spotlight-flash {
-    animation: none !important;
-    box-shadow: 0 0 0 3px rgba(0, 174, 120, 0.4) !important;
-  }
-  .spotlight-flash .gift-icon {
-    animation: none !important;
   }
 }

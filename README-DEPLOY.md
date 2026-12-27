@@ -252,3 +252,118 @@ noires Brevo (`emailBlacklisted: false` + retrait de la liste SMTP
 Pour débloquer manuellement un contact dans Brevo :
 **Contacts → recherchez l'email → ouvrez la fiche → ⋮ → Débloquer**, ou
 **Transactionnel → Paramètres → Contacts bloqués → retirer l'adresse**.
+
+## 9. Accueil « vitrine » : carousel photos IA + projecteur Starter Kit
+
+### 9.1 Carousel pleine largeur (style GeniVexa)
+
+`src/components/site/hero-carousel.tsx` — bandeau photo **pleine largeur**
+sous le texte d'intro, points cliquables en bas au centre, bouton
+« Pause slideshow » en bas à droite, swipe tactile, pause au survol,
+désactivé si « reduced motion ». Les 8 photos sont des **photos réalistes
+générées par IA** : `public/showcase/showcase-1.jpg` … `showcase-8.jpg`
+(1344×768, converties en JPG compressé). Pour changer une photo : remplacer
+le fichier en gardant le même nom (textes des slides dans `SLIDES` du
+composant). La boîte d'inscription Starter Kit est juste en dessous
+(`HeroSignup`).
+
+### 9.2 Projecteur doré + bip doux sur le bouton « Free Starter Kit » (remplace la voix)
+
+L'appel à l'inscription est volontairement minimal : un **bip doux**
+(sinus 880 Hz généré en Web Audio dans le navigateur — **aucun fichier
+audio** à héberger) toutes les ~2,6 s, et une **lumière spot dorée** qui
+pulse sur le bouton vert « Free Starter Kit » du header, juste à gauche
+d'un **badge cadeau doré** (l'icône cadeau balance doucement — même action
+que le bouton, sur les deux modes : accueil et pages internes, plus le
+bouton du menu 3-barres sur mobile).
+
+Composant `src/components/site/starter-kit-spotlight.tsx` + classes CSS
+`kit-spot-*` dans `globals.css` :
+
+- s'allume et bip **dès l'ouverture du site** ; si le navigateur bloque
+  l'audio avant la première interaction (politique d'autoplay), le bip
+  démarre à la première interaction — la lumière, elle, démarre
+  immédiatement ;
+- **ne s'arrête que lorsque le visiteur clique sur le bouton vert** (ou le
+  badge cadeau, ou se met à remplir la carte d'inscription) → arrêt
+  immédiat, mémorisé pour toute la session de navigation (sessionStorage
+  `kit-spot-stopped`) ;
+- silencieux quand l'onglet est en arrière-plan ; lumière fixe (sans
+  flash) si « reduced motion » ;
+- aucun bouton visible côté visiteur (l'ancienne voix multilingue et ses
+  pilules EN/FR/中文 + mute ont été retirées du code, ainsi que les mp3
+  `public/audio/`).
+
+Régler le bip : `BIP_INTERVAL_MS` et `BIP_VOLUME` en tête du composant ;
+lumière : keyframes `kit-spot-halo` / `kit-spot-breathe` /
+`kit-gift-wiggle` dans `globals.css`.
+
+### 9.3 Menu horizontal de l'accueil
+
+Sur la page d'accueil le menu de navigation est **horizontal et visible dès
+`md`** (défilable sous `xl`, barre élargie `max-w-7xl` pour tout afficher) ;
+les autres pages gardent le comportement d'origine (menu horizontal en
+`xl` uniquement + menu 3-barres). C'est dans `src/components/site/header.tsx`
+(prop `homeMode`).
+
+## 10. Sécurité du site (durcissement appliqué)
+
+### 10.1 Ce qui est en place (dans le code)
+
+- **Headers de sécurité** (`vercel.json` → `headers`, tous pages) :
+  `Content-Security-Policy` (CSP stricte : scripts externes limités à
+  Google Tag Manager + GA ; `frame-ancestors 'none'` ; `object-src 'none'`),
+  `X-Frame-Options: DENY` (anti-clickjacking), `X-Content-Type-Options:
+  nosniff`, `Referrer-Policy`, `Permissions-Policy` (caméra/micro/GPS
+  bloqués), `Strict-Transport-Security` (HSTS 1 an) ;
+- **Rate limiting applicatif** (`src/lib/rate-limit.ts`, par IP) :
+  subscribe 5/min, unsubscribe 10/min, leads 30/min,
+  newsletter/send 5/min, test-welcome 3/min → HTTP 429 au-delà ;
+- **Comparaison de secrets en temps constant** (`src/lib/security.ts`,
+  `crypto.timingSafeEqual`) : toutes les vérifications de clé admin / token
+  HMAC (`/api/leads`, `/api/leads/backup`, `/api/newsletter/send`,
+  `/api/newsletter/test-welcome`, `/api/unsubscribe`) ne peuvent plus être
+  devinées par attaque temporelle ;
+- **Nombre d'abonnés non public** : le GET `/api/subscribe` exige désormais
+  `LEADS_ADMIN_KEY` (403 sinon) — la taille de la liste n'est pas une donnée
+  publique ;
+- **Anti-bot** : honeypot sur le formulaire (succès factice, rien stocké) ;
+- **Anti-fishing des désabonnements** : lien signé HMAC-SHA256
+  (UNSUBSCRIBE_SECRET) — impossible de désabonner autrui ;
+- **Endpoints admin** protégés par `LEADS_ADMIN_KEY` (403 sans clé) ;
+  `/admin` et `/api` sont `noindex` (header X-Robots-Tag) + exclus de
+  robots.txt ;
+- **Zéro secret dans le code** : aucune clé dans git (`.env*` ignoré et
+  jamais commité), aucune clé dans le bundle client (vérifié), tout vit
+  dans Vercel → Environment Variables.
+
+### 10.2 À activer côté Vercel/GitHub (5 minutes)
+
+1. **Vercel → Protection** : activer les règles de rate limiting du
+   pare-feu (Vercel Firewall) sur `/api/*` — la limite applicative est
+   par instance, celle de Vercel est globale ;
+2. **Vercel → Authentication** : forcer la 2FA sur le compte Vercel
+   (GitHub aussi) — un mot de passe volé = site volé ;
+3. **GitHub → Settings → Dependabot alerts** : alertes automatiques sur
+   les dépendances.
+
+### 10.3 Sauvegardes (ne « pas tout perdre d'un coup »)
+
+- Code : GitHub (historique complet, gratuit) ;
+- **Liste emails — 3 copies dont 1 automatique** :
+  1. Vercel Blob (enregistrement durable à chaque inscription) ;
+  2. Brevo Contacts (mis à jour à chaque inscription) ;
+  3. **Backup mensuel automatique** : le 1er de chaque mois à 08:00 UTC le
+     cron Vercel appelle `/api/leads/backup` (Bearer CRON_SECRET) qui
+     **envoie toute la liste en pièce jointe CSV** à l'adresse du
+     propriétaire (résolution : LEADS_BACKUP_EMAIL → BREVO_SENDER_EMAIL →
+     email du compte Brevo). Test manuel : `/api/leads/backup?key=…`
+     (aperçu), `&confirm=yes` (envoi réel). Restauration : importer le CSV
+     dans Brevo (Contacts → Import) et/ou repasser chaque adresse par
+     l'API subscribe. ⚠️ La pièce jointe contient les adresses : boîte du
+     propriétaire protégée par 2FA obligatoirement.
+- Export manuel en 2 clics : `/admin` → Exporter CSV + Brevo → Exporter ;
+- Audit dépendances : 23 alertes (déc. 2026), toutes dans la chaîne de
+  **build** (babel, browserslist, cross-spawn…), aucune dans le code
+  déployé (Next.js 16.1.3 sain). À revue avec `npm audit` périodiquement
+  — ne pas mettre à jour en masse à la veille d'une démo.

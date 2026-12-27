@@ -1,8 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { del, get, head, put } from "@vercel/blob";
 import { db } from "@/lib/db";
+import { clientIp, rateLimit } from "@/lib/rate-limit";
 import { isValidEmail, sendWelcomeEmail } from "@/lib/email";
-import { clientIp, rateLimit, safeEqual } from "@/lib/security";
+import { safeEqual } from "@/lib/security";
 
 // ── Email storage: redundant provider chain ──────────────────────────────────
 // Each lead is written to EVERY provider configured via Vercel environment
@@ -185,21 +186,20 @@ async function storeSqlite(email: string, source: string): Promise<StoreResult> 
 }
 
 export async function POST(req: NextRequest) {
+  // Rate limit: 5 signup attempts per minute per IP (bot bursts → 429).
+  const rl = rateLimit(`subscribe:${clientIp(req)}`, 5, 60_000);
+  if (!rl.ok) {
+    return NextResponse.json(
+      { ok: false, error: "Too many attempts — please wait a moment and try again." },
+      { status: 429, headers: { "Retry-After": String(rl.retryAfterSec) } }
+    );
+  }
+
   try {
     const body = await req.json().catch(() => null);
     const email = typeof body?.email === "string" ? body.email.trim().toLowerCase() : "";
     const source = typeof body?.source === "string" ? body.source.slice(0, 60) : "website";
     const honeypot = typeof body?.website === "string" ? body.website.trim() : "";
-
-    // Per-IP throttle: 5 signups per 10 minutes. A human never hits this; it
-    // stops scripts from using the endpoint as an email-bombing cannon (each
-    // signup triggers a real welcome email) or from flooding Brevo.
-    if (!rateLimit(clientIp(req))) {
-      return NextResponse.json(
-        { ok: false, error: "Too many signup attempts. Please try again later." },
-        { status: 429 }
-      );
-    }
 
     if (!isValidEmail(email)) {
       return NextResponse.json({ ok: false, error: "Please enter a valid email address." }, { status: 400 });

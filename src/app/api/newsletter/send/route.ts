@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { clientIp, rateLimit } from "@/lib/rate-limit";
 import { readLeads } from "@/lib/leads";
 import { SITE } from "@/lib/data/site";
 import { ARTICLES } from "@/lib/data/articles";
@@ -219,6 +220,15 @@ function authorize(req: NextRequest, params: URLSearchParams): "key" | "cron" | 
 }
 
 export async function GET(req: NextRequest) {
+  // Rate limit: 5 calls per minute per IP (this route can trigger real sends).
+  const rl = rateLimit(`newsletter-send:${clientIp(req)}`, 5, 60_000);
+  if (!rl.ok) {
+    return NextResponse.json(
+      { ok: false, error: "Too many requests. Please wait a moment." },
+      { status: 429, headers: { "Retry-After": String(rl.retryAfterSec) } }
+    );
+  }
+
   const params = req.nextUrl.searchParams;
   if (!process.env.LEADS_ADMIN_KEY && !process.env.CRON_SECRET) {
     return NextResponse.json(
@@ -252,6 +262,15 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
+  // Rate limit: 5 calls per minute per IP (this route can trigger real sends).
+  const rl = rateLimit(`newsletter-send:${clientIp(req)}`, 5, 60_000);
+  if (!rl.ok) {
+    return NextResponse.json(
+      { ok: false, error: "Too many requests. Please wait a moment." },
+      { status: 429, headers: { "Retry-After": String(rl.retryAfterSec) } }
+    );
+  }
+
   const body = (await req.json().catch(() => null)) as (Partial<Content> & { key?: string; confirm?: boolean }) | null;
   const adminKey = process.env.LEADS_ADMIN_KEY;
   if (!adminKey) {

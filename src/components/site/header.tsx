@@ -23,7 +23,6 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetTrigger, SheetTitle } from "@/components/ui/sheet";
 import { useTheme } from "next-themes";
 import { NAV_ITEMS, SITE } from "@/lib/data/site";
-import { CtaSpotlight } from "./cta-spotlight";
 
 type Props = {
   onNavigate?: (sectionId: string) => void;
@@ -71,12 +70,23 @@ export function SiteHeader({ onNavigate, activeSection }: Props) {
     onNavigate?.(id);
   };
 
-  const navLinkClass =
-    "nav-link whitespace-nowrap rounded-md px-2.5 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground xl:px-3";
+  /** Homepage: scroll to the Starter Kit signup card and focus the email
+   *  field — this is what the green header CTA and the gift badge do. */
+  const goToSignup = () => {
+    setOpen(false);
+    document
+      .getElementById("starter-kit")
+      ?.scrollIntoView({ behavior: "smooth", block: "center" });
+    window.setTimeout(() => {
+      (document.getElementById("starter-kit-email") as HTMLInputElement | null)?.focus({
+        preventScroll: true,
+      });
+    }, 500);
+  };
 
-  // Every nav item uses the SAME theme-following classes, including "Money
-  // Finder": no item keeps a fixed color across dark/light mode, and all of
-  // them are plain text nodes so Google Translate treats them identically.
+  const navLinkClass =
+    "nav-link whitespace-nowrap rounded-md px-2 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground lg:px-2.5 xl:px-3";
+
   const renderNavItem = (item: (typeof NAV_ITEMS)[number], isDrawer: boolean, idx: number) => {
     const delay = { animationDelay: `${120 + idx * 40}ms` };
     const itemClass = isDrawer
@@ -86,6 +96,18 @@ export function SiteHeader({ onNavigate, activeSection }: Props) {
     if (item.id === "trust") {
       return (
         <Link key={item.id} href="/how-we-test" onClick={() => setOpen(false)} className={itemClass} style={isDrawer ? delay : undefined}>
+          {item.label}
+        </Link>
+      );
+    }
+    if (item.id === "finder") {
+      // Same neutral, theme-aware styling as every other nav item (text +
+      // muted color that flips correctly in dark mode, and a plain
+      // translatable label — see site.ts) so the menu stays consistent;
+      // only the href differs (Money Finder is its own page, not a homepage
+      // section).
+      return (
+        <Link key={item.id} href="/finder" onClick={() => setOpen(false)} className={itemClass} style={isDrawer ? delay : undefined}>
           {item.label}
         </Link>
       );
@@ -112,8 +134,6 @@ export function SiteHeader({ onNavigate, activeSection }: Props) {
 
   return (
     <>
-      {/* Attention loop (spotlight + soft bip) on the Starter Kit CTA. */}
-      <CtaSpotlight />
       {/* ── Sticky navigation bar — always at the top of every page ───────── */}
       <div
         className={`sticky top-0 z-50 border-b border-border/60 bg-background/85 backdrop-blur supports-[backdrop-filter]:bg-background/70 transition-shadow duration-300 ${
@@ -122,7 +142,13 @@ export function SiteHeader({ onNavigate, activeSection }: Props) {
       >
         {/* Brand gradient hairline (echo of the footer emerald strip) */}
         <div aria-hidden className="h-0.5 bg-gradient-to-r from-[#FFB900] via-[#00AE78] to-[#007A4C]" />
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4">
+        {/* Homepage: slightly wider bar (max-w-7xl) so the full horizontal menu
+            fits without clipping; other pages keep the classic max-w-6xl. */}
+        <div
+          className={`mx-auto flex h-16 ${
+            homeMode ? "max-w-7xl" : "max-w-6xl"
+          } items-center justify-between gap-3 px-4`}
+        >
           <button
             onClick={() => (homeMode ? go("home") : undefined)}
             className="group flex items-center gap-2.5 font-bold tracking-tight"
@@ -134,7 +160,17 @@ export function SiteHeader({ onNavigate, activeSection }: Props) {
             <span className="whitespace-nowrap text-base sm:text-lg">{SITE.name}</span>
           </button>
 
-          <nav className="hidden items-center gap-0.5 xl:flex" aria-label="Main navigation">
+          {/* Homepage: the horizontal menu stays visible (md+) for easy access,
+              horizontally scrollable below xl so every item remains reachable.
+              Other pages keep the xl-only menu with the 3-bar drawer. */}
+          <nav
+            className={
+              homeMode
+                ? "no-scrollbar hidden min-w-0 flex-1 items-center gap-0.5 overflow-x-auto md:flex xl:justify-center"
+                : "hidden items-center gap-0.5 xl:flex"
+            }
+            aria-label="Main navigation"
+          >
             {NAV_ITEMS.map((item) => renderNavItem(item, false, 0))}
           </nav>
 
@@ -149,27 +185,50 @@ export function SiteHeader({ onNavigate, activeSection }: Props) {
               <Moon className="size-4 hidden dark:block" aria-hidden />
             </Button>
             {homeMode ? (
-              <Button
-                size="sm"
-                data-attention-cta
-                className="btn-shine hidden h-9 gap-1.5 bg-gradient-to-r from-[#00AE78] to-[#007A4C] px-3.5 text-white shadow-md shadow-primary/25 transition-transform hover:scale-[1.03] sm:inline-flex"
-                onClick={() => go("newsletter")}
-              >
-                <Gift className="gift-icon size-4" aria-hidden />
-                Free Starter Kit
-              </Button>
-            ) : (
-              <Button
-                size="sm"
-                data-attention-cta
-                className="btn-shine hidden h-9 gap-1.5 bg-gradient-to-r from-[#00AE78] to-[#007A4C] px-3.5 text-white shadow-md shadow-primary/25 transition-transform hover:scale-[1.03] sm:inline-flex"
-                asChild
-              >
-                <Link href="/#newsletter">
-                  <Gift className="gift-icon size-4" aria-hidden />
+              <div className="kit-spot-target relative hidden items-center gap-1.5 rounded-lg sm:flex">
+                <Button
+                  size="sm"
+                  data-starter-kit-cta
+                  className="btn-shine h-9 px-3.5 text-white shadow-md shadow-primary/25 transition-transform hover:scale-[1.03] bg-gradient-to-r from-[#00AE78] to-[#007A4C]"
+                  onClick={goToSignup}
+                >
                   Free Starter Kit
+                </Button>
+                {/* Gift badge right next to the green button — the golden cue
+                    that wiggles under the spotlight (see starter-kit-spotlight).
+                    Same action as the button, bigger click target. */}
+                <button
+                  type="button"
+                  data-starter-kit-cta
+                  onClick={goToSignup}
+                  aria-label="Open the free Starter Kit signup"
+                  title="Free Starter Kit"
+                  className="kit-spot-gift grid size-8 shrink-0 place-items-center rounded-full bg-gradient-to-br from-amber-300 to-[#FFB900] text-[#7A3E00] shadow-md ring-2 ring-amber-200/80 transition-transform hover:scale-110"
+                >
+                  <Gift className="size-4" aria-hidden />
+                </button>
+              </div>
+            ) : (
+              <div className="kit-spot-target relative hidden items-center gap-1.5 rounded-lg sm:flex">
+                <Button
+                  size="sm"
+                  className="btn-shine h-9 px-3.5 text-white shadow-md shadow-primary/25 transition-transform hover:scale-[1.03] bg-gradient-to-r from-[#00AE78] to-[#007A4C]"
+                  asChild
+                >
+                  <Link href="/#starter-kit" data-starter-kit-cta>
+                    Free Starter Kit
+                  </Link>
+                </Button>
+                <Link
+                  href="/#starter-kit"
+                  data-starter-kit-cta
+                  aria-label="Open the free Starter Kit signup"
+                  title="Free Starter Kit"
+                  className="kit-spot-gift grid size-8 shrink-0 place-items-center rounded-full bg-gradient-to-br from-amber-300 to-[#FFB900] text-[#7A3E00] shadow-md ring-2 ring-amber-200/80 transition-transform hover:scale-110"
+                >
+                  <Gift className="size-4" aria-hidden />
                 </Link>
-              </Button>
+              </div>
             )}
             {/* 3-bar hidden menu — present on EVERY page, EVERY viewport */}
             <Sheet open={open} onOpenChange={setOpen}>
@@ -239,8 +298,19 @@ export function SiteHeader({ onNavigate, activeSection }: Props) {
                   <div className="drawer-item mt-4 border-t pt-4" style={{ animationDelay: "840ms" }}>
                     {homeMode ? (
                       <Button
-                        className="btn-shine h-11 w-full gap-1.5 bg-gradient-to-r from-[#00AE78] to-[#007A4C] text-white shadow-md shadow-primary/25"
-                        onClick={() => go("newsletter")}
+                        data-starter-kit-cta
+                        className="kit-spot-target btn-shine h-11 w-full gap-1.5 rounded-lg bg-gradient-to-r from-[#00AE78] to-[#007A4C] text-white shadow-md shadow-primary/25"
+                        onClick={() => {
+                          setOpen(false);
+                          document
+                            .getElementById("starter-kit")
+                            ?.scrollIntoView({ behavior: "smooth", block: "center" });
+                          window.setTimeout(() => {
+                            (document.getElementById("starter-kit-email") as HTMLInputElement | null)?.focus({
+                              preventScroll: true,
+                            });
+                          }, 500);
+                        }}
                       >
                         <Gift className="size-4" aria-hidden />
                         Get the free Starter Kit
@@ -248,10 +318,10 @@ export function SiteHeader({ onNavigate, activeSection }: Props) {
                       </Button>
                     ) : (
                       <Button
-                        className="btn-shine h-11 w-full gap-1.5 bg-gradient-to-r from-[#00AE78] to-[#007A4C] text-white shadow-md shadow-primary/25"
+                        className="kit-spot-target btn-shine h-11 w-full gap-1.5 rounded-lg bg-gradient-to-r from-[#00AE78] to-[#007A4C] text-white shadow-md shadow-primary/25"
                         asChild
                       >
-                        <Link href="/#newsletter" onClick={() => setOpen(false)}>
+                        <Link href="/#starter-kit" onClick={() => setOpen(false)} data-starter-kit-cta>
                           <Gift className="size-4" aria-hidden />
                           Get the free Starter Kit
                           <ArrowRight className="size-4" aria-hidden />
