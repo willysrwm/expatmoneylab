@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { clientIp, rateLimit } from "@/lib/rate-limit";
 import { isValidEmail, sendWelcomeEmail } from "@/lib/email";
 
 // ── Welcome-email diagnostic / resend tool (admin only) ──────────────────────
@@ -13,6 +14,15 @@ import { isValidEmail, sendWelcomeEmail } from "@/lib/email";
 // Also used by /admin as the per-lead "Renvoyer le kit" action.
 
 export async function POST(req: NextRequest) {
+  // Rate limit: 3 test sends per minute per IP (this route triggers real emails).
+  const rl = rateLimit(`test-welcome:${clientIp(req)}`, 3, 60_000);
+  if (!rl.ok) {
+    return NextResponse.json(
+      { ok: false, error: "Trop d’envois de test — patientez une minute." },
+      { status: 429, headers: { "Retry-After": String(rl.retryAfterSec) } }
+    );
+  }
+
   const body = (await req.json().catch(() => null)) as { key?: string; email?: string } | null;
   const params = req.nextUrl.searchParams;
   const adminKey = process.env.LEADS_ADMIN_KEY;

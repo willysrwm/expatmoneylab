@@ -1,6 +1,7 @@
 import { NextRequest } from "next/server";
 import { del } from "@vercel/blob";
 import { db } from "@/lib/db";
+import { clientIp, rateLimit } from "@/lib/rate-limit";
 import { isValidEmail, unsubscribeToken } from "@/lib/email";
 
 // ── One-click unsubscribe (GDPR / CAN-SPAM friendly) ─────────────────────────
@@ -48,6 +49,15 @@ function page(title: string, body: string): string {
 }
 
 export async function GET(req: NextRequest) {
+  // Rate limit: 10 unsubscribe attempts per minute per IP (stops token fishing).
+  const rl = rateLimit(`unsubscribe:${clientIp(req)}`, 10, 60_000);
+  if (!rl.ok) {
+    return new Response(
+      page("Slow down", "Too many attempts. Please wait a minute and use the exact link from your email again."),
+      { status: 429, headers: { "Content-Type": "text/html; charset=utf-8", "Retry-After": String(rl.retryAfterSec) } }
+    );
+  }
+
   const params = req.nextUrl.searchParams;
   const email = (params.get("email") ?? "").trim().toLowerCase();
   const token = params.get("token") ?? "";

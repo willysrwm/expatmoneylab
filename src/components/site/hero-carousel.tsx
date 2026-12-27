@@ -69,6 +69,32 @@ const SLIDES: HeroSlide[] = [
     targetId: "guides",
     href: "/guides/start-investing-small-amounts-newcomer-broker",
   },
+  {
+    src: "/showcase/showcase-6.jpg",
+    alt: "A newcomer shaking hands with a bank advisor across a desk with account documents",
+    kicker: "Banking, face to face",
+    caption: "The exact documents to open your first account",
+    cta: "Banking guides",
+    targetId: "guides",
+    href: "/guides/us-bank-account-new-arrivals-no-credit-history",
+  },
+  {
+    src: "/showcase/showcase-7.jpg",
+    alt: "A traveler paying with a contactless bank card at a colorful street market abroad",
+    kicker: "Pay like a local",
+    caption: "One multi-currency card, far fewer fees",
+    cta: "Compare card setups",
+    targetId: "guides",
+    href: "/guides/multi-currency-account-digital-nomads",
+  },
+  {
+    src: "/showcase/showcase-8.jpg",
+    alt: "A relaxed visitor answering a short quiz on her smartphone on a sofa",
+    kicker: "Find your path",
+    caption: "Your personal money stack, in 60 seconds",
+    cta: "Take the Money Finder",
+    href: "/finder",
+  },
 ];
 
 const ROTATE_MS = 6000;

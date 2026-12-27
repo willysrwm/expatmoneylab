@@ -260,30 +260,42 @@ Pour débloquer manuellement un contact dans Brevo :
 `src/components/site/hero-carousel.tsx` — bandeau photo **pleine largeur**
 sous le texte d'intro, points cliquables en bas au centre, bouton
 « Pause slideshow » en bas à droite, swipe tactile, pause au survol,
-désactivé si « reduced motion ». Les 5 photos sont des **photos réalistes
-générées par IA** : `public/showcase/showcase-1.jpg` … `showcase-5.jpg`
+désactivé si « reduced motion ». Les 8 photos sont des **photos réalistes
+générées par IA** : `public/showcase/showcase-1.jpg` … `showcase-8.jpg`
 (1344×768, converties en JPG compressé). Pour changer une photo : remplacer
 le fichier en gardant le même nom (textes des slides dans `SLIDES` du
 composant). La boîte d'inscription Starter Kit est juste en dessous
 (`HeroSignup`), avec le bouton haut-parleur en haut à droite de la carte.
 
-### 9.2 Voix d'appel à l'inscription
+### 9.2 Voix d'appel à l'inscription (multilingue : EN / FR / 中文)
 
-`public/audio/starter-kit-voice.mp3` (~23 s, voix féminine douce, généré
-avec z-ai TTS voix « tongtong ») — invité à s'inscrire pour le kit gratuit.
+Trois fichiers dans `public/audio/`, voix féminine douce (z-ai TTS
+« tongtong »), invitant à s'inscrire pour le kit gratuit :
+
+- `starter-kit-voice.mp3` — anglais (~23 s)
+- `starter-kit-voice-fr.mp3` — français (~29 s)
+- `starter-kit-voice-zh.mp3` — chinois (~24 s)
+
 Composant `src/components/site/signup-voice.tsx` :
 
+- **langue automatique** selon la langue du navigateur (fr* → FR,
+  zh* → 中文, sinon EN) — Google Traduction ne peut PAS être détectée
+  depuis le site (aucune API n'expose la langue choisie), la langue du
+  navigateur est l'équivalent pratique ;
+- sélecteur **EN | FR | 中文** en haut à droite de la carte : changer de
+  langue rejoue l'invitation dans la langue choisie (choix mémorisé,
+  localStorage `expat-voice-lang`) ;
 - lecture à l'arrivée (si le navigateur bloque l'autoplay, la voix démarre
   à la première interaction du visiteur) ;
 - **s'arrête dès que le visiteur commence à s'inscrire** (clic ou focus
-  dans la carte `#starter-kit`) ;
+  dans la carte `#starter-kit`) — les boutons de la voix ne comptent pas ;
 - une fois par session de navigation (sessionStorage) ;
-- bouton mute en haut à droite de la carte d'inscription — le choix est
-  mémorisé (localStorage `expat-voice`).
+- bouton mute à côté des langues — le choix est mémorisé
+  (localStorage `expat-voice`).
 
-Pour changer le texte de la voix : régénérer le fichier
-`z-ai tts -i "…" -o voice.wav --voice tongtong --speed 0.95` puis
-`ffmpeg -i voice.wav -codec:a libmp3lame -b:a 72k public/audio/starter-kit-voice.mp3`.
+Pour changer un texte : régénérer le fichier
+`z-ai tts -i "…" -o voice.wav --voice tongtong --speed 1.0` puis
+`ffmpeg -i voice.wav -codec:a libmp3lame -b:a 72k public/audio/starter-kit-voice-XX.mp3`.
 
 ### 9.3 Menu horizontal de l'accueil
 
@@ -292,3 +304,46 @@ Sur la page d'accueil le menu de navigation est **horizontal et visible dès
 les autres pages gardent le comportement d'origine (menu horizontal en
 `xl` uniquement + menu 3-barres). C'est dans `src/components/site/header.tsx`
 (prop `homeMode`).
+
+## 10. Sécurité du site (durcissement appliqué)
+
+### 10.1 Ce qui est en place (dans le code)
+
+- **Headers de sécurité** (`vercel.json` → `headers`, tous pages) :
+  `Content-Security-Policy` (CSP stricte : scripts externes limités à
+  Google Tag Manager + GA ; `frame-ancestors 'none'` ; `object-src 'none'`),
+  `X-Frame-Options: DENY` (anti-clickjacking), `X-Content-Type-Options:
+  nosniff`, `Referrer-Policy`, `Permissions-Policy` (caméra/micro/GPS
+  bloqués), `Strict-Transport-Security` (HSTS 1 an) ;
+- **Rate limiting applicatif** (`src/lib/rate-limit.ts`, par IP) :
+  subscribe 5/min, unsubscribe 10/min, leads 30/min,
+  newsletter/send 5/min, test-welcome 3/min → HTTP 429 au-delà ;
+- **Anti-bot** : honeypot sur le formulaire (succès factice, rien stocké) ;
+- **Anti-fishing des désabonnements** : lien signé HMAC-SHA256
+  (UNSUBSCRIBE_SECRET) — impossible de désabonner autrui ;
+- **Endpoints admin** protégés par `LEADS_ADMIN_KEY` (403 sans clé) ;
+  `/admin` et `/api` sont `noindex` (header X-Robots-Tag) + exclus de
+  robots.txt ;
+- **Zéro secret dans le code** : aucune clé dans git (`.env*` ignoré et
+  jamais commité), aucune clé dans le bundle client (vérifié), tout vit
+  dans Vercel → Environment Variables.
+
+### 10.2 À activer côté Vercel/GitHub (5 minutes)
+
+1. **Vercel → Protection** : activer les règles de rate limiting du
+   pare-feu (Vercel Firewall) sur `/api/*` — la limite applicative est
+   par instance, celle de Vercel est globale ;
+2. **Vercel → Authentication** : forcer la 2FA sur le compte Vercel
+   (GitHub aussi) — un mot de passe volé = site volé ;
+3. **GitHub → Settings → Dependabot alerts** : alertes automatiques sur
+   les dépendances.
+
+### 10.3 Sauvegardes (ne « pas tout perdre d'un coup »)
+
+- Code : GitHub (historique complet, gratuit) ;
+- Liste emails : exporter régulièrement le CSV depuis `/admin` +
+  export Brevo (Contacts → Exporter) — 2 clics, à faire 1×/mois ;
+- Audit dépendances : 23 alertes (déc. 2026), toutes dans la chaîne de
+  **build** (babel, browserslist, cross-spawn…), aucune dans le code
+  déployé (Next.js 16.1.3 sain). À revue avec `npm audit` périodiquement
+  — ne pas mettre à jour en masse à la veille d'une démo.

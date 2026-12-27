@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { clientIp, rateLimit } from "@/lib/rate-limit";
 import { readBlobLeads, readSqliteLeads, toCsv, type Lead } from "@/lib/leads";
 
 // ── Admin export of the newsletter email database ────────────────────────────
@@ -12,6 +13,12 @@ import { readBlobLeads, readSqliteLeads, toCsv, type Lead } from "@/lib/leads";
 // cache exists, it is used as a fallback so the endpoint still answers locally.
 
 export async function GET(req: NextRequest) {
+  // Rate limit: 30 requests per minute per IP, even with a valid admin key.
+  const rl = rateLimit(`leads:${clientIp(req)}`, 30, 60_000);
+  if (!rl.ok) {
+    return NextResponse.json({ ok: false, error: "Too many requests. Please wait a moment." }, { status: 429 });
+  }
+
   const params = req.nextUrl.searchParams;
   const adminKey = process.env.LEADS_ADMIN_KEY;
   if (!adminKey) {

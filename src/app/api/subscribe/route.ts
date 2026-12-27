@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { del, get, head, put } from "@vercel/blob";
 import { db } from "@/lib/db";
+import { clientIp, rateLimit } from "@/lib/rate-limit";
 import { isValidEmail, sendWelcomeEmail } from "@/lib/email";
 
 // ── Email storage: redundant provider chain ──────────────────────────────────
@@ -184,6 +185,15 @@ async function storeSqlite(email: string, source: string): Promise<StoreResult> 
 }
 
 export async function POST(req: NextRequest) {
+  // Rate limit: 5 signup attempts per minute per IP (bot bursts → 429).
+  const rl = rateLimit(`subscribe:${clientIp(req)}`, 5, 60_000);
+  if (!rl.ok) {
+    return NextResponse.json(
+      { ok: false, error: "Too many attempts — please wait a moment and try again." },
+      { status: 429, headers: { "Retry-After": String(rl.retryAfterSec) } }
+    );
+  }
+
   try {
     const body = await req.json().catch(() => null);
     const email = typeof body?.email === "string" ? body.email.trim().toLowerCase() : "";
