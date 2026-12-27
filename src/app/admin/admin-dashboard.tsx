@@ -65,10 +65,16 @@ export function AdminDashboard() {
   const [intro, setIntro] = useState(
     "Here is your short monthly update — new guides, fee changes that matter, and eligibility rules worth knowing. No spam, unsubscribe anytime."
   );
+  // 3 articles par numéro (la promesse faite aux abonnés) : 3 guides réels
+  // pré-remplis, remplaçables librement. Si un champ est vidé, l'article
+  // correspondant disparaît — l'envoi automatique du cron garde toujours ses
+  // 3 guides en rotation.
   const [item1Title, setItem1Title] = useState("Guide — Send money home for less, from any country");
   const [item1Url, setItem1Url] = useState("https://www.expatmoneylab.com/guides/send-money-home-low-fees-any-country");
-  const [item2Title, setItem2Title] = useState("Money Stack — USA");
-  const [item2Url, setItem2Url] = useState("https://www.expatmoneylab.com/money-stack/usa");
+  const [item2Title, setItem2Title] = useState("Guide — Your First Credit Card as a Newcomer (US, UK & EU)");
+  const [item2Url, setItem2Url] = useState("https://www.expatmoneylab.com/guides/first-credit-card-newcomer-no-credit-history");
+  const [item3Title, setItem3Title] = useState("Guide — Build a US Credit Score From Zero: the 5-Step Ladder");
+  const [item3Url, setItem3Url] = useState("https://www.expatmoneylab.com/guides/us-credit-score-from-zero-newcomer-guide");
   const [preview, setPreview] = useState<PreviewResponse | null>(null);
   const [sendResult, setSendResult] = useState<SendResponse | null>(null);
   const [sending, setSending] = useState(false);
@@ -176,7 +182,23 @@ export function AdminDashboard() {
     setNewsletterError("");
     setPreview(null);
     try {
-      const res = await fetch(`/api/newsletter/send?key=${encodeURIComponent(key)}`);
+      // POST sans confirm → aperçu du contenu EXACT de ce formulaire (3
+      // liens), pas du contenu automatique : ce que vous voyez est ce qui
+      // partirait avec « Envoyer maintenant ».
+      const res = await fetch("/api/newsletter/send", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          key,
+          subject,
+          intro,
+          items: [
+            { title: item1Title, url: item1Url },
+            { title: item2Title, url: item2Url },
+            { title: item3Title, url: item3Url },
+          ].filter((i) => i.title.trim()),
+        }),
+      });
       const data = (await res.json()) as PreviewResponse;
       if (!res.ok || !data.ok) {
         setNewsletterError(data.error ?? "Aperçu indisponible.");
@@ -205,7 +227,8 @@ export function AdminDashboard() {
           items: [
             { title: item1Title, url: item1Url },
             { title: item2Title, url: item2Url },
-          ],
+            { title: item3Title, url: item3Url },
+          ].filter((i) => i.title.trim()),
         }),
       });
       const data = (await res.json()) as SendResponse;
@@ -416,12 +439,15 @@ export function AdminDashboard() {
         <p className="mb-4 text-sm text-slate-600">
           « Une brève mise à jour mensuelle : nouveaux guides, changements de tarifs importants et critères
           d&apos;admissibilité à connaître. Zéro spam, désabonnement possible à tout moment. »
+          <br />
+          <strong>Chaque numéro contient 3 articles</strong> (3 liens ci-dessous) — c&apos;est la promesse
+          faite aux abonnés ; le lien « Browse all guides » s&apos;ajoute automatiquement à la fin.
         </p>
         <p className="mb-4 rounded-lg border border-teal-200 bg-teal-50 p-3 text-xs leading-relaxed text-slate-700">
           <strong>Envoi automatique :</strong> un cron Vercel envoie aussi une mise à jour le 1er de chaque
-          mois à 07:00 UTC (3 guides en rotation + lien « Browse all guides »), dès que la variable
-          d&apos;environnement <code className="rounded bg-white px-1">CRON_SECRET</code> existe dans Vercel
-          — sans elle, seule cette page déclenche des envois. Prévisualiser le contenu automatique :{" "}
+          mois à 07:00 UTC (3 guides en rotation + lien « Browse all guides » — toujours 3 articles), dès que
+          la variable d&apos;environnement <code className="rounded bg-white px-1">CRON_SECRET</code> existe dans
+          Vercel — sans elle, seule cette page déclenche des envois. Prévisualiser le contenu automatique :{" "}
           <code className="rounded bg-white px-1">/api/newsletter/send?mode=auto&amp;preview=1</code> (en-tête{" "}
           <code className="rounded bg-white px-1">Authorization: Bearer VOTRE_CLE</code>).
         </p>
@@ -460,7 +486,7 @@ export function AdminDashboard() {
             />
           </label>
           <label className="block text-sm">
-            <span className="mb-1 block font-medium text-slate-700">Lien 2 — titre</span>
+            <span className="mb-1 block font-medium text-slate-700">Lien 2 — titre (article 2)</span>
             <input
               value={item2Title}
               onChange={(e) => setItem2Title(e.target.value)}
@@ -472,6 +498,22 @@ export function AdminDashboard() {
             <input
               value={item2Url}
               onChange={(e) => setItem2Url(e.target.value)}
+              className="h-10 w-full rounded-lg border border-slate-300 px-3 text-sm outline-none focus:border-teal-600"
+            />
+          </label>
+          <label className="block text-sm">
+            <span className="mb-1 block font-medium text-slate-700">Lien 3 — titre (article 3)</span>
+            <input
+              value={item3Title}
+              onChange={(e) => setItem3Title(e.target.value)}
+              className="h-10 w-full rounded-lg border border-slate-300 px-3 text-sm outline-none focus:border-teal-600"
+            />
+          </label>
+          <label className="block text-sm">
+            <span className="mb-1 block font-medium text-slate-700">Lien 3 — URL</span>
+            <input
+              value={item3Url}
+              onChange={(e) => setItem3Url(e.target.value)}
               className="h-10 w-full rounded-lg border border-slate-300 px-3 text-sm outline-none focus:border-teal-600"
             />
           </label>

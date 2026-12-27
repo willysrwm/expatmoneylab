@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import { Geist, Geist_Mono } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import { ThemeProvider } from "@/components/ui/theme-provider";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
@@ -108,6 +109,10 @@ export default function RootLayout({
           {children}
           <Toaster />
         </ThemeProvider>
+        {/* Vercel Web Analytics — page-view KPIs (inscriptions/semaine, pages de
+            sortie) pilotés depuis Vercel → Analytics. Same-origin script
+            (/_vercel/insights), donc compatible avec la CSP existante. */}
+        <Analytics />
         <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
         <Script id="ga4-init" strategy="afterInteractive">
           {`

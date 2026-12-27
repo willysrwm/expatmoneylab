@@ -188,14 +188,15 @@ const PILLARS: {
   {
     icon: Gauge,
     title: "Credit score & insurance",
-    period: "1 guide live",
+    period: "2 guides + score pages",
     description:
-      "Build a US credit score from zero — secured cards, credit-builder loans and rent reporting in the order that works. Insurance basics for arrival day are next.",
+      "Build a US credit score from zero, pick the right first card (US, UK & EU), and check where your score lives country by country. Insurance basics for arrival day are next.",
     items: [
       { label: "Build credit from zero (US)", href: "/guides/us-credit-score-from-zero-newcomer-guide" },
-      { label: "Be first to know — join the list", href: "/#starter-kit" },
+      { label: "First credit card (US, UK & EU)", href: "/guides/first-credit-card-newcomer-no-credit-history" },
+      { label: "Check your score, country by country", href: "/credit-score" },
     ],
-    cta: { label: "Read the credit guide", href: "/guides/us-credit-score-from-zero-newcomer-guide" },
+    cta: { label: "Check your score by country", href: "/credit-score" },
   },
 ];
 

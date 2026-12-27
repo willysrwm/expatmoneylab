@@ -13,7 +13,7 @@ import { Reveal } from "@/components/site/reveal";
 
 const FINDER_TITLE = "Expat Money Finder — Your Money Setup in 60 Seconds";
 const FINDER_DESCRIPTION =
-  "Answer 4 quick questions and get a personalized money stack for your life abroad: the right multi-currency account, the cheapest way to receive or send money, beginner-friendly investing and the guides that match your exact situation.";
+  "Answer 4 quick questions and get a personalized money stack for your life abroad: the right multi-currency account, the first-card route with approval odds, the cheapest way to receive or send money, beginner-friendly investing and the guides that match your exact situation.";
 
 export const metadata: Metadata = {
   title: FINDER_TITLE,
@@ -92,8 +92,8 @@ export default function FinderPage() {
             <p className="mt-3 text-sm leading-7 text-muted-foreground">
               Four quick questions about your country, your situation, your priority and your
               monthly volume. You get a personalized money stack — the account to open first, the
-              cheapest way to receive or send money, beginner-friendly investing options — plus the
-              guides that match your answers.
+              first-card route with pedagogical approval odds, the cheapest way to receive or send
+              money, beginner-friendly investing options — plus the guides that match your answers.
             </p>
           </div></Reveal>
         </section>

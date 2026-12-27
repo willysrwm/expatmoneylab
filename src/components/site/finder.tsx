@@ -12,6 +12,7 @@ import {
   BookOpen,
   CheckCircle2,
   Compass,
+  CreditCard,
   Loader2,
   Mail,
   RotateCcw,
@@ -27,7 +28,7 @@ import { FTC_DISCLOSURE, NO_ADVICE_NOTICE } from "@/lib/data/affiliates";
 
 type Dest = "us" | "uk" | "eu" | "other";
 type Profile = "new-arrival" | "student" | "freelancer" | "family";
-type Goal = "account" | "payments" | "remittance" | "investing";
+type Goal = "account" | "payments" | "remittance" | "investing" | "card";
 type Amount = "lt1k" | "1k5k" | "gt5k";
 
 type Answers = { dest: Dest; profile: Profile; goal: Goal; amount: Amount };
@@ -73,6 +74,7 @@ const QUESTIONS: Question[] = [
     subtitle: "Pick the one that unblocks everything else.",
     options: [
       { value: "account", label: "My first bank account", hint: "Receive money, pay rent, exist locally" },
+      { value: "card", label: "My first credit card", hint: "Build credit from zero — the card type decides everything" },
       { value: "payments", label: "Receiving my salary or client payments", hint: "Getting paid from abroad" },
       { value: "remittance", label: "Sending money home", hint: "The cheapest reliable route" },
       { value: "investing", label: "Starting to invest small amounts", hint: "Make savings grow" },
@@ -107,6 +109,7 @@ const PROFILE_LABEL: Record<Profile, string> = {
 
 const GOAL_LABEL: Record<Goal, string> = {
   account: "get your first account working",
+  card: "get your first credit card in the right order",
   payments: "receive your salary or client payments",
   remittance: "send money home without losing fees",
   investing: "start investing small amounts",
@@ -127,6 +130,90 @@ const DEST_STACK_HREF: Record<Dest, string> = {
 };
 
 type StackItem = { partnerId: string; stepLabel: string; label: string; why: string };
+
+// ── First-card orientation (goal = "card") ──────────────────────────────────
+// Pedagogical "approval odds": category-level guidance computed from public
+// issuer rules (secured = deposit-backed ⇒ near-automatic approval; UK credit
+// builder cards exist precisely for thin files; EU banks want a few months of
+// account history first). These are NOT credit decisions and no applicant data
+// is involved — the site deliberately stays issuer-neutral (no card offers
+// without a real partnership). Figures mirror the two credit guides.
+type CardPlan = {
+  eyebrow: string;
+  headline: string;
+  odds: string;
+  oddsNote: string;
+  steps: string[];
+  watch: string;
+};
+
+function buildCardPlan(dest: Dest): CardPlan {
+  switch (dest) {
+    case "us":
+      return {
+        eyebrow: "Your first-card route in the US",
+        headline: "Start with a secured credit card",
+        odds: "Approval odds: HIGH — if you can fund the refundable deposit",
+        oddsNote:
+          "A secured card uses your own refundable deposit as the credit line (typically $200–$300), so the issuer carries almost no risk — approval is close to automatic once the deposit clears and your identity is verified. Pick one that reports to all three bureaus (Experian, Equifax and TransUnion): that reporting is what actually builds your score.",
+        steps: [
+          "Fund a refundable deposit (typically $200–$300) — it becomes your credit limit.",
+          "Spend small each month and keep the balance under 30% of the limit (under 10% is even better).",
+          "Pay the statement in full every month — interest is optional, score-building is not.",
+          "After 6–12 months of on-time payments, ask the issuer to graduate you to a normal card and refund the deposit.",
+        ],
+        watch:
+          "Do not apply for several unsecured cards in your first months — each denial leaves a hard inquiry on a file that is still empty. Meanwhile, your money-guide ladder: bank account first, card second (see the credit guides below).",
+      };
+    case "uk":
+      return {
+        eyebrow: "Your first-card route in the UK",
+        headline: "Start with a credit builder card",
+        odds: "Approval odds: GOOD — these cards are built for thin files",
+        oddsNote:
+          "Credit builder cards exist precisely for people with little or no UK history. Limits are small (roughly £200–£1,200) and APR runs high (about 25–35%+), which makes them score-building tools, not borrowing tools. Your approval chances improve sharply once you are on the electoral roll at your current address.",
+        steps: [
+          "Register on the electoral roll at your current address — the single biggest eligibility lever in the UK.",
+          "Report your rent through a service like CreditLadder or Canopy so on-time payments feed your file.",
+          "Use the card for small spending, keep utilization low, and pay the statement in full every month.",
+          "After 6–12 months, check your free Experian / Equifax / TransUnion score and move to a standard card.",
+        ],
+        watch:
+          "The APR is the trap: a credit builder card paid late costs more than any score gain is worth. Set a direct debit for the full statement balance.",
+      };
+    case "eu":
+      return {
+        eyebrow: "Your first-card route in the Eurozone",
+        headline: "Debit first, credit card after 3–6 months of history",
+        odds: "Approval odds: HIGH — at your own bank, after a short clean history",
+        oddsNote:
+          "Most eurozone banks hand you a debit card with the account from day one and reserve credit cards for customers with a few months of account history and visible income. Germany builds a SCHUFA record from normal banking activity; France has no everyday score (banks look at how your account runs); the Netherlands registers credits above roughly €250 with BKR — a clean record helps, not hurts.",
+        steps: [
+          "Open the local (or SEPA) account and let the debit card become your daily rail.",
+          "Keep the account clean: no overdraft incidents, income arriving regularly.",
+          "After 3–6 months, request your own bank's credit card — it is the easiest approval you will get.",
+          "In Germany, pull your free annual SCHUFA Eigenauskunft before applying anywhere.",
+        ],
+        watch:
+          "Avoid stacking applications across banks: in Germany every SCHUFA inquiry is visible to the next lender.",
+      };
+    default:
+      return {
+        eyebrow: "Your first-card route elsewhere",
+        headline: "Bank account first, local card second",
+        odds: "Approval odds: depends on local rules — account history usually counts most",
+        oddsNote:
+          "Where no formal credit registry exists, approval usually depends on residency proof and a few months of account history rather than a score. Open the local account, run it cleanly, then ask your bank about entry-level or secured card options.",
+        steps: [
+          "Use a multi-currency account as the landing rail while your paperwork settles.",
+          "Open the local account as soon as you have proof of address.",
+          "After a few months of clean history, ask your bank about a secured or entry-level credit card.",
+        ],
+        watch:
+          "Skip store cards and fintech \u201ccredit\u201d lines that do not report anywhere — they charge fees without building anything.",
+      };
+  }
+}
 
 function buildStack(a: Answers): StackItem[] {
   // Wise Partnerize campaign follows the destination's main currency:
@@ -195,6 +282,11 @@ function buildWatchOuts(a: Answers): string[] {
   if (a.goal === "remittance") {
     notes.push("For regular remittances, compare the amount your recipient actually receives — not the advertised fee.");
   }
+  if (a.goal === "card") {
+    notes.push(
+      "First-card reality check: one card, small spending, paid in full — score-building is a 6–12 month game, not a shopping spree."
+    );
+  }
   if (a.goal === "investing") {
     notes.push("Start with money you can leave invested for years — short-term trading is where newcomers lose it.");
   }
@@ -203,6 +295,10 @@ function buildWatchOuts(a: Answers): string[] {
 
 function buildGuides(a: Answers) {
   const slugs: string[] = [];
+  if (a.goal === "card") {
+    slugs.push("first-credit-card-newcomer-no-credit-history");
+    if (a.dest === "us") slugs.push("us-credit-score-from-zero-newcomer-guide");
+  }
   if (a.goal === "account") {
     if (a.dest === "uk") slugs.push("uk-bank-account-new-arrival-no-credit-history");
     else if (a.dest === "us") slugs.push("us-bank-account-new-arrivals-no-credit-history");
@@ -299,6 +395,7 @@ export function FinderQuiz() {
   const stack = buildStack(a);
   const watchOuts = buildWatchOuts(a);
   const guides = buildGuides(a);
+  const cardPlan = a.goal === "card" ? buildCardPlan(a.dest) : null;
 
   return (
     <div className="mx-auto max-w-2xl space-y-5">
@@ -340,6 +437,47 @@ export function FinderQuiz() {
                 {note}
               </p>
             ))}
+          </CardContent>
+        </Card>
+      ) : null}
+
+      {cardPlan ? (
+        <Card className="border-primary/40">
+          <CardHeader className="pb-2">
+            <CardTitle className="flex items-center gap-2 text-base">
+              <CreditCard className="size-4 text-primary" aria-hidden />
+              {cardPlan.eyebrow}
+            </CardTitle>
+            <CardDescription className="text-base font-semibold text-foreground">
+              {cardPlan.headline}
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-3">
+            <p className="rounded-lg bg-primary/10 px-3 py-2 text-sm font-semibold text-primary">
+              {cardPlan.odds}
+            </p>
+            <p className="text-sm leading-6 text-muted-foreground">{cardPlan.oddsNote}</p>
+            <ol className="space-y-2">
+              {cardPlan.steps.map((s, i) => (
+                <li key={s} className="flex gap-2 text-sm leading-6 text-muted-foreground">
+                  <span
+                    aria-hidden
+                    className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-primary/10 text-[11px] font-bold text-primary"
+                  >
+                    {i + 1}
+                  </span>
+                  {s}
+                </li>
+              ))}
+            </ol>
+            <p className="flex gap-2 text-sm leading-6 text-muted-foreground">
+              <CheckCircle2 className="mt-1 size-4 shrink-0 text-amber-500" aria-hidden />
+              {cardPlan.watch}
+            </p>
+            <p className="text-xs leading-5 text-muted-foreground">
+              Approval odds are pedagogical estimates based on public issuer rules — not a credit decision.
+              We do not take card applications here; the guides below link to official issuer pages.
+            </p>
           </CardContent>
         </Card>
       ) : null}

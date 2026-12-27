@@ -14,9 +14,11 @@ import { safeEqual } from "@/lib/security";
 //   GET  /api/newsletter/send?key=LEADS_ADMIN_KEY
 //        → PREVIEW: recipients count + rendered email (nothing is sent)
 //   GET  /api/newsletter/send?key=LEADS_ADMIN_KEY&confirm=yes
-//        → SEND with the default monthly content
+//        → SEND with the automatic monthly content (3 guides + browse-all)
 //   POST { key, confirm?, subject?, intro?, items?: [{title, text, url}] }
-//        → SEND with custom content (used by the /admin dashboard)
+//        → SEND with custom content (used by the /admin dashboard); missing
+//          fields fall back to the automatic content, so an issue is never
+//          thinner than the promise: THREE article cards per issue.
 //
 // Each recipient gets a personal unsubscribe link (HMAC token) and a
 // List-Unsubscribe header. Sending goes through Brevo Transactional
@@ -31,29 +33,9 @@ type Content = {
   items: NewsletterItem[];
 };
 
-const DEFAULT_CONTENT: Content = {
-  subject: "Your monthly Expat Money update",
-  title: "This month at Expat Money Lab",
-  intro:
-    "Here is your short monthly update — new guides, fee changes that matter, and eligibility rules worth knowing. No spam, unsubscribe anytime.",
-  items: [
-    {
-      title: "Guide — Send money home for less, from any country",
-      text: "The cheapest ways to make international transfers, compared with real numbers.",
-      url: `${SITE.url}/guides/send-money-home-low-fees-any-country`,
-    },
-    {
-      title: "Money Stack — USA",
-      text: "Set up your American money system in the right order: bank, transfers, investing.",
-      url: `${SITE.url}/money-stack/usa`,
-    },
-    {
-      title: "Browse all guides",
-      text: "Banking, cards and investing for newcomers — updated regularly.",
-      url: `${SITE.url}/guides`,
-    },
-  ],
-};
+// (No static default object anymore: every default send uses buildAutoContent()
+// below — 3 real guides in monthly rotation + the permanent browse-all link —
+// so the "3 articles per issue" promise always holds, even on manual sends.)
 
 function esc(s: string): string {
   return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -150,6 +132,9 @@ async function sendOne(
 }
 
 function mergeContent(body: Partial<Content> | null): Content {
+  // The automatic issue is the fallback for EVERY field: an issue built by
+  // the API is never thinner than the promise — 3 article cards minimum.
+  const auto = buildAutoContent();
   const items =
     Array.isArray(body?.items) && body.items.length > 0
       ? (body.items as NewsletterItem[])
@@ -161,18 +146,18 @@ function mergeContent(body: Partial<Content> | null): Content {
           }))
       : null;
   return {
-    subject: (typeof body?.subject === "string" && body.subject.trim() ? body.subject : DEFAULT_CONTENT.subject).slice(0, 150),
-    title: (typeof body?.title === "string" && body.title.trim() ? body.title : DEFAULT_CONTENT.title).slice(0, 120),
-    intro: (typeof body?.intro === "string" && body.intro.trim() ? body.intro : DEFAULT_CONTENT.intro).slice(0, 600),
-    items: items && items.length > 0 ? items : DEFAULT_CONTENT.items,
+    subject: (typeof body?.subject === "string" && body.subject.trim() ? body.subject : auto.subject).slice(0, 150),
+    title: (typeof body?.title === "string" && body.title.trim() ? body.title : auto.title).slice(0, 120),
+    intro: (typeof body?.intro === "string" && body.intro.trim() ? body.intro : auto.intro).slice(0, 600),
+    items: items && items.length > 0 ? items : auto.items,
   };
 }
 
 // ── Automatic monthly content (Vercel Cron, mode=auto) ──────────────────────
 // Builds the promised "brief monthly update" straight from the guide catalog:
-// 3 guides picked by absolute month index (deterministic rotation — with 9
-// guides the whole catalog cycles every 3 months, so subscribers never get
-// the same trio two months in a row), plus the permanent "browse all" link.
+// 3 guides picked by absolute month index (deterministic rotation — the whole
+// catalog cycles every few months, so subscribers never get the same trio
+// two months in a row), plus the permanent "browse all" link.
 // Hand-written monthly content via /admin keeps working exactly as before.
 function buildAutoContent(): Content {
   const now = new Date();

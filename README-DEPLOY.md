@@ -191,7 +191,10 @@ saisissez `LEADS_ADMIN_KEY` :
 
 Dans `/admin`, section **Newsletter mensuelle** :
 
-1. Modifiez l'objet, l'introduction et les deux liens du mois (guides réels pré-remplis).
+1. Modifiez l'objet, l'introduction et les **trois liens du mois** (guides réels
+   pré-remplis — la promesse faite aux abonnés est de **3 articles par numéro**, plus
+   le lien « Browse all guides » ajouté automatiquement). L'aperçu reflète
+   exactement ce formulaire.
 2. Cliquez **Aperçu** → vérifiez le rendu exact de l'email (rien n'est envoyé).
 3. Cliquez **Envoyer maintenant à N abonné(s)** → confirmation, envoi à toute la
    liste, rapport envoyés/échecs affiché.
@@ -205,8 +208,9 @@ aussi : `https://www.expatmoneylab.com/api/newsletter/send?key=VOTRE_CLE&confirm
 Un cron Vercel (`vercel.json`) appelle `/api/newsletter/send?mode=auto` le
 **1er de chaque mois à 07:00 UTC** (10:00 Nairobi / 08:00–09:00 Paris). Le
 contenu est construit automatiquement : **3 guides en rotation** (le trio
-change chaque mois ; avec 9 guides, tout le catalogue défile en 3 mois) +
-lien permanent « Browse all guides ». Objet : *« Your monthly Expat Money
+change chaque mois ; le catalogue complet défile en quelques mois, jamais le
+même trio deux mois de suite) + lien permanent « Browse all guides » —
+**toujours 3 articles**, conformément à la promesse. Objet : *« Your monthly Expat Money
 update — <Mois> <Année> »*. En-tête de marque avec logo identique.
 
 **Activation en 1 minute** : dans Vercel → Settings → Environment Variables,
@@ -235,6 +239,11 @@ Chaque email se termine par un lien signé (HMAC) :
 l'adresse est retirée **partout d'un coup** : blacklistée dans Brevo, supprimée
 de Vercel Blob et de la base locale. Personne ne peut désabonner l'adresse
 d'un autre en devinant l'URL.
+
+> **Garantie « 3 articles »** : côté serveur (`/api/newsletter/send`), tout envoi
+> sans contenu personnalisé complet retombe sur le contenu automatique à 3 guides.
+> Un numéro de newsletter ne peut plus partir avec moins de 3 articles, même par
+> erreur de formulaire.
 
 #### Piège connu : « blocked: due to blacklist user »
 
@@ -338,14 +347,17 @@ les autres pages gardent le comportement d'origine (menu horizontal en
   dans Vercel → Environment Variables.
 
 ### 10.2 À activer côté Vercel/GitHub (5 minutes)
-
 1. **Vercel → Protection** : activer les règles de rate limiting du
    pare-feu (Vercel Firewall) sur `/api/*` — la limite applicative est
    par instance, celle de Vercel est globale ;
 2. **Vercel → Authentication** : forcer la 2FA sur le compte Vercel
    (GitHub aussi) — un mot de passe volé = site volé ;
 3. **GitHub → Settings → Dependabot alerts** : alertes automatiques sur
-   les dépendances.
+   les dépendances ;
+4. **Vercel → Analytics** : activer Web Analytics — le code est déjà intégré
+   (`@vercel/analytics` dans le layout ; script same-origin `/_vercel/insights`,
+   compatible avec la CSP existante). Données utiles : pages les plus vues,
+   pages de sortie, référents — les KPI simples de la feuille de route.
 
 ### 10.3 Sauvegardes (ne « pas tout perdre d'un coup »)
 
