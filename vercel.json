@@ -3,6 +3,10 @@
     {
       "path": "/api/newsletter/send?mode=auto",
       "schedule": "0 7 1 * *"
+    },
+    {
+      "path": "/api/leads/backup",
+      "schedule": "0 8 1 * *"
     }
   ],
   "headers": [

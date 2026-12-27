@@ -1115,9 +1115,184 @@ export const ARTICLES: Article[] = [
             q: "How do I receive international payments as a freelancer?",
             a: "Set up local account details in your client's currency — a US account number and routing number for American clients, an IBAN for European ones, a UK sort code for British ones. Invoice in the client's currency, let them pay you with a domestic transfer, and convert to your home currency when the rate suits you. That one setup typically keeps 2–4% more of every invoice than accepting a SWIFT wire.",
           },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "us-credit-score-from-zero-newcomer-guide",
+    title: "Build a US Credit Score From Zero: The Newcomer's 5-Step Ladder (2026)",
+    metaDescription:
+      "How to build a US credit score from zero as a newcomer — secured cards, credit-builder loans, Experian Go and rent reporting, in the order that actually works. No SSN needed to start.",
+    targetKeyword: "build credit from zero us newcomer",
+    secondaryKeywords: [
+      "how to build credit with no credit history",
+      "us credit score for expats",
+      "secured credit card for newcomers",
+      "credit building without ssn",
+      "itin credit card application",
+      "rent reporting credit bureaus",
+    ],
+    category: "US credit",
+    readMinutes: 10,
+    updated: "December 2026",
+    blocks: [
+      {
+        type: "p",
+        text: "Yes — you can build a US credit score from zero, even before your Social Security Number arrives. The score itself is almost boring: open a couple of credit products, always pay on time, keep usage low, wait. What is genuinely hard for a newcomer is opening the first credit accounts when no US lender has ever heard of you — and that is a solvable paperwork problem with a known order of operations. This guide is that ladder, checked against the official pages of every product mentioned.",
+      },
+      {
+        type: "image",
+        src: "/images/credit/credit-score-desk.jpg",
+        alt: "A newcomer checking her credit score dashboard on her smartphone at a home desk, a credit card and a checklist notebook beside her",
+        caption: "The whole system in one habit: small charges, automatic full payments, six months of patience.",
+      },
+      { type: "h2", text: "What a US credit score actually is" },
+      {
+        type: "p",
+        text: "Three credit bureaus — Experian, Equifax and TransUnion — collect records of how you repay borrowed money. From those records, scoring models compute a number, most famously the FICO Score (the score used by 90% of top lenders, per FICO itself) and its main competitor VantageScore. Both run from 300 to 850; higher is better and cheaper. FICO publishes the five ingredients of its score and their approximate weights:",
+      },
+      {
+        type: "list",
+        items: [
+          "Payment history — 35%: whether you paid past accounts on time. The single biggest factor.",
+          "Amounts owed — 30%: how much of your available credit you are using (utilization).",
+          "Length of credit history — 15%: how old your accounts are, on average.",
+          "New credit — 10%: recent applications and inquiries.",
+          "Credit mix — 10%: having both revolving (cards) and installment (loans) accounts.",
+        ],
+      },
+      {
+        type: "p",
+        text: "As a newcomer you have no bad history — you have no file at all. Lenders call that credit invisible. That is actually the easier starting position: nothing to repair, everything to build. FICO's published minimum for a score is one account open for six months or more and one account reported to a bureau within the past six months — so your goal in month one is simple: get one or two accounts reporting, then let time do its work.",
+      },
+      {
+        type: "tip",
+        text: "A blank file is a clean file. The worst mistakes on this path are the ones people make while trying to rush it — not the ones left behind by the past.",
+      },
+      { type: "h2", text: "Step 0: sort your identifiers (SSN, ITIN, or neither)" },
+      {
+        type: "p",
+        text: "Before the ladder, one practical checkpoint. If you are work-authorized in the US, you have (or will receive) a Social Security Number — that is your main key. If you are not eligible for an SSN, the IRS issues an Individual Taxpayer Identification Number (ITIN, applied for with Form W-7) — and an ITIN opens more doors than newcomers expect: American Express publishes that many issuers accept an ITIN instead of an SSN on card applications, and Capital One and Citi state the same on their own sites. Policies change and vary by issuer, so always check the application page of the specific card. If you have neither number yet, you can still start — rent and bill reporting (step 4) does not need one — and add the cards once your number exists.",
+      },
+      {
+        type: "tip",
+        text: "Order of operations for most newcomers: bank account first (see our US banking guide), credit file second. A card needs a working US account to draw its payment from.",
+      },
+      { type: "h2", text: "The 5-step ladder, in order" },
+      { type: "h3", text: "1. A secured credit card — your first credit line" },
+      {
+        type: "p",
+        text: "A secured card works like a normal credit card except you leave a refundable deposit with the issuer as collateral — say $200 — and your credit line equals it. Because the issuer holds your money, approval does not depend on your history: Capital One's Platinum Secured requires no credit score at all, and both it and the Discover it Secured open with a deposit of $49, $99 or $200 depending on your profile, with a starting credit line of at least $200. Both have a $0 annual fee — the two products newcomers should compare first. The Discover card adds 5% cash back on rotating everyday categories (1% elsewhere), and Discover reviews your account automatically as you build a positive track record, returning your deposit when you graduate to an unsecured card.",
+      },
+      {
+        type: "p",
+        text: "How to use it so it actually builds the score: put one small recurring charge on it — a phone plan, a streaming subscription — set up automatic payment in full, and put the card away. The card reports your on-time payments to the bureaus every month; nothing else is required of you. Keep the balance far under your limit (more on the 30% rule below), and never carry interest — a secured card is a score-building tool, not a borrowing tool.",
+      },
+      {
+        type: "tip",
+        text: "The deposit is not a fee. It sits with the issuer and comes back to you — by graduation to an unsecured card, or at closing. Think of it as forced savings that pays you back in score points.",
+      },
+      { type: "h3", text: "2. A credit-builder loan — an installment account on autopilot" },
+      {
+        type: "p",
+        text: "FICO's formula rewards a mix of credit types, and the cleanest way to add an installment account without real debt is a credit-builder loan. The best-known version, the Self Credit Builder Account, works in reverse of a normal loan: the borrowed amount is held in a bank certificate of deposit while you repay it in monthly installments — commonly over 24 months — and each payment is reported to all three credit bureaus. At the end you receive the money you paid in, minus the one-time administrative fee and interest published on Self's pricing page. Many credit unions offer an equivalent product (a share-secured or credit-builder loan) at local rates. One credit-builder loan plus one secured card gives the bureaus exactly the mix the formula likes to see.",
+      },
+      { type: "h3", text: "3. Become an authorized user — only with the right person" },
+      {
+        type: "p",
+        text: "If a partner or family member in the US has a card with a spotless payment history, ask to be added as an authorized user. Their account's history typically lands on your credit file too, and you do not even need to hold or use the card. It is the cheapest boost available — free, and fast. The obvious caveat cuts both ways: if that person later pays late or maxes the card, the same records stain your file. Choose the account (and the person) accordingly, and treat this as a complement to your own accounts, never the whole plan.",
+      },
+      { type: "h3", text: "4. Make the rent and bills you already pay count" },
+      {
+        type: "p",
+        text: "You are already paying rent, a phone plan and utilities — money that normally builds nothing. Two mechanisms change that, and neither requires an SSN:",
+      },
+      {
+        type: "list",
+        items: [
+          "Experian Go — a free Experian service for the credit invisible: it creates an Experian credit file for you, and pairs with Experian Boost to add eligible bills you already pay — phone, utilities, streaming, insurance, rent where applicable.",
+          "Rent reporting via Self — free reporting of your rent payments to all three major credit bureaus (Self also reports utilities and cell-phone payments for a small monthly add-on). Credit unions and services like Esusu or Boom offer similar arrangements.",
+        ],
+      },
+      {
+        type: "p",
+        text: "Know the limit before you rely on it: bill-based history mostly strengthens the Experian side of your file, while a lender pulling TransUnion or Equifax may see nothing. That is why this is step 4 and not step 1 — it amplifies a ladder built on cards and loans; it does not replace one.",
+      },
+      { type: "h3", text: "5. Graduate to an unsecured card — and keep everything open" },
+      {
+        type: "p",
+        text: "After roughly six months of clean reporting, you stop being invisible and start being scorable — and issuers begin to want you. The Chase Freedom Rise is built exactly for this moment: it requires no prior credit history, has a $0 annual fee, pays 1.5% cash back on everything, and gives a $25 statement credit just for turning on automatic payments within the first three months. Chase notes that keeping at least $250 in a Chase checking account within three days of applying may improve your odds — a rare card that rewards exactly the banking-plus-basics setup a newcomer already has. When you graduate, do not close the old accounts: the age of your oldest card is part of the 15% length-of-history factor, and the best first card is the one you keep forever.",
+      },
+      {
+        type: "tip",
+        text: "Expats with a strong credit history back home: American Express partners with Nova Credit so newcomers from supported countries can apply using their foreign credit history (the Credit Passport). If you held an Amex abroad, also ask about their global card transfer — a US file is still worth building independently.",
+      },
+      { type: "h2", text: "The four rules that do the actual building" },
+      {
+        type: "list",
+        items: [
+          "Never miss a payment. Payment history is 35% of the score — set every card to automatic full-balance payment on day one, and calendar-check it monthly.",
+          "Keep utilization under 30% — the CFPB's rule of thumb — and lower is better. On a $200 line that means under $60 on the statement date; a single small subscription keeps you in single digits without thinking about it.",
+          "Start earlier than feels useful. FICO's minimum criteria mean your first real score needs about six months of reported history — the ladder's most expensive input is time, so step 1 should happen in your first weeks.",
+          "Apply rarely and deliberately. Each card application can add a hard inquiry (part of the 10% new-credit factor), and a burst of rejections signals desperation to the bureaus. Two accounts, opened deliberately, beat five applications.",
+        ],
+      },
+      { type: "h2", text: "The ladder at a glance" },
+      {
+        type: "table",
+        head: ["Step", "Upfront money", "Number needed?", "What it gives the bureaus"],
+        rows: [
+          ["Secured card (Discover/Capital One)", "$49–$200 refundable deposit", "SSN or ITIN (issuer-dependent)", "Monthly revolving payment history — the core"],
+          ["Credit-builder loan (Self, credit unions)", "$0 down; fees + interest built into payments", "Usually SSN or ITIN", "An installment account, paid on time"],
+          ["Authorized user", "$0", "Varies by issuer", "Instant age + history of the main account"],
+          ["Experian Go + Boost / Self rent reporting", "$0 (Self rent free)", "No SSN required", "Bills you already pay, mostly Experian-side"],
+          ["Unsecured card (e.g. Chase Freedom Rise)", "$0", "SSN or ITIN (issuer-dependent)", "A real card with rewards, once you graduate"],
+        ],
+      },
+      { type: "h2", text: "Mistakes that set newcomers back" },
+      {
+        type: "list",
+        items: [
+          "Paying interest on purpose to \"build credit\". The score rewards on-time payments reported monthly; it never rewards carrying a balance. Pay in full.",
+          "Applying for premium travel cards on arrival day. Every rejection still adds an inquiry — earn your way up from the ladder instead.",
+          "Closing the first card after graduating. Its age is feeding your score; graduating means upgrading, not replacing.",
+          "Paying annual fees for credit-building. The good starter products above all cost $0 per year; a fee-based builder is usually a worse product wearing a suit.",
+          "Hiring a credit-repair company that promises to erase accurate records. Nothing legal erases accurate history — only time and on-time payments do.",
+          "Skipping the bank account first. A US account funds the card, proves address stability, and catches the salary — our US banking guide covers it.",
+        ],
+      },
+      {
+        type: "tip",
+        text: "Track your progress free: the bureaus' official annualcreditreport.com gives you your full reports, and most card apps (including Discover's) show you a FICO score monthly. A rising score with zero dollars of interest paid is the system working exactly as intended.",
+      },
+      { type: "h2", text: "FAQ" },
+      {
+        type: "faq",
+        items: [
           {
-            q: "How can I get paid in USD while living abroad?",
-            a: "Open a multi-currency account that issues USD account details, share those details with your US clients, and they pay you exactly like a local vendor. The dollars sit in your balance until you decide to convert — no forced conversion at the provider's rate on arrival day, and no US bank account required.",
+            q: "How long does it take to get a credit score from zero?",
+            a: "FICO's published minimum criteria require one account open for six months or more and one account reported within the past six months — so a first FICO score typically exists about six months after your first card or loan starts reporting. Bill-based records (Experian Go, Boost, rent reporting) can make you visible to Experian sooner, and the score keeps improving as months of clean history stack up.",
+          },
+          {
+            q: "Can I build US credit without an SSN?",
+            a: "Yes, partially: rent and bill reporting (Experian Go, Boost, Self rent) does not require one, and many major issuers — American Express, Capital One and Citi among them, per their own sites — accept an ITIN on card applications. If you have neither number yet, start with the bill-based steps, then add a secured card once your ITIN or SSN arrives.",
+          },
+          {
+            q: "Does my debit card or my Wise/Revolut account build credit?",
+            a: "No. Debit cards, checking accounts and multi-currency balances are not credit products — nothing about them is reported to the bureaus. They are still the right first accounts to open (see our US banking guide), but the credit score only starts once a credit product or reported bill exists.",
+          },
+          {
+            q: "How much should I spend on my secured card?",
+            a: "One small recurring charge — a phone plan or streaming service — with automatic full payment is the ideal pattern: it keeps utilization in the single digits, guarantees an on-time record every month, and removes every opportunity to forget. Under the CFPB's 30% rule of thumb, a $200 line should never show more than $60 at statement time.",
+          },
+          {
+            q: "When do I get my security deposit back?",
+            a: "When the issuer graduates you to an unsecured card after a positive track record — Discover reviews secured accounts automatically as history builds — or when you close the account. The deposit is collateral, not a fee; both flagship secured cards above charge $0 annual fee.",
+          },
+          {
+            q: "Does my credit history from my home country transfer to the US?",
+            a: "Generally no — US bureaus do not see foreign files. The main exception is Nova Credit's Credit Passport, which converts the foreign history of newcomers from supported countries for participating US lenders (American Express being the classic partner). Even when it works, keep building the US file independently: landlords, utilities and most lenders will only ever look at your US score.",
           },
         ],
       },

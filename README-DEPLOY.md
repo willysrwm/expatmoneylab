@@ -253,7 +253,7 @@ Pour débloquer manuellement un contact dans Brevo :
 **Contacts → recherchez l'email → ouvrez la fiche → ⋮ → Débloquer**, ou
 **Transactionnel → Paramètres → Contacts bloqués → retirer l'adresse**.
 
-## 9. Accueil « vitrine » : carousel photos IA + voix de bienvenue
+## 9. Accueil « vitrine » : carousel photos IA + projecteur Starter Kit
 
 ### 9.1 Carousel pleine largeur (style GeniVexa)
 
@@ -265,37 +265,38 @@ générées par IA** : `public/showcase/showcase-1.jpg` … `showcase-8.jpg`
 (1344×768, converties en JPG compressé). Pour changer une photo : remplacer
 le fichier en gardant le même nom (textes des slides dans `SLIDES` du
 composant). La boîte d'inscription Starter Kit est juste en dessous
-(`HeroSignup`), avec le bouton haut-parleur en haut à droite de la carte.
+(`HeroSignup`).
 
-### 9.2 Voix d'appel à l'inscription (multilingue : EN / FR / 中文)
+### 9.2 Projecteur doré + bip doux sur le bouton « Free Starter Kit » (remplace la voix)
 
-Trois fichiers dans `public/audio/`, voix féminine douce (z-ai TTS
-« tongtong »), invitant à s'inscrire pour le kit gratuit :
+L'appel à l'inscription est volontairement minimal : un **bip doux**
+(sinus 880 Hz généré en Web Audio dans le navigateur — **aucun fichier
+audio** à héberger) toutes les ~2,6 s, et une **lumière spot dorée** qui
+pulse sur le bouton vert « Free Starter Kit » du header, juste à gauche
+d'un **badge cadeau doré** (l'icône cadeau balance doucement — même action
+que le bouton, sur les deux modes : accueil et pages internes, plus le
+bouton du menu 3-barres sur mobile).
 
-- `starter-kit-voice.mp3` — anglais (~23 s)
-- `starter-kit-voice-fr.mp3` — français (~29 s)
-- `starter-kit-voice-zh.mp3` — chinois (~24 s)
+Composant `src/components/site/starter-kit-spotlight.tsx` + classes CSS
+`kit-spot-*` dans `globals.css` :
 
-Composant `src/components/site/signup-voice.tsx` :
+- s'allume et bip **dès l'ouverture du site** ; si le navigateur bloque
+  l'audio avant la première interaction (politique d'autoplay), le bip
+  démarre à la première interaction — la lumière, elle, démarre
+  immédiatement ;
+- **ne s'arrête que lorsque le visiteur clique sur le bouton vert** (ou le
+  badge cadeau, ou se met à remplir la carte d'inscription) → arrêt
+  immédiat, mémorisé pour toute la session de navigation (sessionStorage
+  `kit-spot-stopped`) ;
+- silencieux quand l'onglet est en arrière-plan ; lumière fixe (sans
+  flash) si « reduced motion » ;
+- aucun bouton visible côté visiteur (l'ancienne voix multilingue et ses
+  pilules EN/FR/中文 + mute ont été retirées du code, ainsi que les mp3
+  `public/audio/`).
 
-- **langue automatique** selon la langue du navigateur (fr* → FR,
-  zh* → 中文, sinon EN) — Google Traduction ne peut PAS être détectée
-  depuis le site (aucune API n'expose la langue choisie), la langue du
-  navigateur est l'équivalent pratique ;
-- sélecteur **EN | FR | 中文** en haut à droite de la carte : changer de
-  langue rejoue l'invitation dans la langue choisie (choix mémorisé,
-  localStorage `expat-voice-lang`) ;
-- lecture à l'arrivée (si le navigateur bloque l'autoplay, la voix démarre
-  à la première interaction du visiteur) ;
-- **s'arrête dès que le visiteur commence à s'inscrire** (clic ou focus
-  dans la carte `#starter-kit`) — les boutons de la voix ne comptent pas ;
-- une fois par session de navigation (sessionStorage) ;
-- bouton mute à côté des langues — le choix est mémorisé
-  (localStorage `expat-voice`).
-
-Pour changer un texte : régénérer le fichier
-`z-ai tts -i "…" -o voice.wav --voice tongtong --speed 1.0` puis
-`ffmpeg -i voice.wav -codec:a libmp3lame -b:a 72k public/audio/starter-kit-voice-XX.mp3`.
+Régler le bip : `BIP_INTERVAL_MS` et `BIP_VOLUME` en tête du composant ;
+lumière : keyframes `kit-spot-halo` / `kit-spot-breathe` /
+`kit-gift-wiggle` dans `globals.css`.
 
 ### 9.3 Menu horizontal de l'accueil
 
@@ -341,8 +342,19 @@ les autres pages gardent le comportement d'origine (menu horizontal en
 ### 10.3 Sauvegardes (ne « pas tout perdre d'un coup »)
 
 - Code : GitHub (historique complet, gratuit) ;
-- Liste emails : exporter régulièrement le CSV depuis `/admin` +
-  export Brevo (Contacts → Exporter) — 2 clics, à faire 1×/mois ;
+- **Liste emails — 3 copies dont 1 automatique** :
+  1. Vercel Blob (enregistrement durable à chaque inscription) ;
+  2. Brevo Contacts (mis à jour à chaque inscription) ;
+  3. **Backup mensuel automatique** : le 1er de chaque mois à 08:00 UTC le
+     cron Vercel appelle `/api/leads/backup` (Bearer CRON_SECRET) qui
+     **envoie toute la liste en pièce jointe CSV** à l'adresse du
+     propriétaire (résolution : LEADS_BACKUP_EMAIL → BREVO_SENDER_EMAIL →
+     email du compte Brevo). Test manuel : `/api/leads/backup?key=…`
+     (aperçu), `&confirm=yes` (envoi réel). Restauration : importer le CSV
+     dans Brevo (Contacts → Import) et/ou repasser chaque adresse par
+     l'API subscribe. ⚠️ La pièce jointe contient les adresses : boîte du
+     propriétaire protégée par 2FA obligatoirement.
+- Export manuel en 2 clics : `/admin` → Exporter CSV + Brevo → Exporter ;
 - Audit dépendances : 23 alertes (déc. 2026), toutes dans la chaîne de
   **build** (babel, browserslist, cross-spawn…), aucune dans le code
   déployé (Next.js 16.1.3 sain). À revue avec `npm audit` périodiquement

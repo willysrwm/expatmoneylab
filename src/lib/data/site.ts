@@ -14,7 +14,11 @@ export const SITE = {
 
 export const NAV_ITEMS = [
   { id: "home", label: "Home" },
-  { id: "finder", label: "Money Finder" },
+  // Translatable wording (Google Translate treats "Money Finder" — Title
+  // Case — as a product name and leaves it in English; a sentence-like label
+  // gets translated like every other menu item). The product keeps its
+  // "Expat Money Finder" name on the /finder page itself.
+  { id: "finder", label: "Find my setup" },
   { id: "calculator", label: "Fee Calculator" },
   { id: "guides", label: "Guides" },
   { id: "money-stacks", label: "Money Stacks" },

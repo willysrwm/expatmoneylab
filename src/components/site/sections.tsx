@@ -29,7 +29,7 @@ import { FTC_DISCLOSURE, NO_ADVICE_NOTICE } from "@/lib/data/affiliates";
 import { SITE } from "@/lib/data/site";
 import { HeroSignup } from "./hero-signup";
 import { HeroCarousel } from "./hero-carousel";
-import { SignupVoice } from "./signup-voice";
+import { StarterKitSpotlight } from "./starter-kit-spotlight";
 import { SiteFooter } from "./site-footer";
 import { Reveal } from "./reveal";
 
@@ -98,10 +98,13 @@ export function Hero({ onNavigate }: { onNavigate: (id: string) => void }) {
         <HeroCarousel onNavigate={onNavigate} />
       </div>
 
-      {/* Starter Kit signup box — right below the showcase */}
+      {/* Starter Kit signup box — right below the showcase. StarterKitSpotlight
+          renders nothing visible: it drives the soft bip + the golden flash on
+          the header's green "Free Starter Kit" button until the visitor clicks
+          it and starts signing up. */}
       <div className="relative mx-auto mt-10 w-full max-w-xl px-4 sm:mt-12">
         <div className="anim-fade-in relative" style={{ animationDelay: "550ms" }}>
-          <SignupVoice />
+          <StarterKitSpotlight />
           <HeroSignup />
         </div>
       </div>
@@ -185,13 +188,14 @@ const PILLARS: {
   {
     icon: Gauge,
     title: "Credit score & insurance",
-    period: "Coming next",
+    period: "1 guide live",
     description:
-      "In production: building credit from zero abroad, your first credit card as a newcomer, and the insurance basics that actually matter on arrival.",
+      "Build a US credit score from zero — secured cards, credit-builder loans and rent reporting in the order that works. Insurance basics for arrival day are next.",
     items: [
+      { label: "Build credit from zero (US)", href: "/guides/us-credit-score-from-zero-newcomer-guide" },
       { label: "Be first to know — join the list", href: "/#starter-kit" },
     ],
-    cta: { label: "Get notified when it lands", href: "/#starter-kit" },
+    cta: { label: "Read the credit guide", href: "/guides/us-credit-score-from-zero-newcomer-guide" },
   },
 ];
 
