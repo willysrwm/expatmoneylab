@@ -28,6 +28,8 @@ import { Separator } from "@/components/ui/separator";
 import { FTC_DISCLOSURE, NO_ADVICE_NOTICE } from "@/lib/data/affiliates";
 import { SITE } from "@/lib/data/site";
 import { HeroSignup } from "./hero-signup";
+import { HeroCarousel } from "./hero-carousel";
+import { SignupVoice } from "./signup-voice";
 import { SiteFooter } from "./site-footer";
 import { Reveal } from "./reveal";
 
@@ -35,7 +37,7 @@ export function Hero({ onNavigate }: { onNavigate: (id: string) => void }) {
   return (
     <section
       id="home"
-      className="relative scroll-mt-20 overflow-hidden border-b bg-gradient-to-b from-primary/10 via-primary/5 to-background px-4 pb-10 pt-10 sm:pb-12 sm:pt-12"
+      className="relative scroll-mt-20 overflow-hidden border-b bg-gradient-to-b from-primary/10 via-primary/5 to-background pb-12"
     >
       {/* Decorative brand glows (echo of the footer) */}
       <div aria-hidden className="pointer-events-none absolute inset-0">
@@ -43,63 +45,64 @@ export function Hero({ onNavigate }: { onNavigate: (id: string) => void }) {
         <div className="absolute inset-0 bg-[radial-gradient(40%_55%_at_88%_18%,rgba(255,185,0,0.10),transparent_60%)]" />
       </div>
 
-      <div className="relative mx-auto max-w-6xl">
-        {/* Two-column hero on desktop (text left, signup card right — Credit
-            Karma-style: joining the list is the first action) */}
-        <div className="grid items-center gap-8 lg:grid-cols-[1.1fr_1fr] lg:gap-12">
-          {/* Text column — centered when stacked, left-aligned beside the carousel on desktop */}
-          <div className="mx-auto w-full max-w-2xl text-center lg:mx-0 lg:max-w-none lg:text-left">
-            <Badge variant="outline" className="anim-fade-up max-w-full whitespace-normal border-primary/40 bg-primary/10 text-primary">
-              <Globe2 className="mr-1 size-3" aria-hidden />
-              For expats, students &amp; remote workers — anywhere in the world
-            </Badge>
-            <h1
-              className="anim-fade-up mt-4 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl lg:text-[2.5rem] lg:leading-[1.15] xl:text-5xl"
-              style={{ animationDelay: "90ms" }}
-            >
-              Set up your money life abroad,{" "}
-              <span className="text-primary">without the trial and error</span>
-            </h1>
-            <p
-              className="anim-fade-up mt-4 text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8"
-              style={{ animationDelay: "180ms" }}
-            >
-              Clear, tested guides for people starting from zero — whether you are settling in the US,
-              the UK, the EU or anywhere else: open a bank account with no credit history, stop
-              overpaying on international transfers, and choose your first broker confidently. Every
-              recommendation is checked against official provider documentation.
-            </p>
-            <div
-              className="anim-fade-up mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row lg:justify-start"
-              style={{ animationDelay: "270ms" }}
-            >
-              <Button size="lg" variant="outline" className="h-12 px-6 text-base transition-transform hover:scale-[1.03] hover:border-primary/50 hover:text-primary" onClick={() => onNavigate("calculator")}>
-                <Send className="mr-2 size-4" aria-hidden />
-                Check my transfer fees
-              </Button>
-              <Button size="lg" variant="outline" className="h-12 px-6 text-base transition-transform hover:scale-[1.03] hover:border-primary/50 hover:text-primary" onClick={() => onNavigate("guides")}>
-                <BookOpen className="mr-2 size-4" aria-hidden />
-                Read the guides
-              </Button>
-            </div>
-            <ul
-              className="anim-fade-up mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-muted-foreground lg:justify-start"
-              style={{ animationDelay: "360ms" }}
-            >
-              {["100% free content", "Tested method, published openly", "No hidden promotions"].map((item) => (
-                <li key={item} className="flex items-center gap-1.5">
-                  <CheckCircle2 className="size-4 text-primary" aria-hidden />
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
+      {/* Intro text — centered above the full-width showcase */}
+      <div className="relative mx-auto max-w-3xl px-4 pt-10 text-center sm:pt-12">
+        <Badge variant="outline" className="anim-fade-up max-w-full whitespace-normal border-primary/40 bg-primary/10 text-primary">
+          <Globe2 className="mr-1 size-3" aria-hidden />
+          For expats, students &amp; remote workers — anywhere in the world
+        </Badge>
+        <h1
+          className="anim-fade-up mt-4 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl lg:text-[2.5rem] lg:leading-[1.15] xl:text-5xl"
+          style={{ animationDelay: "90ms" }}
+        >
+          Set up your money life abroad,{" "}
+          <span className="text-primary">without the trial and error</span>
+        </h1>
+        <p
+          className="anim-fade-up mt-4 text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8"
+          style={{ animationDelay: "180ms" }}
+        >
+          Clear, tested guides for people starting from zero — whether you are settling in the US,
+          the UK, the EU or anywhere else: open a bank account with no credit history, stop
+          overpaying on international transfers, and choose your first broker confidently. Every
+          recommendation is checked against official provider documentation.
+        </p>
+        <div
+          className="anim-fade-up mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row"
+          style={{ animationDelay: "270ms" }}
+        >
+          <Button size="lg" variant="outline" className="h-12 px-6 text-base transition-transform hover:scale-[1.03] hover:border-primary/50 hover:text-primary" onClick={() => onNavigate("calculator")}>
+            <Send className="mr-2 size-4" aria-hidden />
+            Check my transfer fees
+          </Button>
+          <Button size="lg" variant="outline" className="h-12 px-6 text-base transition-transform hover:scale-[1.03] hover:border-primary/50 hover:text-primary" onClick={() => onNavigate("guides")}>
+            <BookOpen className="mr-2 size-4" aria-hidden />
+            Read the guides
+          </Button>
+        </div>
+        <ul
+          className="anim-fade-up mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-muted-foreground"
+          style={{ animationDelay: "360ms" }}
+        >
+          {["100% free content", "Tested method, published openly", "No hidden promotions"].map((item) => (
+            <li key={item} className="flex items-center gap-1.5">
+              <CheckCircle2 className="size-4 text-primary" aria-hidden />
+              {item}
+            </li>
+          ))}
+        </ul>
+      </div>
 
-          {/* Signup-first card — the Starter Kit email is claimed from the very
-              first screen, exactly like a login box on consumer fintech sites */}
-          <div className="anim-fade-in mx-auto w-full max-w-md lg:mx-0 lg:max-w-none" style={{ animationDelay: "450ms" }}>
-            <HeroSignup />
-          </div>
+      {/* Full-width photo showcase (GeniVexa-style: edge-to-edge, dots + pause) */}
+      <div className="anim-fade-in relative mt-8 sm:mt-10" style={{ animationDelay: "450ms" }}>
+        <HeroCarousel onNavigate={onNavigate} />
+      </div>
+
+      {/* Starter Kit signup box — right below the showcase */}
+      <div className="relative mx-auto mt-10 w-full max-w-xl px-4 sm:mt-12">
+        <div className="anim-fade-in relative" style={{ animationDelay: "550ms" }}>
+          <SignupVoice />
+          <HeroSignup />
         </div>
       </div>
     </section>

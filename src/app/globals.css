@@ -240,6 +240,15 @@
     animation: eml-drawer-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
 
+  /* Scrollable nav without a visible scrollbar (homepage menu below xl) */
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
   .anim-float {
     animation: eml-float 5s ease-in-out infinite;
   }

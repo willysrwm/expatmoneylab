@@ -252,3 +252,43 @@ noires Brevo (`emailBlacklisted: false` + retrait de la liste SMTP
 Pour débloquer manuellement un contact dans Brevo :
 **Contacts → recherchez l'email → ouvrez la fiche → ⋮ → Débloquer**, ou
 **Transactionnel → Paramètres → Contacts bloqués → retirer l'adresse**.
+
+## 9. Accueil « vitrine » : carousel photos IA + voix de bienvenue
+
+### 9.1 Carousel pleine largeur (style GeniVexa)
+
+`src/components/site/hero-carousel.tsx` — bandeau photo **pleine largeur**
+sous le texte d'intro, points cliquables en bas au centre, bouton
+« Pause slideshow » en bas à droite, swipe tactile, pause au survol,
+désactivé si « reduced motion ». Les 5 photos sont des **photos réalistes
+générées par IA** : `public/showcase/showcase-1.jpg` … `showcase-5.jpg`
+(1344×768, converties en JPG compressé). Pour changer une photo : remplacer
+le fichier en gardant le même nom (textes des slides dans `SLIDES` du
+composant). La boîte d'inscription Starter Kit est juste en dessous
+(`HeroSignup`), avec le bouton haut-parleur en haut à droite de la carte.
+
+### 9.2 Voix d'appel à l'inscription
+
+`public/audio/starter-kit-voice.mp3` (~23 s, voix féminine douce, généré
+avec z-ai TTS voix « tongtong ») — invité à s'inscrire pour le kit gratuit.
+Composant `src/components/site/signup-voice.tsx` :
+
+- lecture à l'arrivée (si le navigateur bloque l'autoplay, la voix démarre
+  à la première interaction du visiteur) ;
+- **s'arrête dès que le visiteur commence à s'inscrire** (clic ou focus
+  dans la carte `#starter-kit`) ;
+- une fois par session de navigation (sessionStorage) ;
+- bouton mute en haut à droite de la carte d'inscription — le choix est
+  mémorisé (localStorage `expat-voice`).
+
+Pour changer le texte de la voix : régénérer le fichier
+`z-ai tts -i "…" -o voice.wav --voice tongtong --speed 0.95` puis
+`ffmpeg -i voice.wav -codec:a libmp3lame -b:a 72k public/audio/starter-kit-voice.mp3`.
+
+### 9.3 Menu horizontal de l'accueil
+
+Sur la page d'accueil le menu de navigation est **horizontal et visible dès
+`md`** (défilable sous `xl`, barre élargie `max-w-7xl` pour tout afficher) ;
+les autres pages gardent le comportement d'origine (menu horizontal en
+`xl` uniquement + menu 3-barres). C'est dans `src/components/site/header.tsx`
+(prop `homeMode`).

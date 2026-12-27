@@ -1,15 +1,15 @@
-// FILE LOCATION: src/components/site/hero-carousel.tsx — homepage hero image carousel.
-// Seven auto-rotating illustrations (public/hero-1..7.jpg). Mobile: full-bleed,
-// 4/3 photos for maximum image size. Desktop: sits beside the headline at the
-// native 7/4 ratio of the illustrations (no crop), vertically centered so the
-// whole carousel stays visible on 14" laptop screens.
-// Navigation: clickable dots at the bottom (no arrows, no counter) + touch swipe.
-// Pauses on hover; disables auto-rotation when the user prefers reduced motion.
+// FILE LOCATION: src/components/site/hero-carousel.tsx — homepage full-width
+// showcase carousel (GeniVexa-style: edge-to-edge photorealistic AI photos,
+// dark gradient caption bottom-left, clickable dots bottom-center, and a
+// "Pause slideshow" toggle bottom-right).
+// Five auto-rotating photos (public/showcase/showcase-1..5.jpg), ~6 s each.
+// Navigation: clickable dots + touch swipe + pause toggle; pauses on hover;
+// disabled when the visitor prefers reduced motion.
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Pause, Play } from "lucide-react";
 
 type HeroSlide = {
   src: string;
@@ -19,82 +19,66 @@ type HeroSlide = {
   cta: string;
   /** Homepage section to smooth-scroll to (used when onNavigate is provided). */
   targetId?: string;
-  /** Fallback page link when there is no scroll handler (kept for reuse on other pages). */
+  /** Fallback page link when there is no scroll handler. */
   href: string;
 };
 
 const SLIDES: HeroSlide[] = [
   {
-    src: "/hero-1.jpg",
-    alt: "Illustration of a newcomer arriving in a new city with a banking app on their phone",
+    src: "/showcase/showcase-1.jpg",
+    alt: "A newcomer arriving at an international airport with a suitcase, passport and banking app on their phone",
     kicker: "Start from zero",
-    caption: "Open accounts without a credit history",
+    caption: "Open real bank accounts abroad — no credit history needed",
     cta: "Find my money stack",
     targetId: "money-stacks",
     href: "/money-stack",
   },
   {
-    src: "/hero-4.jpg",
-    alt: "Illustration of a newcomer setting up an account on a laptop, suitcase beside the desk",
-    kicker: "Banking first",
-    caption: "Newcomer-friendly accounts, in the right order",
-    cta: "Read the guides",
+    src: "/showcase/showcase-2.jpg",
+    alt: "A remote worker with a laptop in a cafe abroad, passport on the table",
+    kicker: "Work from anywhere",
+    caption: "Get paid across borders without losing 5–10% in fees",
+    cta: "Read the payments guide",
     targetId: "guides",
-    href: "/guides",
+    href: "/guides/get-paid-remote-work-anywhere",
   },
   {
-    src: "/hero-2.jpg",
-    alt: "Illustration of money being sent across the globe to family",
+    src: "/showcase/showcase-3.jpg",
+    alt: "An international student with a backpack walking on a university campus, checking a smartphone",
+    kicker: "Student life abroad",
+    caption: "Make your budget go further in a new country",
+    cta: "Open the fee calculator",
+    targetId: "calculator",
+    href: "/#calculator",
+  },
+  {
+    src: "/showcase/showcase-4.jpg",
+    alt: "Hands holding a smartphone sending money to family back home",
     kicker: "Send money home",
-    caption: "See the real cost of every corridor",
-    cta: "Check my fees",
+    caption: "See the real cost of every corridor before you send",
+    cta: "Check my transfer fees",
     targetId: "calculator",
     href: "/#calculator",
   },
   {
-    src: "/hero-5.jpg",
-    alt: "Illustration of two phones transferring money across a globe with a paper plane",
-    kicker: "Stop overpaying",
-    caption: "Compare the full cost before you send",
-    cta: "Open the calculator",
-    targetId: "calculator",
-    href: "/#calculator",
-  },
-  {
-    src: "/hero-3.jpg",
-    alt: "Illustration of multi-currency cards, coins and a growing plant",
+    src: "/showcase/showcase-5.jpg",
+    alt: "A calm home desk with a laptop showing simple investment charts and a small plant",
     kicker: "Grow it, slowly",
-    caption: "Beginner-safe investing setups",
+    caption: "Your first broker, safety-checked for beginners",
     cta: "Investing guides",
     targetId: "guides",
-    href: "/guides",
-  },
-  {
-    src: "/hero-6.jpg",
-    alt: "Illustration of a beginner investor growing savings with a piggy bank and rising chart",
-    kicker: "Invest for real",
-    caption: "Your first broker, safety-checked",
-    cta: "How we choose",
-    href: "/how-we-test",
-  },
-  {
-    src: "/hero-7.jpg",
-    alt: "Illustration of a world map with guidebooks and cards for the US, UK and EU",
-    kicker: "Your country stack",
-    caption: "The exact order for your country",
-    cta: "Get my plan",
-    targetId: "money-stacks",
-    href: "/money-stack",
+    href: "/guides/start-investing-small-amounts-newcomer-broker",
   },
 ];
 
-const ROTATE_MS = 5500;
+const ROTATE_MS = 6000;
 /** Minimum horizontal swipe distance (px) that triggers prev/next on touch devices. */
 const SWIPE_THRESHOLD_PX = 48;
 
 export function HeroCarousel({ onNavigate }: { onNavigate?: (id: string) => void }) {
   const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
+  const [userPaused, setUserPaused] = useState(false);
+  const [hoverPaused, setHoverPaused] = useState(false);
   const reduceMotion = useRef(false);
   const touchStartX = useRef<number | null>(null);
 
@@ -107,9 +91,11 @@ export function HeroCarousel({ onNavigate }: { onNavigate?: (id: string) => void
   const prev = useCallback(() => setIndex((i) => (i - 1 + SLIDES.length) % SLIDES.length), []);
   const goTo = useCallback((i: number) => setIndex(i), []);
 
+  const paused = userPaused || hoverPaused;
+
   // Auto-rotation — restarting on every manual navigation (index in deps) so the
   // timer feels fair: after tapping a dot or swiping, the next auto-slide comes
-  // 5.5 s later.
+  // 6 s later.
   useEffect(() => {
     if (paused || reduceMotion.current) return;
     const id = setInterval(next, ROTATE_MS);
@@ -138,17 +124,15 @@ export function HeroCarousel({ onNavigate }: { onNavigate?: (id: string) => void
 
   return (
     <div
-      className="group relative w-full overflow-hidden rounded-none bg-card shadow-none ring-0 sm:rounded-2xl sm:border sm:shadow-xl sm:ring-1 sm:ring-black/5"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
+      className="group relative w-full overflow-hidden bg-[#062B1D]"
+      onMouseEnter={() => setHoverPaused(true)}
+      onMouseLeave={() => setHoverPaused(false)}
       onTouchStart={(e) => {
         touchStartX.current = e.touches[0].clientX;
-        setPaused(true);
       }}
       onTouchEnd={(e) => {
         const start = touchStartX.current;
         touchStartX.current = null;
-        setPaused(false);
         if (start === null) return;
         const dx = e.changedTouches[0].clientX - start;
         if (Math.abs(dx) >= SWIPE_THRESHOLD_PX) {
@@ -157,11 +141,11 @@ export function HeroCarousel({ onNavigate }: { onNavigate?: (id: string) => void
         }
       }}
       role="region"
-      aria-label="Featured topics carousel"
+      aria-label="Featured topics slideshow"
       aria-roledescription="carousel"
     >
-      {/* Mobile: 4/3 full-bleed (bigger photos). Desktop: native 7/4, beside the headline. */}
-      <div className="relative aspect-[4/3] w-full sm:aspect-[7/4]">
+      {/* Full-bleed photo: taller on desktop like the GeniVexa hero band */}
+      <div className="relative h-[380px] w-full sm:h-[460px] lg:h-[540px]">
         {SLIDES.map((s, i) => (
           // eslint-disable-next-line @next/next/no-img-element
           <img
@@ -176,19 +160,21 @@ export function HeroCarousel({ onNavigate }: { onNavigate?: (id: string) => void
           />
         ))}
 
-        {/* Caption + call-to-action for the CURRENT slide only */}
-        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent p-4 pt-12 pb-11 text-white sm:p-6 sm:pt-16 sm:pb-12">
+        {/* Caption + call-to-action for the CURRENT slide only (bottom-left) */}
+        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent p-4 pt-16 pb-12 text-white sm:p-6 sm:pt-20 sm:pb-14 lg:px-10 lg:pb-16">
           <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#7EE0B0] sm:text-xs">
             {slide.kicker}
           </p>
           <div className="mt-1 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-            <p className="text-sm font-semibold sm:text-lg sm:text-xl">{slide.caption}</p>
+            <p className="max-w-2xl text-base font-semibold sm:text-lg sm:text-xl lg:text-2xl">
+              {slide.caption}
+            </p>
             {slideCta}
           </div>
         </div>
 
-        {/* Clickable dots — bottom center, no arrows, no numeric counter */}
-        <div className="absolute inset-x-0 bottom-2.5 z-10 flex items-center justify-center gap-2 sm:bottom-3">
+        {/* Clickable dots — bottom center (GeniVexa-style) */}
+        <div className="absolute inset-x-0 bottom-3 z-10 flex items-center justify-center gap-2 sm:bottom-4">
           {SLIDES.map((s, i) => (
             <button
               key={s.src}
@@ -204,6 +190,21 @@ export function HeroCarousel({ onNavigate }: { onNavigate?: (id: string) => void
             />
           ))}
         </div>
+
+        {/* Pause slideshow — bottom right (GeniVexa-style toggle) */}
+        <button
+          type="button"
+          onClick={() => setUserPaused((p) => !p)}
+          aria-pressed={userPaused}
+          className="absolute bottom-3 right-3 z-10 inline-flex items-center gap-1.5 rounded-full bg-black/45 px-3 py-1.5 text-[11px] font-semibold text-white/90 backdrop-blur transition-colors hover:bg-black/65 hover:text-white sm:bottom-4 sm:right-4 sm:text-xs"
+        >
+          {userPaused ? (
+            <Play className="size-3.5" aria-hidden />
+          ) : (
+            <Pause className="size-3.5" aria-hidden />
+          )}
+          {userPaused ? "Play slideshow" : "Pause slideshow"}
+        </button>
       </div>
     </div>
   );

@@ -71,7 +71,7 @@ export function SiteHeader({ onNavigate, activeSection }: Props) {
   };
 
   const navLinkClass =
-    "nav-link whitespace-nowrap rounded-md px-2.5 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground xl:px-3";
+    "nav-link whitespace-nowrap rounded-md px-2 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground lg:px-2.5 xl:px-3";
 
   const renderNavItem = (item: (typeof NAV_ITEMS)[number], isDrawer: boolean, idx: number) => {
     const delay = { animationDelay: `${120 + idx * 40}ms` };
@@ -133,7 +133,13 @@ export function SiteHeader({ onNavigate, activeSection }: Props) {
       >
         {/* Brand gradient hairline (echo of the footer emerald strip) */}
         <div aria-hidden className="h-0.5 bg-gradient-to-r from-[#FFB900] via-[#00AE78] to-[#007A4C]" />
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4">
+        {/* Homepage: slightly wider bar (max-w-7xl) so the full horizontal menu
+            fits without clipping; other pages keep the classic max-w-6xl. */}
+        <div
+          className={`mx-auto flex h-16 ${
+            homeMode ? "max-w-7xl" : "max-w-6xl"
+          } items-center justify-between gap-3 px-4`}
+        >
           <button
             onClick={() => (homeMode ? go("home") : undefined)}
             className="group flex items-center gap-2.5 font-bold tracking-tight"
@@ -145,7 +151,17 @@ export function SiteHeader({ onNavigate, activeSection }: Props) {
             <span className="whitespace-nowrap text-base sm:text-lg">{SITE.name}</span>
           </button>
 
-          <nav className="hidden items-center gap-0.5 xl:flex" aria-label="Main navigation">
+          {/* Homepage: the horizontal menu stays visible (md+) for easy access,
+              horizontally scrollable below xl so every item remains reachable.
+              Other pages keep the xl-only menu with the 3-bar drawer. */}
+          <nav
+            className={
+              homeMode
+                ? "no-scrollbar hidden min-w-0 flex-1 items-center gap-0.5 overflow-x-auto md:flex xl:justify-center"
+                : "hidden items-center gap-0.5 xl:flex"
+            }
+            aria-label="Main navigation"
+          >
             {NAV_ITEMS.map((item) => renderNavItem(item, false, 0))}
           </nav>
 
