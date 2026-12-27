@@ -442,6 +442,11 @@ export function AdminDashboard() {
           <br />
           <strong>Chaque numéro contient 3 articles</strong> (3 liens ci-dessous) — c&apos;est la promesse
           faite aux abonnés ; le lien « Browse all guides » s&apos;ajoute automatiquement à la fin.
+          <br />
+          <span className="text-xs text-slate-500">
+            Garde-fou serveur : si moins de 3 articles sont fournis, le serveur complète automatiquement
+            depuis la rotation du mois (aucun doublon) — la promesse « 3 articles » est toujours respectée.
+          </span>
         </p>
         <p className="mb-4 rounded-lg border border-teal-200 bg-teal-50 p-3 text-xs leading-relaxed text-slate-700">
           <strong>Envoi automatique :</strong> un cron Vercel envoie aussi une mise à jour le 1er de chaque

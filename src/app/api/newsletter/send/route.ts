@@ -133,9 +133,9 @@ async function sendOne(
 
 function mergeContent(body: Partial<Content> | null): Content {
   // The automatic issue is the fallback for EVERY field: an issue built by
-  // the API is never thinner than the promise — 3 article cards minimum.
+  // the API is never thinner than the promise.
   const auto = buildAutoContent();
-  const items =
+  const provided =
     Array.isArray(body?.items) && body.items.length > 0
       ? (body.items as NewsletterItem[])
           .filter((i) => i && typeof i.title === "string" && i.title.trim())
@@ -145,11 +145,34 @@ function mergeContent(body: Partial<Content> | null): Content {
             url: typeof i.url === "string" && /^https?:\/\//.test(i.url) ? i.url : undefined,
           }))
       : null;
+
+  // Promise guard (server-side, enforced on every send): subscribers were
+  // promised 3 articles per issue. A manual send that provides fewer — e.g.
+  // an older cached /admin form that still posts 2 fields — is topped up
+  // from this month's rotation, skipping anything already listed. The
+  // permanent "Browse all guides" link is always appended last.
+  const isBrowseAll = (i: NewsletterItem) => /browse all guides/i.test(i.title);
+  let items = provided ?? [];
+  if (items.length < 3) {
+    const seen = new Set(items.map((i) => (i.url || i.title).toLowerCase()));
+    for (const guide of auto.items) {
+      if (items.length >= 3) break;
+      if (isBrowseAll(guide)) continue;
+      const id = (guide.url || guide.title).toLowerCase();
+      if (seen.has(id)) continue;
+      seen.add(id);
+      items = [...items, guide];
+    }
+  }
+  if (items.length > 0 && !items.some(isBrowseAll)) {
+    items = [...items, auto.items[auto.items.length - 1]];
+  }
+
   return {
     subject: (typeof body?.subject === "string" && body.subject.trim() ? body.subject : auto.subject).slice(0, 150),
     title: (typeof body?.title === "string" && body.title.trim() ? body.title : auto.title).slice(0, 120),
     intro: (typeof body?.intro === "string" && body.intro.trim() ? body.intro : auto.intro).slice(0, 600),
-    items: items && items.length > 0 ? items : auto.items,
+    items: items.length > 0 ? items : auto.items,
   };
 }
 
