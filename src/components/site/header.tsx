@@ -147,17 +147,17 @@ export function SiteHeader({ onNavigate, activeSection }: Props) {
         <div
           className={`mx-auto flex h-16 ${
             homeMode ? "max-w-7xl" : "max-w-6xl"
-          } items-center justify-between gap-3 px-4`}
+          } items-center justify-between gap-2 px-3 sm:gap-3 sm:px-4`}
         >
           <button
             onClick={() => (homeMode ? go("home") : undefined)}
-            className="group flex items-center gap-2.5 font-bold tracking-tight"
+            className="group flex min-w-0 items-center gap-2.5 font-bold tracking-tight"
             aria-label={`${SITE.name} — go to top`}
           >
-            <span className="grid size-10 place-items-center rounded-xl bg-primary/10 ring-1 ring-primary/25 transition-transform duration-300 group-hover:scale-105 group-hover:-rotate-3">
-              <img src="/logo.svg" alt="" aria-hidden className="size-8 shrink-0" />
+            <span className="grid size-8 shrink-0 place-items-center rounded-xl bg-primary/10 ring-1 ring-primary/25 transition-transform duration-300 group-hover:scale-105 group-hover:-rotate-3 sm:size-10">
+              <img src="/logo.svg" alt="" aria-hidden className="size-6 shrink-0 sm:size-8" />
             </span>
-            <span className="whitespace-nowrap text-base sm:text-lg">{SITE.name}</span>
+            <span className="min-w-0 whitespace-nowrap text-[15px] sm:text-lg">{SITE.name}</span>
           </button>
 
           {/* Homepage: the horizontal menu stays visible (md+) for easy access,
@@ -174,16 +174,46 @@ export function SiteHeader({ onNavigate, activeSection }: Props) {
             {NAV_ITEMS.map((item) => renderNavItem(item, false, 0))}
           </nav>
 
-          <div className="flex items-center gap-1.5">
+          <div className="flex shrink-0 items-center gap-1 sm:gap-1.5">
             <Button
               variant="ghost"
               size="icon"
+              className="size-10 sm:size-9"
               aria-label="Toggle dark mode"
               onClick={() => setTheme((prev) => (prev === "dark" ? "light" : "dark"))}
             >
               <Sun className="size-4 dark:hidden" aria-hidden />
               <Moon className="size-4 hidden dark:block" aria-hidden />
             </Button>
+            {/* Mobile-only compact gift badge: below sm the green CTA is hidden,
+                so phones had no visible spotlight target — the bip played with
+                nothing to point at. This badge carries the same golden halo +
+                wiggle cue (kit-spot classes, see starter-kit-spotlight) and a
+                one-tap route to the signup card. Desktop keeps the full CTA. */}
+            <div className="kit-spot-target relative flex rounded-full sm:hidden">
+              {homeMode ? (
+                <button
+                  type="button"
+                  data-starter-kit-cta
+                  onClick={goToSignup}
+                  aria-label="Open the free Starter Kit signup"
+                  title="Free Starter Kit"
+                  className="kit-spot-gift grid size-10 place-items-center rounded-full bg-gradient-to-br from-amber-300 to-[#FFB900] text-[#7A3E00] shadow-md ring-2 ring-amber-200/80 transition-transform active:scale-95"
+                >
+                  <Gift className="size-5" aria-hidden />
+                </button>
+              ) : (
+                <Link
+                  href="/#newsletter"
+                  data-starter-kit-cta
+                  aria-label="Open the free Starter Kit signup"
+                  title="Free Starter Kit"
+                  className="kit-spot-gift grid size-10 place-items-center rounded-full bg-gradient-to-br from-amber-300 to-[#FFB900] text-[#7A3E00] shadow-md ring-2 ring-amber-200/80 transition-transform active:scale-95"
+                >
+                  <Gift className="size-5" aria-hidden />
+                </Link>
+              )}
+            </div>
             {homeMode ? (
               <div className="kit-spot-target relative hidden items-center gap-1.5 rounded-lg sm:flex">
                 <Button
@@ -236,7 +266,7 @@ export function SiteHeader({ onNavigate, activeSection }: Props) {
                 <Button
                   variant="ghost"
                   size="icon"
-                  className="transition-transform hover:scale-110"
+                  className="size-10 transition-transform hover:scale-110"
                   aria-label="Open menu"
                 >
                   <Menu className="size-5" />

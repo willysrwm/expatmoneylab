@@ -42,29 +42,37 @@ export function Block({ block }: { block: ArticleBlock }) {
       );
     case "table":
       return (
-        <div className="my-4 overflow-x-auto rounded-lg border">
-          <table className="w-full min-w-[420px] text-sm">
-            <thead>
-              <tr className="border-b bg-muted/50 text-left">
-                {block.head.map((h, i) => (
-                  <th key={i} className="px-3 py-2.5 font-semibold">
-                    {h}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {block.rows.map((row, i) => (
-                <tr key={i} className="border-b last:border-0">
-                  {row.map((cell, j) => (
-                    <td key={j} className="px-3 py-2.5 text-foreground/90">
-                      {cell}
-                    </td>
+        <div className="my-4">
+          <div className="overflow-x-auto rounded-lg border">
+            <table className="w-full min-w-[420px] text-sm">
+              <thead>
+                <tr className="border-b bg-muted/50 text-left">
+                  {block.head.map((h, i) => (
+                    <th key={i} className="px-3 py-2.5 font-semibold">
+                      {h}
+                    </th>
                   ))}
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {block.rows.map((row, i) => (
+                  <tr key={i} className="border-b last:border-0">
+                    {row.map((cell, j) => (
+                      <td key={j} className="px-3 py-2.5 text-foreground/90">
+                        {cell}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {/* Phones: the table scrolls sideways inside its rounded box — say so,
+              otherwise visitors don't realize columns continue off-screen. */}
+          <p className="mt-1.5 flex items-center justify-center gap-1.5 text-xs text-muted-foreground sm:hidden">
+            <span aria-hidden>←</span> Slide the table sideways to see every column{" "}
+            <span aria-hidden>→</span>
+          </p>
         </div>
       );
     case "cta": {

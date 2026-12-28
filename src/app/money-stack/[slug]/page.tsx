@@ -219,6 +219,11 @@ export default async function MoneyStackPage({ params }: { params: Promise<Param
                 </tbody>
               </table>
             </div>
+            {/* Phones: the fee table scrolls sideways inside its box — say so. */}
+            <p className="mt-1.5 flex items-center justify-center gap-1.5 text-xs text-muted-foreground sm:hidden">
+              <span aria-hidden>←</span> Slide the table sideways to see every column{" "}
+              <span aria-hidden>→</span>
+            </p>
             <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
               Estimates for illustration, not quotes. Corridors not listed above follow the same pattern
               — check the live quote on the provider&apos;s website for your exact route.

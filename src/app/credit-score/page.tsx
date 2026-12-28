@@ -182,27 +182,35 @@ export default function CreditScorePage() {
 
         <section className="px-4 pb-10">
           <Reveal>
-            <div className="mx-auto max-w-3xl overflow-x-auto rounded-xl border">
-              <table className="w-full min-w-[640px] text-left text-sm">
-                <thead className="bg-muted/60 text-xs uppercase tracking-wide text-muted-foreground">
-                  <tr>
-                    <th className="px-4 py-3 font-semibold">Country</th>
-                    <th className="px-4 py-3 font-semibold">Where it lives</th>
-                    <th className="px-4 py-3 font-semibold">Check it free</th>
-                    <th className="px-4 py-3 font-semibold">First score timing</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {COUNTRY_TABLE.map((row) => (
-                    <tr key={row.country} className="border-t align-top">
-                      <td className="px-4 py-3 font-semibold text-foreground">{row.country}</td>
-                      <td className="px-4 py-3 leading-6 text-muted-foreground">{row.registries}</td>
-                      <td className="px-4 py-3 leading-6 text-muted-foreground">{row.checkFree}</td>
-                      <td className="px-4 py-3 leading-6 text-muted-foreground">{row.timing}</td>
+            <div className="mx-auto max-w-3xl">
+              <div className="overflow-x-auto rounded-xl border">
+                <table className="w-full min-w-[640px] text-left text-sm">
+                  <thead className="bg-muted/60 text-xs uppercase tracking-wide text-muted-foreground">
+                    <tr>
+                      <th className="px-4 py-3 font-semibold">Country</th>
+                      <th className="px-4 py-3 font-semibold">Where it lives</th>
+                      <th className="px-4 py-3 font-semibold">Check it free</th>
+                      <th className="px-4 py-3 font-semibold">First score timing</th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody>
+                    {COUNTRY_TABLE.map((row) => (
+                      <tr key={row.country} className="border-t align-top">
+                        <td className="px-4 py-3 font-semibold text-foreground">{row.country}</td>
+                        <td className="px-4 py-3 leading-6 text-muted-foreground">{row.registries}</td>
+                        <td className="px-4 py-3 leading-6 text-muted-foreground">{row.checkFree}</td>
+                        <td className="px-4 py-3 leading-6 text-muted-foreground">{row.timing}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              {/* Phones: the table is wider than the screen and scrolls inside
+                  its box — say so, or the last columns stay undiscovered. */}
+              <p className="mt-1.5 flex items-center justify-center gap-1.5 text-xs text-muted-foreground sm:hidden">
+                <span aria-hidden>←</span> Slide the table sideways to see every column{" "}
+                <span aria-hidden>→</span>
+              </p>
             </div>
           </Reveal>
           <p className="mx-auto mt-3 max-w-3xl text-xs leading-5 text-muted-foreground">

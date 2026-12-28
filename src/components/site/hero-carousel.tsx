@@ -133,7 +133,7 @@ export function HeroCarousel({ onNavigate }: { onNavigate?: (id: string) => void
     <button
       type="button"
       onClick={() => onNavigate(slide.targetId as string)}
-      className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-white backdrop-blur transition-colors hover:bg-white hover:text-[#062B1D] sm:px-3.5 sm:py-1.5 sm:text-sm"
+      className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-2 text-xs font-semibold text-white backdrop-blur transition-colors hover:bg-white hover:text-[#062B1D] sm:px-3.5 sm:py-1.5 sm:text-sm"
     >
       {slide.cta}
       <ArrowRight className="size-3.5 sm:size-4" aria-hidden />
@@ -141,7 +141,7 @@ export function HeroCarousel({ onNavigate }: { onNavigate?: (id: string) => void
   ) : (
     <Link
       href={slide.href}
-      className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-white backdrop-blur transition-colors hover:bg-white hover:text-[#062B1D] sm:px-3.5 sm:py-1.5 sm:text-sm"
+      className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-2 text-xs font-semibold text-white backdrop-blur transition-colors hover:bg-white hover:text-[#062B1D] sm:px-3.5 sm:py-1.5 sm:text-sm"
     >
       {slide.cta}
       <ArrowRight className="size-3.5 sm:size-4" aria-hidden />
@@ -199,8 +199,10 @@ export function HeroCarousel({ onNavigate }: { onNavigate?: (id: string) => void
           </div>
         </div>
 
-        {/* Clickable dots — bottom center (GeniVexa-style) */}
-        <div className="absolute inset-x-0 bottom-3 z-10 flex items-center justify-center gap-2 sm:bottom-4">
+        {/* Clickable dots — bottom center (GeniVexa-style). Each dot sits inside
+            a 24px tap target (Apple HIG minimum) while the visible dot stays
+            8–10px, so thumbs never miss on phones. */}
+        <div className="absolute inset-x-0 bottom-2 z-10 flex items-center justify-center gap-1 sm:bottom-4 sm:gap-2">
           {SLIDES.map((s, i) => (
             <button
               key={s.src}
@@ -208,12 +210,16 @@ export function HeroCarousel({ onNavigate }: { onNavigate?: (id: string) => void
               onClick={() => goTo(i)}
               aria-label={`Show slide ${i + 1}: ${s.kicker}`}
               aria-current={i === index ? "true" : undefined}
-              className={`rounded-full transition-all duration-200 ${
-                i === index
-                  ? "h-2.5 w-2.5 bg-[#FFB900]"
-                  : "size-2 bg-white/45 hover:bg-white/80"
-              }`}
-            />
+              className="flex size-6 items-center justify-center rounded-full"
+            >
+              <span
+                className={`rounded-full transition-all duration-200 ${
+                  i === index
+                    ? "h-2.5 w-2.5 bg-[#FFB900]"
+                    : "size-2 bg-white/45 group-hover:bg-white/80"
+                }`}
+              />
+            </button>
           ))}
         </div>
 
