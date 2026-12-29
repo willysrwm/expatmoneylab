@@ -9,8 +9,10 @@
 //
 // Rules (as requested):
 // - As soon as the visitor opens the site, the spotlight turns on and the
-//   bip starts. Browsers block audio before the first interaction, so the
-//   bip also arms itself on the visitor's first click/scroll/key/touch.
+//   bip starts. Browsers block audio before the first interaction, and on
+//   phones they only grant it when the gesture COMPLETES (touchend /
+//   pointerup / click — the finger lift), never on touchstart — so the
+//   bip arms itself on both halves of the first gesture.
 // - Neither cue stops until the visitor clicks the green Starter Kit
 //   button (or the gift badge next to it, or starts interacting with the
 //   signup card directly). Once stopped, both stay off for the whole
@@ -70,6 +72,7 @@ export function StarterKitSpotlight() {
 
     const startLoop = () => {
       if (stopped || timer || !ctx) return;
+      document.documentElement.dataset.kitBip = "playing";
       playBip();
       timer = setInterval(playBip, BIP_INTERVAL_MS);
     };
@@ -82,19 +85,62 @@ export function StarterKitSpotlight() {
       }
       if (ctx && ctx.state !== "running") {
         // Autoplay blocked (no user gesture yet): arm on the first real
-        // interaction anywhere on the page.
+        // interaction anywhere on the page. Mobile browsers grant audio
+        // permission only on the SECOND half of a gesture — touchend /
+        // pointerup / click (the finger lift) — never on touchstart or a
+        // finger pointerdown, which is exactly why the bip stayed silent
+        // on phones before. Desktop mice grant it on pointerdown, so we
+        // listen to both halves of every gesture.
+        let armSucceeded = false;
+        const markPlaying = () => {
+          armSucceeded = true;
+          armCleanup?.();
+          armCleanup = null;
+          startLoop();
+        };
         const arm = () => {
           const c = ctx;
-          if (!c) return;
+          if (!c || stopped || armSucceeded) return;
           void c
             .resume()
             .then(() => {
-              if (c.state === "running") startLoop();
+              if (c.state === "running" && !stopped) markPlaying();
             })
-            .catch(() => {});
+            .catch(() => {
+              // Some iOS versions never resume a context that was created
+              // before the first gesture — rebuild it inside this very
+              // gesture instead (the classic iOS unlock recipe).
+              try {
+                c.close().catch(() => {});
+              } catch {
+                /* ignore */
+              }
+              if (stopped) return;
+              try {
+                const fresh = new AC();
+                ctx = fresh;
+                void fresh
+                  .resume()
+                  .then(() => {
+                    if (fresh.state === "running" && !stopped) markPlaying();
+                  })
+                  .catch(() => {});
+              } catch {
+                /* stay silent — audio unavailable */
+              }
+            });
         };
-        const events: (keyof WindowEventMap)[] = ["pointerdown", "keydown", "touchstart", "wheel"];
+        const events: (keyof WindowEventMap)[] = [
+          "pointerdown",
+          "pointerup",
+          "touchstart",
+          "touchend",
+          "click",
+          "keydown",
+          "wheel",
+        ];
         for (const ev of events) window.addEventListener(ev, arm, { passive: true });
+        document.documentElement.dataset.kitBip = "waiting";
         armCleanup = () => {
           for (const ev of events) window.removeEventListener(ev, arm);
         };
@@ -143,6 +189,7 @@ export function StarterKitSpotlight() {
         /* ignore */
       }
       document.documentElement.classList.remove("kit-spotlight");
+      document.documentElement.dataset.kitBip = "stopped";
       if (timer) {
         clearInterval(timer);
         timer = null;
