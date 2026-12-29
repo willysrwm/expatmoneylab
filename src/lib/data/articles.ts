@@ -49,6 +49,12 @@ export const ARTICLES: Article[] = [
         type: "p",
         text: "Yes — you can open a US bank account with no credit check. For a checking account, banks verify identity and address, not your credit score; credit history only matters for credit cards, loans and overdrafts. The real gate for newcomers is paperwork: an SSN or ITIN helps at some institutions, but several strong options work without one. Here are the 7 realistic options, in the order most newcomers actually use them.",
       },
+      {
+        type: "image",
+        src: "/images/guides/us-bank-account.png",
+        alt: "A bank advisor helping a newcomer open her first US bank account at a branch counter, passport and documents on the desk",
+        caption: "No credit history needed: a passport, a local address and one appointment are usually enough for a first checking account.",
+      },
       { type: "h2", text: "Do US banks run credit checks?" },
       {
         type: "p",
@@ -196,6 +202,12 @@ export const ARTICLES: Article[] = [
         type: "p",
         text: "Wise vs bank transfer — which one actually costs less when you send money abroad? The most expensive part of an international transfer is usually not the fee you are shown — it is the one you are not. Traditional banks make money on the exchange rate margin, a percentage quietly added on top of the \"free\" or low-fee wire. Multiply that by every transfer you make as an expat and the difference becomes a monthly budget line. Here is how to see it, measure it, and avoid it.",
       },
+      {
+        type: "image",
+        src: "/images/guides/wise-vs-bank-transfer.png",
+        alt: "A man comparing two international transfer options side by side on a laptop and smartphone, calculator and notebook on the desk",
+        caption: "Same money, two routes: the fee table and the exchange-rate margin decide everything — see the worked example below.",
+      },
       { type: "h2", text: "The three layers of a bank transfer cost" },
       {
         type: "list",
@@ -307,6 +319,12 @@ export const ARTICLES: Article[] = [
         type: "p",
         text: "\"Do I need a credit score to open Revolut?\" is one of the first questions every newcomer asks — and the short answer is no. Revolut is a spending account, not a lender: opening it is an identity-verification process (KYC), not a credit decision. What trips people up is not the credit check that does not exist, but the identity and residency requirements that do. Here is exactly what to expect.",
       },
+      {
+        type: "image",
+        src: "/images/guides/revolut-newcomer.png",
+        alt: "A young professional setting up a mobile banking account on her smartphone in a bright city cafe, laptop beside her",
+        caption: "A phone, an ID document and a legal address: that is all a newcomer needs to start a proper account history.",
+      },
       { type: "h2", text: "KYC vs credit check: the distinction that matters" },
       {
         type: "p",
@@ -397,6 +415,12 @@ export const ARTICLES: Article[] = [
       {
         type: "p",
         text: "Moving abroad has a chicken-and-egg problem: banks in your new country want local documents you can only get after arriving, while landlords, universities and employers want to be paid before that. A Wise account breaks the loop — you can open it from your current country, while you still live abroad, and use it from day one. The short answer to the question in the title is yes: opening a Wise account from abroad is normal usage, not a workaround. It is an identity-verification process (KYC), not a credit decision, so your empty credit file plays no role.",
+      },
+      {
+        type: "image",
+        src: "/images/guides/wise-before-moving.png",
+        alt: "A person opening an online bank account on a laptop at home, surrounded by moving boxes, passport and boarding pass on the desk",
+        caption: "The best time to open your first account is before you move — while your home documents are still at hand.",
       },
       { type: "h2", text: "Why Wise works when local banks cannot" },
       {
@@ -501,6 +525,12 @@ export const ARTICLES: Article[] = [
       {
         type: "p",
         text: "Yes — you can open a UK bank account with no credit check. For a standard current account, banks verify identity (passport or eVisa) and address, not credit history. Credit only matters when you apply for an overdraft, and every major UK bank must offer a fee-free basic bank account with no credit check at all. What you actually need to solve is paperwork: who you are and where you live.",
+      },
+      {
+        type: "image",
+        src: "/images/guides/uk-bank-account.png",
+        alt: "A newcomer handing documents to a bank clerk across the counter of a classic UK high street branch",
+        caption: "UK banks still like a face-to-face start: proof of address and your passport open the door to a current account.",
       },
       { type: "h2", text: "Do UK banks actually run credit checks?" },
       {
@@ -660,6 +690,12 @@ export const ARTICLES: Article[] = [
         type: "p",
         text: "Once your banking is stable and you have a small buffer, the third pillar is making your money work. The barrier is lower than most newcomers think: broker accounts are opened through identity verification, not credit checks, and today's platforms accept starting amounts that would have been impossible a decade ago. What separates beginners who succeed from those who quit is not the amount — it is the setup.",
       },
+      {
+        type: "image",
+        src: "/images/guides/investing-small-amounts.png",
+        alt: "Hands holding a smartphone showing a simple upward-trending investment chart at a kitchen table",
+        caption: "Small and regular beats big and rare: the habit matters more than the amount when you start investing.",
+      },
       { type: "h2", text: "First, respect the order of operations" },
       {
         type: "p",
@@ -770,6 +806,12 @@ export const ARTICLES: Article[] = [
       {
         type: "p",
         text: "The cheapest way to send money home is almost never your bank: on a typical $300 remittance, a multi-currency provider such as Wise charges a small fixed fee plus roughly 0.5% and uses the real mid-market rate, while a bank wire stacks a $25–45 fee, a hidden 2% margin and intermediary deductions. Real corridor examples below.",
+      },
+      {
+        type: "image",
+        src: "/images/guides/send-money-home.png",
+        alt: "A worker sending money home on his smartphone at a home desk, a framed family photo beside him",
+        caption: "Every percentage point you save on fees is money that actually reaches the family — compare before each transfer.",
       },
       {
         type: "p",
@@ -916,6 +958,12 @@ export const ARTICLES: Article[] = [
         type: "p",
         text: "Your salary lands in dollars, your rent is in euros, this month's country uses baht, and your home-country bank still texts you about suspicious foreign activity. Every border you cross without adjusting your money setup costs real money — in conversion fees, ATM charges and declined cards. Here is the setup long-term nomads converge on, layer by layer.",
       },
+      {
+        type: "image",
+        src: "/images/guides/multi-currency-nomad.png",
+        alt: "A digital nomad working on a laptop in a bright coworking space abroad, travel backpack beside the desk",
+        caption: "One account, many currencies: the nomad way to get paid, hold and spend without losing margin on every border.",
+      },
       { type: "h2", text: "The three-layer nomad money stack" },
       {
         type: "list",
@@ -1030,6 +1078,12 @@ export const ARTICLES: Article[] = [
       {
         type: "p",
         text: "The fastest way to receive international payments as a freelancer is a multi-currency account with local account details: your US client pays a domestic transfer into your USD account number, your EU client into your IBAN — and you convert at the mid-market rate with a small transparent fee, instead of losing $15–50 in wire fees plus a hidden 2% margin on every invoice.",
+      },
+      {
+        type: "image",
+        src: "/images/guides/get-paid-remote-work.png",
+        alt: "A freelancer with headphones at a clean home office desk, laptop showing a payment received notification",
+        caption: "Getting paid across borders is a routing problem: the right account setup turns it into a non-event.",
       },
       {
         type: "p",
