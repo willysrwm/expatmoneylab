@@ -14,7 +14,14 @@ export type Partner = {
   name: string;
   officialUrl: string;
   affiliateUrl: string;
-  category: "neobank" | "broker" | "money-transfer";
+  category:
+    | "neobank"
+    | "broker"
+    | "money-transfer"
+    | "payments"
+    | "insurance"
+    | "credit-builder"
+    | "tax";
   highlight: string;
 };
 
@@ -90,6 +97,66 @@ export const PARTNERS: Record<string, Partner> = {
     affiliateUrl: "https://www.sofi.com/?ref=YOUR_SOFI_ID",
     category: "neobank",
     highlight: "Full US banking suite, no account fees, referral bonuses",
+  },
+  safetywing: {
+    id: "safetywing",
+    name: "SafetyWing",
+    officialUrl: "https://www.safetywing.com",
+    // TODO: replace YOUR_SAFETYWING_ID after joining the SafetyWing
+    // affiliate program (subscription travel medical insurance for nomads).
+    affiliateUrl: "https://www.safetywing.com/?ref=YOUR_SAFETYWING_ID",
+    category: "insurance",
+    highlight: "Subscription travel medical insurance built for nomads — buy while abroad, renew monthly",
+  },
+  worldnomads: {
+    id: "worldnomads",
+    name: "World Nomads",
+    officialUrl: "https://www.worldnomads.com",
+    // TODO: replace YOUR_WORLDNOMADS_ID after joining via
+    // worldnomads.com/partnerships/affiliates (direct program, open to new sites).
+    affiliateUrl: "https://www.worldnomads.com/?ref=YOUR_WORLDNOMADS_ID",
+    category: "insurance",
+    highlight: "Travel insurance built by travelers, long adventure-activity coverage list",
+  },
+  self: {
+    id: "self",
+    name: "Self",
+    officialUrl: "https://www.self.inc",
+    // TODO: replace YOUR_SELF_ID after joining the Self affiliate program
+    // (credit-builder account, typically no hard credit pull to open).
+    affiliateUrl: "https://www.self.inc/?ref=YOUR_SELF_ID",
+    category: "credit-builder",
+    highlight: "Credit-builder account: small monthly payments reported to all three US bureaus",
+  },
+  greenback: {
+    id: "greenback",
+    name: "Greenback Expat Tax Services",
+    officialUrl: "https://www.greenbacktaxservices.com",
+    // TODO: replace YOUR_GREENBACK_ID after joining their affiliate program
+    // (US expat tax preparation, flat-fee pricing).
+    affiliateUrl: "https://www.greenbacktaxservices.com/?ref=YOUR_GREENBACK_ID",
+    category: "tax",
+    highlight: "US expat tax specialists for complex first-year and dual-status filings",
+  },
+  remitly: {
+    id: "remitly",
+    name: "Remitly",
+    officialUrl: "https://www.remitly.com",
+    // TODO: replace YOUR_REMITLY_ID after joining via Impact or the Remitly
+    // partners page — remittance corridors, fast delivery options.
+    affiliateUrl: "https://www.remitly.com/?ref=YOUR_REMITLY_ID",
+    category: "money-transfer",
+    highlight: "Remittance-focused transfers with economy and express delivery",
+  },
+  payoneer: {
+    id: "payoneer",
+    name: "Payoneer",
+    officialUrl: "https://www.payoneer.com",
+    // TODO: replace YOUR_PAYONEER_ID after joining the Payoneer partner
+    // program — freelancer payouts, multi-currency receiving accounts.
+    affiliateUrl: "https://www.payoneer.com/?ref=YOUR_PAYONEER_ID",
+    category: "payments",
+    highlight: "Receive international client payments, multi-currency account for freelancers",
   },
 };
 

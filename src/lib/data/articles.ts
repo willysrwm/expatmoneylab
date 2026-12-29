@@ -1,4 +1,4 @@
-// FILE LOCATION: src/lib/data/articles.ts — all 11 guides' content lives here.
+// FILE LOCATION: src/lib/data/articles.ts — all 16 guides' content lives here.
 // To add a new guide: copy the shape of an existing entry and append it to ARTICLES.
 import { PARTNERS } from "./affiliates";
 
@@ -1502,6 +1502,688 @@ export const ARTICLES: Article[] = [
       {
         type: "p",
         text: "Sequence beats luck: account, address, one starter card, small spend, full repayment, patience. Six months of that rhythm does more for your file than any quick-score hack ever will — and when the better card arrives, you will already have the oldest account a future file needs.",
+      },
+    ],
+  },
+  {
+    slug: "expat-health-insurance-first-policy-newcomer",
+    title: "Expat & Nomad Health Insurance: How to Pick Your First Policy (2026)",
+    metaDescription:
+      "Travel insurance is not health insurance. How newcomers and digital nomads pick a first international policy: visa requirements, coverage types, the 7 checks before signing and the traps that cost money.",
+    targetKeyword: "expat health insurance",
+    secondaryKeywords: [
+      "digital nomad health insurance",
+      "international health insurance for expats",
+      "travel medical insurance vs health insurance",
+      "schengen visa insurance requirements",
+      "first health insurance after moving abroad",
+    ],
+    category: "Insurance",
+    readMinutes: 9,
+    updated: "December 2026",
+    blocks: [
+      {
+        type: "p",
+        text: "The first weeks abroad are exactly when one ambulance ride can cost more than a year of premiums — and exactly when people buy the wrong kind of policy, because two products wear confusingly similar names. Travel insurance is built for short trips and emergencies; international health insurance is built for living somewhere; and on top of both, your visa may legally require specific coverage minimums. This guide separates the three layers, gives the seven checks to run before signing anything, and points to two providers designed for the newcomer phase specifically.",
+      },
+      {
+        type: "image",
+        src: "/images/guides/expat-health-insurance.png",
+        alt: "A young couple with backpacks comparing insurance plans on a tablet at an airport departure lounge",
+        caption: "The cheapest policy that satisfies a consulate is rarely the one that pays a hospital bill — check what is covered, not just what is required.",
+      },
+      { type: "h2", text: "Travel insurance, health insurance, public systems: three different jobs" },
+      {
+        type: "p",
+        text: "The confusion starts with vocabulary. Each layer covers a different period of your move, and using one where another belongs is how newcomers end up paying hospital bills out of pocket:",
+      },
+      {
+        type: "list",
+        items: [
+          "Travel insurance: covers short trips from your home country — emergencies, evacuation, lost luggage. It assumes you still have a home system behind you and will not cover a life fully based abroad.",
+          "Travel medical / nomad insurance: renewable while you are already abroad, built for people without a fixed home country. Strong on emergencies, usually limited on ongoing care.",
+          "Public or local private systems: the real long-term answer, but they usually require legal residence first — registration, contributions, paperwork. There is always a gap between landing and eligibility.",
+        ],
+      },
+      {
+        type: "p",
+        text: "The dangerous moment is that gap: newly landed, not yet enrolled anywhere, with a home-country policy that stopped applying the day you moved. Almost every horror story you have heard from expat friends is a gap story — the month without any layer at all.",
+      },
+      { type: "h2", text: "What your visa actually requires" },
+      {
+        type: "p",
+        text: "Some visas mandate insurance with specific minimums, and consulates reject certificates that fall short — a real, common rejection reason. Before comparing brands, check the official requirement of your exact visa type:",
+      },
+      {
+        type: "list",
+        items: [
+          "Schengen short-stay visa: travel medical and repatriation coverage of at least €30,000, valid in every Schengen state, for the entire stay.",
+          "US J-1 exchange visitor visas: coverage meeting US State Department minimums — medical benefits of roughly $100,000 per accident or illness, plus medical evacuation and repatriation minimums.",
+          "Long-term work and study visas: most require proof of private coverage or public-system enrollment — the exact documents are on the official checklist of your visa, not on comparison sites.",
+        ],
+      },
+      {
+        type: "tip",
+        text: "Buy to the requirement, then check the real coverage: a certificate that satisfies a consulate can still leave you paying thousands out of pocket for anything it does not list.",
+      },
+      { type: "h2", text: "Two providers built for exactly this phase" },
+      {
+        type: "p",
+        text: "SafetyWing is a Norwegian company that made subscription-style travel medical insurance famous among nomads: you can buy it after you have already left home, renew it monthly while abroad, and cancel anytime. That buy-while-abroad model is precisely the newcomer gap problem solved — no waiting for a residency document, no annual lock-in while your plans are still forming.",
+      },
+      {
+        type: "cta",
+        partnerId: "safetywing",
+        heading: "Subscription-style cover you can start mid-trip",
+        text: "SafetyWing's travel medical insurance is built for people already abroad: buy after you land, renew monthly, cancel anytime.",
+        buttonLabel: "Check SafetyWing plans",
+      },
+      {
+        type: "p",
+        text: "World Nomads is the long-standing traveler option: built by travelers, backed by large global underwriters, with a very long list of adventure activities covered and the ability to quote, buy or extend online mid-trip. Where SafetyWing behaves like a subscription, World Nomads behaves like serious trip cover with sport depth — the fit depends on what your first months actually look like.",
+      },
+      {
+        type: "cta",
+        partnerId: "worldnomads",
+        heading: "Travel insurance with adventure-sports depth",
+        text: "World Nomads covers a long list of adventure activities and lets you quote, buy or extend online while traveling.",
+        buttonLabel: "Get a World Nomads quote",
+      },
+      { type: "h2", text: "The 7 checks before you sign anything" },
+      {
+        type: "list",
+        items: [
+          "Coverage limit vs deductible: a €30,000 limit with a high deductible is weaker than it sounds — check both numbers and any coinsurance percentage.",
+          "Pre-existing conditions: most travel-medical products exclude them outright; some add stable-condition waivers. Your asthma or diabetes is pre-existing, whatever you feel about it.",
+          "US, Canada and Switzerland: frequently surcharged or excluded in nomad-style products. Heading there? Price it explicitly before buying.",
+          "Activities: hiking is fine; climbing, diving and motorbikes often need add-ons. Check the list, not the brochure.",
+          "Claims process: app-based claims with direct hospital billing versus pay-first-reimburse-later. The second requires a cash buffer you may not have yet.",
+          "Renewal rules while abroad: some products cap total days or impose renewal checkpoints — fine if you know, expensive if you don't.",
+          "The exclusions page, not the highlights page: mental health, pregnancy, dental, electronics — the exclusions decide what the policy really is.",
+        ],
+      },
+      { type: "h2", text: "Which kind of policy fits which situation" },
+      {
+        type: "table",
+        head: ["Your situation", "What fits", "Why"],
+        rows: [
+          ["Two-week vacation from home", "Standard travel insurance", "Cheap, emergency-focused, luggage extras included"],
+          ["First months abroad, no residence yet", "Subscription travel medical (SafetyWing-style)", "Starts immediately, renewable monthly, no residency needed"],
+          ["Long-term nomad, no fixed home", "Subscription travel medical + local checkups", "Emergency cover follows you across borders"],
+          ["Settled with residence permit", "Public system or local private plan", "Ongoing care, not only emergencies"],
+          ["Family relocating long-term", "International private health insurance", "Portability, maternity, chronic care"],
+        ],
+      },
+      { type: "h2", text: "Mistakes that cost newcomers real money" },
+      {
+        type: "list",
+        items: [
+          "Buying the consulate-minimum certificate and treating it as real coverage — the minimum is a floor for the visa, not for your health.",
+          "Assuming travel insurance pays for ongoing treatment: it covers emergencies on trips, not a life abroad.",
+          "Waiting for public-system enrollment with no bridge cover — the gap months are the expensive ones.",
+          "Ignoring the deductible and coinsurance — the number you compare should be 'what would this cost me if I am hospitalized', not the monthly premium.",
+          "Losing claims to paperwork: save every invoice, prescription, police report and boarding pass from day one — reimbursement claims are document hunts.",
+        ],
+      },
+      { type: "h2", text: "FAQ" },
+      {
+        type: "faq",
+        items: [
+          {
+            q: "Is travel insurance enough after moving abroad?",
+            a: "For a holiday, yes. For a move, no: travel insurance assumes a home system behind you and a defined trip. Living abroad needs either subscription-style travel medical cover as a bridge or, once you have residence, the public or local private system.",
+          },
+          {
+            q: "Can I buy insurance after I have already left home?",
+            a: "Yes — that is the whole niche of subscription-style nomad products like SafetyWing: designed to start mid-trip, with no requirement that you buy before departure. Traditional annual travel policies usually must be bought from your home country.",
+          },
+          {
+            q: "What insurance do I need for a Schengen visa?",
+            a: "Travel medical and repatriation coverage of at least €30,000, valid in every Schengen member state, covering your entire stay. Many providers sell a 'Schengen visa' product that issues the exact certificate consulates want — verify the amount on the certificate matches the requirement.",
+          },
+          {
+            q: "Do nomad insurance products cover the United States?",
+            a: "Often yes, but at a higher price or with limits — the US is the most expensive medical market in the world and most nomad products treat it specially. If your plans include the US, filter product options by US coverage and compare the surcharge honestly.",
+          },
+          {
+            q: "What happens when I finally get residence?",
+            a: "You switch layers: enroll in the public system or a local private plan, and let the travel-medical subscription become a backup for travel outside your new country. Keep the bridge policy active until the local one is confirmed — overlap costs a month of premium, a gap costs a hospital bill.",
+          },
+        ],
+      },
+      {
+        type: "p",
+        text: "One policy decision, made once, removes the biggest financial landmine of a first year abroad. Cover the visa requirement, bridge the gap to residence, read the exclusions page — and the rest of your settling-in can be spent on the fun problems, like which neighborhood has the best coffee.",
+      },
+    ],
+  },
+  {
+    slug: "free-credit-report-us-uk-eu-newcomer",
+    title: "Your Free Credit Report in a New Country: US, UK & EU Sources That Never Charge (2026)",
+    metaDescription:
+      "Where to get a genuinely free credit report in the US, UK and EU — official sources only, no card required — and how to read it before you apply for any credit.",
+    targetKeyword: "free credit report no credit card",
+    secondaryKeywords: [
+      "annual credit report free weekly",
+      "free statutory credit report uk",
+      "check credit report newcomer",
+      "schufa free self inquiry",
+      "read credit report before applying",
+    ],
+    category: "Credit reports",
+    readMinutes: 8,
+    updated: "December 2026",
+    blocks: [
+      {
+        type: "p",
+        text: "Before you apply for any card, loan, or even some rentals, read your credit file. In every country on this site there is at least one source that is genuinely free — by law or by regulator design — and none of them requires a credit card. Newcomers have an extra reason to check: your new file is nearly empty, which makes it vulnerable to errors and to someone else's debt appearing on it, and every rejection you could have prevented costs you a hard inquiry and a month of waiting.",
+      },
+      {
+        type: "image",
+        src: "/images/guides/free-credit-report.png",
+        alt: "A man reviewing his credit report on a laptop at a home office desk, notebook and coffee beside him",
+        caption: "The report is free by design; the score is a commercial layer around it. Start with the report itself.",
+      },
+      { type: "h2", text: "Why check before you apply for anything" },
+      {
+        type: "p",
+        text: "Every credit application is graded against your file, and files contain mistakes: wrong addresses that never cleared, paid-off debts marked late, accounts that belong to someone with a similar name. Checking is routine hygiene in your home country and should be the same abroad — the difference is that abroad, you also want to confirm your new activity is actually being reported at all.",
+      },
+      {
+        type: "list",
+        items: [
+          "Fix errors before applications: a dispute takes weeks; a rejection takes seconds.",
+          "Spot identity fraud early: an account you never opened is a report you must make immediately.",
+          "Confirm reporting works: after two months of local activity, your file should start to show it. If it doesn't, that is a problem to fix now, not at card-application time.",
+          "Time your applications: knowing what is already on the file tells you whether to apply today or in three months.",
+        ],
+      },
+      { type: "h2", text: "United States: AnnualCreditReport.com — free weekly, all three bureaus" },
+      {
+        type: "p",
+        text: "The US source is annualcreditreport.com — the one site authorized by federal law to provide your free reports from Equifax, Experian and TransUnion, available free weekly. No card, no trial, no upsell. Lookalike sites selling subscriptions exist and rank well in search, so type the domain carefully.",
+      },
+      {
+        type: "p",
+        text: "Scores are a separate product layer: FICO and VantageScore are commercial numbers computed from the reports, and many US card issuers and banks show you a free score inside their apps anyway. The report is what you read and correct — that is where errors live.",
+      },
+      { type: "h2", text: "United Kingdom: the statutory report, free forever" },
+      {
+        type: "p",
+        text: "UK law entitles you to a free statutory credit report from each of the three agencies — Experian, Equifax and TransUnion — forever, not as a trial. Free agent services repackage the same data with friendlier dashboards: ClearScore shows Equifax data, Credit Karma shows TransUnion, MoneySavingExpert's Credit Club shows Experian. Use the agent apps for monitoring and the statutory report when you formally dispute something.",
+      },
+      { type: "h2", text: "European Union: one right, many registries" },
+      {
+        type: "p",
+        text: "The EU has no single credit system — it runs country by country — but every registry operates under the GDPR, which gives you a right of access to the data held about you. In practice that means at least one free self-inquiry per year almost everywhere. Common examples:",
+      },
+      {
+        type: "list",
+        items: [
+          "Germany: SCHUFA — one free self-inquiry (Eigenauskunft) per year.",
+          "Netherlands: BKR — free online access to your credit registration.",
+          "France: no broad consumer score bureau — payment incidents are listed by the Banque de France (the FICP), which you can check for free.",
+          "Spain and others: Equifax and Experian subsidiaries — your GDPR access request gets you the file.",
+        ],
+      },
+      {
+        type: "tip",
+        text: "Wherever you are, request the report, not the score. The score is a snapshot marketing number; the report is the source data — and only the report can be corrected.",
+      },
+      { type: "h2", text: "How to read the report in 10 minutes" },
+      {
+        type: "list",
+        items: [
+          "Identity block: names, addresses, employers. Old wrong entries persist for years and quietly lower applications — correct them.",
+          "Accounts list: anything you do not recognize is either fraud or a reporting error — act the same week, in writing.",
+          "Payment marks: one late mark from a forgotten starter-card subscription is the most common newcomer blemish there is.",
+          "Hard inquiries: applications you never made are the loudest fraud signal on the file.",
+          "Closed accounts: they should read 'closed', not 'defaulted' — status words matter more than balances.",
+        ],
+      },
+      { type: "h2", text: "US, UK and EU at a glance" },
+      {
+        type: "table",
+        head: ["Region", "Official free source", "Cadence", "Score included?"],
+        rows: [
+          ["US", "annualcreditreport.com (Equifax, Experian, TransUnion)", "Free weekly", "No — scores come separately"],
+          ["UK", "Statutory report from Experian / Equifax / TransUnion", "Free, whenever you ask", "Usually not on the statutory copy"],
+          ["Germany", "SCHUFA self-inquiry (Eigenauskunft)", "Once a year free", "Varies by product"],
+          ["Netherlands", "BKR online access", "Free, ongoing", "No"],
+          ["France", "Banque de France (FICP) incident listing", "Free", "No score system — incidents only"],
+        ],
+      },
+      { type: "h2", text: "If something is wrong" },
+      {
+        type: "p",
+        text: "Dispute it with the bureau, in writing or online, and it is free in every jurisdiction on this page. The US and UK regimes have set investigation windows of roughly a month, and the GDPR gives you a right to rectification across the EU. What you should never do is pay a 'credit repair' service: everything they do — dispute letters, follow-ups, escalations — you can do yourself for the cost of a stamp, and doing it yourself teaches you the system you are about to live in.",
+      },
+      { type: "h2", text: "FAQ" },
+      {
+        type: "faq",
+        items: [
+          {
+            q: "Does checking my own report hurt my score?",
+            a: "No. Your own pulls are soft checks and are invisible to lenders. Only applications you initiate with lenders create hard inquiries — and even those are small, temporary dips, not damage.",
+          },
+          {
+            q: "Why do so many sites ask for a card if the report is free?",
+            a: "Because they are selling score subscriptions with a free-trial funnel, not the statutory report. The genuinely free sources on this page — the US annual report site, UK statutory reports, GDPR self-inquiries — never ask for payment details.",
+          },
+          {
+            q: "I just arrived — will there be anything on my file?",
+            a: "Probably almost nothing, and that is normal. The point of an early check is different: confirm the file is clean, confirm your address is registered correctly, and then start the activity sequence (account, small contract, starter card) knowing the reporting works.",
+          },
+          {
+            q: "Does my credit history transfer between countries?",
+            a: "Generally no — files are national. A few products check international data for their own customers, but you should plan around a clean start in each country, which is exactly what the credit-building guides on this site walk through.",
+          },
+          {
+            q: "What is the difference between a report and a score?",
+            a: "The report is the underlying record: accounts, payments, inquiries, addresses. The score is a computed number from that record, and different models produce different numbers from the same data. Correct the report and the scores follow.",
+          },
+        ],
+      },
+      {
+        type: "p",
+        text: "One evening with your file — before the first application, not after the first rejection — is the cheapest credit-building step there is. It is free, it is fast, and it is the difference between applying on facts and applying on hope.",
+      },
+    ],
+  },
+  {
+    slug: "credit-builder-loan-newcomer-us-uk",
+    title: "Credit Builder Loans: Build US Credit Without a Credit Card (2026)",
+    metaDescription:
+      "How credit-builder loans work: locked savings, monthly payments reported to all three bureaus, what they cost — and when one beats a secured card for a newcomer with no credit history.",
+    targetKeyword: "credit builder loan",
+    secondaryKeywords: [
+      "credit builder loans for immigrants",
+      "build credit without a credit card",
+      "credit builder vs secured card",
+      "self credit builder account",
+      "no hard credit check credit building",
+    ],
+    category: "Credit building",
+    readMinutes: 8,
+    updated: "December 2026",
+    blocks: [
+      {
+        type: "p",
+        text: "A credit card is the standard credit-building tool, but not everyone can — or wants to — start with one. Some newcomers fail the identity and address checks in their first months, some simply refuse to carry any card debt while everything else is still unsettled. A credit-builder loan is the other door into the same room: a small installment loan engineered to create a payment history, usually opened without a hard credit check. Here is exactly how the mechanics work, what the product costs, and when it beats a secured card.",
+      },
+      {
+        type: "image",
+        src: "/images/guides/credit-builder-loan.png",
+        alt: "A woman studying a savings and credit progress chart on her laptop at a kitchen table",
+        caption: "You do not receive the money upfront — it waits in a locked account while your payments build the history month after month.",
+      },
+      { type: "h2", text: "How a credit-builder loan actually works" },
+      {
+        type: "p",
+        text: "The product is an inverted loan, and once you see the inversion everything else follows. Instead of handing you money to repay, the lender places the full amount into a locked account and lets YOU repay it to yourself:",
+      },
+      {
+        type: "list",
+        items: [
+          "1. You open the account — approval is based on identity and a linked bank account, typically with no hard credit pull, because the lender holds the money.",
+          "2. The lender places the amount (commonly a few hundred to about a thousand dollars) into a locked savings account or certificate of deposit.",
+          "3. You pay a fixed, small monthly amount for a term that usually runs 12 to 24 months.",
+          "4. Each on-time payment is reported to the credit bureaus — that reporting is the entire product.",
+          "5. At the end of the term, the money unlocks and becomes yours, minus fees — a forced savings account with a credit history attached.",
+        ],
+      },
+      {
+        type: "p",
+        text: "That structure is why the product exists at all: the lender takes almost no risk (the money is theirs until the last payment), so an empty credit file is not a problem. Two things build at once — a clean installment line on your report, and a small emergency cushion you only discover the value of later.",
+      },
+      { type: "h2", text: "What it costs (and what it should cost)" },
+      {
+        type: "p",
+        text: "You pay finance charges and fees on money you never hold, so the product is never free — the honest question is whether the price is proportionate. Reputable credit-builder products cost a modest amount over the term; if a quote shows total costs that approach or exceed a meaningful share of the loan amount, walk away. The one absolute rule: every payment must be on time, which means autopay from day one. A credit-builder loan paid late is the worst of both worlds — you paid fees AND built a negative line.",
+      },
+      {
+        type: "cta",
+        partnerId: "self",
+        heading: "A credit-builder account with no hard credit check",
+        text: "Self's Credit Builder Account locks a small amount in a CD while your monthly payments are reported to all three US bureaus.",
+        buttonLabel: "See Self credit-builder plans",
+      },
+      { type: "h2", text: "Credit-builder loan vs secured card" },
+      {
+        type: "table",
+        head: ["Dimension", "Credit-builder loan", "Secured card"],
+        rows: [
+          ["Approval", "Usually no hard pull; identity + bank account", "Soft check mostly; deposit required"],
+          ["Money upfront", "None", "Refundable deposit (commonly $200+)"],
+          ["What gets reported", "Installment payments, monthly", "Card usage and payments, monthly"],
+          ["Debt risk", "Very low — you cannot spend the loan", "Small — it is real spending on a real card"],
+          ["Extra benefit", "Ends as unlocked savings", "Can graduate to an unsecured card"],
+          ["Best for", "No deposit cash; pure history building", "Everyday reporting plus purchase needs"],
+        ],
+      },
+      {
+        type: "p",
+        text: "The two products are complements, not rivals. The pair covers both major account types — installment and revolving — which some scoring models reward modestly; but either one alone already does the real work, which is on-time payments reported month after month. Many newcomers run the loan first (no deposit needed) and add the secured card once cash flow stabilizes.",
+      },
+      { type: "h2", text: "UK and EU equivalents" },
+      {
+        type: "p",
+        text: "The credit-builder loan is a US product, but the strategy transfers. In the UK the standard route is a credit-builder card — small limit, higher APR, used for one small subscription and repaid in full — plus rent-reporting schemes that add your housing payments to the file. Across the EU the registries work differently: systems like SCHUFA or BKR build your profile from ordinary registered activity, so a phone contract in your name and a properly registered address do much of what a loan would do. The universal principle survives translation: one small credit commitment, paid perfectly, every month.",
+      },
+      { type: "h2", text: "Mistakes that waste the product" },
+      {
+        type: "list",
+        items: [
+          "Missing one payment — the product only works if every month is on time; autopay is not optional.",
+          "Paying 24 months of fees when 12 would do the job — compare total cost, not the monthly amount.",
+          "Opening it while also maxing a card — utilization still matters more than one clean installment line.",
+          "Expecting a real score in three months — the realistic window is six to twelve months of history before scores and approvals move.",
+          "Confusing this with a payday loan — credit-builder products do not hand you cash upfront and do not carry triple-digit APRs. If a product does, it is something else entirely.",
+        ],
+      },
+      {
+        type: "tip",
+        text: "Choose a monthly amount so small you could pay it while unemployed. The history matters, not the size — a $25/month plan builds exactly the same payment history as a $150/month plan.",
+      },
+      { type: "h2", text: "FAQ" },
+      {
+        type: "faq",
+        items: [
+          {
+            q: "Does a credit-builder loan require a credit check?",
+            a: "Reputable US products typically open with no hard credit pull — approval is identity-based because the lender holds the funds. Confirm on the provider's official page before applying; any product running a hard pull for this structure is adding cost without adding benefit.",
+          },
+          {
+            q: "Where does the money actually go?",
+            a: "Into a locked savings account or CD in your name, released to you at the end of the term minus fees. You never touch it during the term — which is precisely why the lender can approve an empty file.",
+          },
+          {
+            q: "How fast does it move a score?",
+            a: "Payments start reporting after the first cycle, but a FICO score needs roughly six months of reported history to exist at all. Expect meaningful movement in the 6–12 month band — the same timeline as any credit-building route.",
+          },
+          {
+            q: "Can I take the money out early?",
+            a: "Most products allow early payoff, but closing early shortens the history the product exists to build. Check the provider's rules before committing, and only pick a term you are certain you can complete.",
+          },
+          {
+            q: "Do I need an SSN to open one?",
+            a: "US credit-builder products generally require an SSN or ITIN — so this is a step-two product for many newcomers, after the number arrives. Before that, focus on the account-and-address sequence; the credit guides on this site walk both phases in order.",
+          },
+        ],
+      },
+      {
+        type: "p",
+        text: "A credit-builder loan is the calmest possible entry into a credit system: no spending temptation, no deposit to gather, no debt you could accidentally grow. Small monthly payments, perfect autopay, and a little unlocked savings at the finish line — six to twelve months of that, and your file exists.",
+      },
+    ],
+  },
+  {
+    slug: "first-year-us-taxes-newcomer-checklist",
+    title: "US Taxes Your First Year as a Newcomer: A Calm, Correct Checklist (2026)",
+    metaDescription:
+      "Resident or nonresident? 1040 or 1040-NR? ITIN, Form 8843, FBAR — what a first-year newcomer actually needs to file, in the right order, with the official source for every step.",
+    targetKeyword: "us taxes for new immigrants",
+    secondaryKeywords: [
+      "substantial presence test first year",
+      "1040-nr vs 1040 newcomer",
+      "itin w-7 application first return",
+      "form 8843 f-1 student",
+      "fbar foreign account reporting newcomer",
+    ],
+    category: "US taxes",
+    readMinutes: 10,
+    updated: "December 2026",
+    blocks: [
+      {
+        type: "p",
+        text: "The US tax system feels hostile to newcomers mostly because it is unfamiliar, not because it is unfair to your situation. Your first year really has one hard question — were you a resident or a nonresident for tax purposes — and everything else follows mechanically from the answer: which form, which income counts, which special forms attach. This checklist walks the four steps in order, keeps every claim anchored to what the IRS itself publishes, and flags the two forms first-year filers most often miss.",
+      },
+      {
+        type: "image",
+        src: "/images/guides/us-taxes-first-year.png",
+        alt: "A man with glasses reviewing tax documents and a passport at a home desk with a laptop",
+        caption: "One decision drives the whole first return: resident or nonresident for tax purposes — a calendar question, not a paperwork feeling.",
+      },
+      { type: "h2", text: "Step 1: Resident or nonresident? The question everything hangs on" },
+      {
+        type: "p",
+        text: "Tax residency in the US is not about your visa — it is about days and green cards. You are a resident for tax purposes if either test is met:",
+      },
+      {
+        type: "list",
+        items: [
+          "Green card test: you were a lawful permanent resident at any point in the year. That alone makes you a tax resident.",
+          "Substantial presence test: you were physically present at least 31 days in the current year, AND a weighted count reaches 183 days. The weighting: all days this year, plus one third of last year's days, plus one sixth of the year before.",
+        ],
+      },
+      {
+        type: "p",
+        text: "A worked example makes it concrete: you arrived June 1, 2026 and stayed. You count 214 days in 2026, zero before. Weighted count = 214 + 0 + 0 = 214, which is above 183 — resident for 2026. The formula is mechanical: count your days, apply the fractions, done. Keep an arrival stamp or entry records — the count is the evidence.",
+      },
+      { type: "h3", text: "Students and exchange visitors: the exempt-individual exception" },
+      {
+        type: "p",
+        text: "F-1 students are \"exempt individuals\" for five calendar years, and most J-1 non-students (teachers, researchers, trainees) for two of the last six years. Exempt means your days do not count toward the substantial presence test — it does NOT mean you are exempt from filing. Students still file, usually Form 8843 plus an income return if they had US income. The exempt years are exactly the window a newcomer uses to settle in before worldwide reporting begins.",
+      },
+      { type: "h2", text: "Step 2: The right form follows the answer" },
+      {
+        type: "p",
+        text: "Residents file Form 1040 and report worldwide income — US salary, foreign interest, that apartment you still rent out back home. Treaties and the foreign tax credit exist precisely so the same money is not taxed twice; they are standard parts of a resident return. Nonresidents file Form 1040-NR and report US-source income only. And a first year can be a \"dual-status\" year — resident for part of it, nonresident for the rest — when the tests flip mid-year; the IRS publishes a dedicated dual-status section, and if that is your case, it is the one scenario where a specialist earns their fee.",
+      },
+      { type: "h2", text: "Step 3: The ID number — the usual newcomer bottleneck" },
+      {
+        type: "p",
+        text: "If you are work-authorized, your SSN is in progress or arrived, and it serves both work and taxes. If you have a filing obligation but no SSN, the ITIN exists for exactly this: Form W-7, submitted together with your first return unless an exception applies. An ITIN authorizes filing, not employment — and processing takes weeks, which is the practical reason to file early rather than in the final days. The IRS publishes the W-7 instructions with a list of certified acceptance agents who can verify documents without surrendering your passport.",
+      },
+      { type: "h2", text: "Step 4: The special forms first-year filers miss" },
+      {
+        type: "list",
+        items: [
+          "Form 8843: every F or J exempt individual files it — even with zero income, even with no return otherwise due. It is short and free.",
+          "FBAR (FinCEN Form 114): if your foreign financial accounts together exceeded $10,000 at any moment in the year, you file it — separately from the tax return, online, directly with FinCEN. The form is quick; the penalties for ignoring it are not. This is the single most-missed first-year form.",
+          "Schedule C and Schedule SE: freelancing in the US means reporting business income and, above thresholds, self-employment contributions of roughly 15% on top of income tax — and moving to quarterly estimated payments in year two.",
+          "Form 8938 (FATCA): residents with sizeable foreign assets above official thresholds report them here. Mostly relevant in later years, listed here so you know it exists.",
+        ],
+      },
+      { type: "h2", text: "Filing for free (or nearly)" },
+      {
+        type: "p",
+        text: "Before paying anyone, check the free paths the IRS itself runs: IRS Free File (partner software with an income cap — the current threshold is on irs.gov), IRS Direct File (availability depends on your state and situation, and it keeps expanding), and the VITA program's in-person help if you qualify. Every form, instruction and publication referenced in this guide is free on irs.gov — the official pages, not PDF copies floating on other sites that may be last year's version.",
+      },
+      {
+        type: "cta",
+        partnerId: "greenback",
+        heading: "Complicated first year? Specialists exist",
+        text: "Dual-status years, foreign income, missed prior filings — that is where Greenback Expat Tax Services earns its fee: flat-quoted, US-expat specialists.",
+        buttonLabel: "Talk to a US expat tax specialist",
+      },
+      { type: "h2", text: "The calendar, kept simple" },
+      {
+        type: "p",
+        text: "Residents file by the mid-April deadline; Form 4868 extends the filing, not the payment — money owed is still due in April. Nonresident deadlines differ from the resident calendar, and students on exempt years follow their own dates, so the safe habit is the same for everyone: confirm the exact date on the IRS page for your form each year. Deadlines move; the sequence does not.",
+      },
+      {
+        type: "tip",
+        text: "Start the folder on day one: every paycheck stub, bank statement, tuition letter and entry stamp. First-year returns are document hunts, and the people who file calmly in April are the ones who collected calmly all year.",
+      },
+      { type: "h2", text: "Mistakes that turn a simple year into a mess" },
+      {
+        type: "list",
+        items: [
+          "Guessing residency instead of computing it — the day-count formula is mechanical, and a wrong guess means the wrong form entirely.",
+          "Filing 1040 when 1040-NR applies, or the reverse — fixable with an amended return, but annoying and slow.",
+          "Skipping the FBAR because 'the return does not ask about it' — it lives outside the return, and its penalties are the sharpest in the first-year toolbox.",
+          "Paying a preparer before checking IRS Free File, Direct File or VITA — the free paths cover more newcomers than people assume.",
+          "Ignoring state returns — many states file separately with different rules and different deadlines. Federal settled does not mean state settled.",
+        ],
+      },
+      { type: "h2", text: "FAQ" },
+      {
+        type: "faq",
+        items: [
+          {
+            q: "I arrived in October with no US income. Do I file anything?",
+            a: "Possibly yes: F and J students file Form 8843 regardless of income, and your other obligations depend on residency status and income sources. Compute the substantial presence test first — that answer tells you which rules apply to a zero-income year.",
+          },
+          {
+            q: "Do I pay US tax on money sitting in my home country?",
+            a: "If you are a tax resident, worldwide income is reportable — salaries, interest, property income abroad included. Tax treaties and the foreign tax credit prevent most double taxation. If you are a nonresident, only US-source income matters.",
+          },
+          {
+            q: "What if I filed the wrong form last year?",
+            a: "Fix it with an amended return (Form 1040-X for resident years). Wrong-form first years are common enough that the process is routine — the IRS page on amended returns walks it. Do not simply ignore it; small problems compound.",
+          },
+          {
+            q: "Is my scholarship taxable?",
+            a: "It depends on what it pays for and your status — degree versus non-degree, tuition versus living stipend all change the answer. The IRS publishes a dedicated scholarship page; read it against your specific award letter before assuming anything.",
+          },
+          {
+            q: "Do I need an accountant for a first-year return?",
+            a: "Most straightforward first years do not — the free paths above cover them. The cases that genuinely warrant a specialist are dual-status years, foreign business income, missed prior filings and anything with unreported foreign accounts. Price a specialist against the cost of one wrong filing, not against zero.",
+          },
+        ],
+      },
+      {
+        type: "p",
+        text: "Compute your days, pick the form, get the ID number moving, attach the special forms — four steps, in that order, with the folder of documents you kept from day one. Your first US return will be the hardest one you ever file here; every year after it, the same skeleton repeats with less to learn.",
+      },
+    ],
+  },
+  {
+    slug: "wise-vs-revolut-multi-currency-account-comparison",
+    title: "Wise vs Revolut for Newcomers: Which Multi-Currency Account First? (2026)",
+    metaDescription:
+      "Wise and Revolut compared for people starting out abroad: exchange rates, fee structure, receiving account details, cards and safety — and the sequence most newcomers end up happy with.",
+    targetKeyword: "wise vs revolut",
+    secondaryKeywords: [
+      "wise vs revolut fees",
+      "best multi currency account for expats",
+      "revolut weekend markup explained",
+      "wise mid market rate account",
+      "which account first wise or revolut",
+    ],
+    category: "Account comparison",
+    readMinutes: 9,
+    updated: "December 2026",
+    blocks: [
+      {
+        type: "p",
+        text: "Ask ten newcomers which account to open first and you will hear \"Wise\" and \"Revolut\" in equal measure — and both answers are right, for different jobs. The two products overlap far less than their marketing suggests: one is built to move and hold money across currencies at the real exchange rate; the other is built to run your daily spending life with a card and a very good app. Here is the honest comparison for your first weeks abroad — rates, receiving details, cards, safety — and the sequence most newcomers end up genuinely happy with.",
+      },
+      {
+        type: "image",
+        src: "/images/guides/wise-vs-revolut.png",
+        alt: "A woman comparing two banking apps side by side on her smartphone at a cafe table",
+        caption: "Different jobs: one app for moving money, one for spending it — many newcomers end up with both, in that order.",
+      },
+      { type: "h2", text: "The short answer" },
+      {
+        type: "p",
+        text: "Open Wise first if your priority is receiving money from abroad — a salary from a former employer, family support, freelance invoices — and converting at the mid-market rate with the fee shown before you commit. Open Revolut first if your priority is everyday card spending with strong app controls from the day you land. Both onboard in most countries with just a passport and an address, both are licensed e-money institutions, and — the part the ads never say — they stack. The question is not which one, it is which one first.",
+      },
+      { type: "h2", text: "Exchange rates and fees: the real structural difference" },
+      {
+        type: "p",
+        text: "Wise converts every exchange at the mid-market rate — the one you see on Google — and charges an explicit fee quoted before you confirm. You always know the total cost. Revolut works with plan-based allowances: weekday exchanges within your plan's allowance are effectively free, beyond it a small fair-use fee applies, and weekend exchanges carry a markup because the currency markets are closed. That weekend markup is Revolut's most-documented quirk — real money on large conversions, invisible on small ones. Neither approach is hidden: the difference is structure, and the right one depends on the size and rhythm of your conversions.",
+      },
+      {
+        type: "list",
+        items: [
+          "Wise: mid-market rate on every exchange, fee quoted upfront — large transfers cost predictably.",
+          "Revolut: plan allowance on weekday exchanges, fair-use fees above it, weekend markup — small daily exchanges feel free.",
+          "Both show the cost before you commit; run both quotes on the same amount once and you will feel the difference immediately.",
+        ],
+      },
+      { type: "h2", text: "Receiving money: account details decide this round" },
+      {
+        type: "p",
+        text: "Wise provides local account details in several major currencies — US routing and account numbers, a European IBAN, a UK sort code and more — which means an American employer pays you like a domestic vendor and a European client sends a normal SEPA transfer. For the \"get paid from abroad\" problem, that feature is the industry standard answer. Revolut provides receiving details too, with availability that varies by country and plan. If receiving money across borders is your number-one job — and for newcomers it usually is — this round goes to Wise, and it is not particularly close.",
+      },
+      { type: "h2", text: "Cards and daily spending: the other round" },
+      {
+        type: "p",
+        text: "Revolut's card plus app is the strongest spending layer of the two: instant notifications, budgets and vaults, disposable virtual cards, travel extras on paid plans. The Wise card spends your held balances across many currencies with low conversion cost — deliberately fewer features, deliberately simpler. As a daily-spending instrument, Revolut wins on depth; as a \"spend what I already converted\" card, Wise wins on clarity.",
+      },
+      {
+        type: "table",
+        head: ["Dimension", "Wise", "Revolut"],
+        rows: [
+          ["Core strength", "Moving and holding money at the mid-market rate", "Daily spending with app-first controls"],
+          ["Exchange rate", "Mid-market rate + upfront fee, always quoted", "Plan allowances; weekend markup outside terms"],
+          ["Receiving details", "Local details in several major currencies", "Varies by country and plan"],
+          ["Card", "Spends held currencies, low conversion cost", "Feature-rich, virtual cards, travel extras"],
+          ["Best first use", "Salary, invoices, family transfers", "Everyday card life from day one"],
+          ["Safety model", "E-money institution — check your country's entity", "Check your country's licensing entity"],
+        ],
+      },
+      { type: "h2", text: "Safety and licensing: read the fine print of YOUR entity" },
+      {
+        type: "p",
+        text: "Both are regulated financial institutions, but the protection model depends on which legal entity serves your country — and that is the sentence most comparison posts skip. E-money arrangements typically safeguard funds in segregated accounts rather than guaranteeing deposit insurance; some Revolut entities are licensed banks with deposit insurance in some regions; partner-bank arrangements cover others. None of this makes either product unsafe — it means the honest answer to \"is my money insured?\" is: open the legal or about page inside YOUR app, find the entity serving your country, and read its one-paragraph protection description. Two minutes, once, and you will know more than ninety percent of users.",
+      },
+      { type: "h2", text: "The sequence that works for almost everyone" },
+      {
+        type: "list",
+        items: [
+          "Before the move: open Wise, get your receiving details, and fund it from your home account at the mid-market rate — money is usable from your first hour on the ground.",
+          "Week one: spend on the Wise card while paperwork settles; start the address registration that everything else needs.",
+          "Month one: add Revolut once your documents and address allow — it becomes the daily-spending layer with budgets and virtual cards.",
+          "Later: as local bank accounts open, move salary and rent to them — the multi-currency pair keeps its job as the cheap FX and cross-border layer.",
+        ],
+      },
+      {
+        type: "cta",
+        partnerId: "wise",
+        heading: "Our pick for the first account",
+        text: "Mid-market rate, fees shown upfront, and local receiving details in several currencies — the first-month account for most newcomers.",
+        buttonLabel: "Open a Wise account",
+      },
+      {
+        type: "cta",
+        partnerId: "revolut",
+        heading: "Then add the spending layer",
+        text: "Revolut's card and app controls take over daily spending once you are on the ground — allowances and extras depend on the plan you pick.",
+        buttonLabel: "Set up Revolut",
+      },
+      { type: "h2", text: "Mistakes people make with both" },
+      {
+        type: "list",
+        items: [
+          "Treating either one as a full bank replacement — protection models differ from deposit insurance, so real banking moves to a local bank when it opens.",
+          "Making large weekend conversions on a Revolut free plan — the markup is real on big amounts; split the exchange or wait for Monday.",
+          "Reading \"is it insured\" threads about a different country's entity than yours — licensing answers are per-entity, not per-brand.",
+          "Parking long-term savings in e-money accounts — these products are for moving and spending, not for storing the money you are not using.",
+        ],
+      },
+      { type: "h2", text: "FAQ" },
+      {
+        type: "faq",
+        items: [
+          {
+            q: "Which is cheaper for one large transfer?",
+            a: "For a single large conversion, Wise's mid-market rate with an upfront fee is typically the more predictable choice. The habit that settles it forever: run the same amount through both apps and compare the recipient-gets number, not the advertised fee.",
+          },
+          {
+            q: "Do I really need both accounts?",
+            a: "No — one covers the basics. But the pair maps cleanly onto two different jobs: Wise for receiving and converting, Revolut for spending. Most long-term expats end up with both precisely because neither is trying to be the other.",
+          },
+          {
+            q: "Can my employer pay my salary into either?",
+            a: "With Wise's local account details, a domestic-style payment in USD, EUR or GBP works like a local transfer — this is the standard newcomer salary setup. Revolut's receiving options depend on your country and plan; check inside the app before promising your employer an account number.",
+          },
+          {
+            q: "Is my money safe there?",
+            a: "Both are regulated, and the exact protection depends on the legal entity serving your country: safeguarded e-money funds in some places, licensed-bank deposit insurance in others. Open the legal section of your app and read your entity's paragraph — then you know, instead of trusting forum threads.",
+          },
+          {
+            q: "Do these accounts build my credit score?",
+            a: "No — neither reports to credit bureaus. They solve the money-movement problem; the credit problem needs its own sequence, which the credit-building guides on this site cover for the US, UK and EU.",
+          },
+        ],
+      },
+      {
+        type: "p",
+        text: "The Wise-versus-Revolut debate dissolves the moment you stop asking which brand is better and start asking which job comes first in your first weeks. Receive and convert cheaply, spend with control, and keep both apps inside their strengths — that is the whole answer, and it fits on the back of a boarding pass.",
       },
     ],
   },
