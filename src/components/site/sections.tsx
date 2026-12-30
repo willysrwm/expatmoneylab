@@ -202,7 +202,7 @@ const PILLARS: {
 
 export function Pillars() {
   return (
-    <section className="px-4 py-14">
+    <section id="pillars" className="scroll-mt-20 px-4 py-14">
       <div className="mx-auto max-w-6xl">
         <Reveal className="mb-8 text-center">
           <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">Six activities, one order of operations</h2>

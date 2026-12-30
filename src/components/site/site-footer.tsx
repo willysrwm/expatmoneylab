@@ -28,6 +28,7 @@ const EXPLORE_LINKS: FooterLinkDef[] = [
   { label: "Fee calculator", href: "/#calculator", sectionId: "calculator" },
   { label: "Guides", href: "/guides", sectionId: "guides" },
   { label: "Money Stacks", href: "/money-stack", sectionId: "money-stacks" },
+  { label: "Data & Stats", href: "/stats", sectionId: "stats" },
 ];
 
 const COMPANY_LINKS: FooterLinkDef[] = [

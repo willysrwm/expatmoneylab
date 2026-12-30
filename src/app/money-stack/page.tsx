@@ -144,6 +144,12 @@ export default function MoneyStackHubPage() {
               {MONEY_STACKS.map((stack) => (
                 <Link key={stack.slug} href={`/money-stack/${stack.slug}`} className="group">
                   <Card className="card-lift h-full pt-0">
+                    <img
+                      src={stack.photo}
+                      alt={stack.photoAlt}
+                      className="aspect-[16/9] w-full rounded-t-xl object-cover"
+                      loading="lazy"
+                    />
                     <CardHeader className="pb-2">
                       <Badge
                         variant="outline"

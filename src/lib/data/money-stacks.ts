@@ -38,6 +38,9 @@ export type MoneyStack = {
   corridors: CorridorId[];
   /** Direct answer paragraph right under the H1 (featured-snippet style). */
   answer: string;
+  /** Photorealistic AI hero photo (public/images/money-stack/<slug>.png). */
+  photo: string;
+  photoAlt: string;
   layers: StackLayer[];
   mistakes: string[];
   faqs: { q: string; a: string }[];
@@ -50,6 +53,9 @@ export const MONEY_STACKS: MoneyStack[] = [
     country: "the United States",
     countryShort: "United States",
     region: "North America",
+    photo: "/images/money-stack/usa.png",
+    photoAlt:
+      "Three newcomers — a Nigerian woman, a Colombian man and an East Asian woman — leaving a New York bank branch together after opening their first US account",
     title: "The Expat Money Stack in the United States (2026): Accounts, Cards, Insurance & Sending Money Home",
     metaDescription:
       "The expat money stack for the US in 2026: a multi-currency account that receives USD without an SSN, a checking account with no credit history, insurance that fits your visa, and the cheapest ways to send money to Mexico, India or the Philippines.",
@@ -155,6 +161,9 @@ export const MONEY_STACKS: MoneyStack[] = [
     country: "the United Kingdom",
     countryShort: "United Kingdom",
     region: "Europe",
+    photo: "/images/money-stack/uk.png",
+    photoAlt:
+      "Three newcomers — a Middle Eastern man, a Black British woman and a Polish man — chatting on a London high street near a bank branch",
     title: "The Expat Money Stack in the UK (2026): Accounts, Cards, Insurance & Sending Money Home",
     metaDescription:
       "The expat money stack for the UK in 2026: GBP account details before you have proof of address, a current account for daily life, insurance that fits your visa, and the cheapest ways to send money to India or the Philippines from the UK.",
@@ -260,6 +269,9 @@ export const MONEY_STACKS: MoneyStack[] = [
     country: "Germany",
     countryShort: "Germany",
     region: "Europe",
+    photo: "/images/money-stack/germany.png",
+    photoAlt:
+      "Three young professionals — a Turkish-German woman, a South Asian man and a German man — doing online banking together in a Berlin cafe",
     title: "The Expat Money Stack in Germany (2026): Accounts, Cards, Insurance & Sending Money Home",
     metaDescription:
       "The expat money stack for Germany in 2026: EUR account details before your Anmeldung, a Girokonto for daily life, insurance and the blocked account question for students, and the cheapest ways to send money to India or Morocco.",
@@ -365,6 +377,9 @@ export const MONEY_STACKS: MoneyStack[] = [
     country: "France",
     countryShort: "France",
     region: "Europe",
+    photo: "/images/money-stack/france.png",
+    photoAlt:
+      "Three newcomers — a North African woman, an East Asian man and a French woman — leaving a Parisian bank agency on a Haussmann street",
     title: "The Expat Money Stack in France (2026): Accounts, Cards, Insurance & Sending Money Home",
     metaDescription:
       "The expat money stack for France in 2026: an IBAN that receives salary before your local paperwork, a compte courant for daily life, health coverage through the French system, and the cheapest ways to send money to Morocco or India.",
@@ -470,6 +485,9 @@ export const MONEY_STACKS: MoneyStack[] = [
     country: "the Netherlands",
     countryShort: "Netherlands",
     region: "Europe",
+    photo: "/images/money-stack/netherlands.png",
+    photoAlt:
+      "Three newcomers — a South Asian woman, an Eastern European man and a Dutch man — walking on an Amsterdam canal street after sorting their banking",
     title: "The Expat Money Stack in the Netherlands (2026): Accounts, Cards, Insurance & Sending Money Home",
     metaDescription:
       "The expat money stack for the Netherlands in 2026: EUR account details before your BSN, a Dutch bank account for daily life, health insurance that meets the Dutch requirement, and the cheapest ways to send money to India or Morocco.",
@@ -575,6 +593,9 @@ export const MONEY_STACKS: MoneyStack[] = [
     country: "Spain",
     countryShort: "Spain",
     region: "Europe",
+    photo: "/images/money-stack/spain.png",
+    photoAlt:
+      "Three newcomers — an Ecuadorian woman, a North African man and a Spanish woman — celebrating together on a sunny Madrid plaza near a bank office",
     title: "The Expat Money Stack in Spain (2026): Accounts, Cards, Insurance & Sending Money Home",
     metaDescription:
       "The expat money stack for Spain in 2026: an IBAN that receives salary before your NIE, a Spanish account for rent and payroll, insurance that fits your visa route, and the cheapest ways to send money to Morocco, India or Latin America.",
@@ -680,6 +701,9 @@ export const MONEY_STACKS: MoneyStack[] = [
     country: "Ireland",
     countryShort: "Ireland",
     region: "Europe",
+    photo: "/images/money-stack/ireland.png",
+    photoAlt:
+      "Three newcomers — a Nigerian woman, an Eastern European man and an Irish woman — walking together on a Dublin street near a Georgian bank building",
     title: "The Expat Money Stack in Ireland (2026): Accounts, Cards, Insurance & Sending Money Home",
     metaDescription:
       "The expat money stack for Ireland in 2026: EUR account details before your PPS number, an Irish current account for daily life, health cover that fits your situation, and the cheapest ways to send money to India or Morocco.",

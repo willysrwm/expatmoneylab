@@ -148,6 +148,19 @@ export default async function MoneyStackPage({ params }: { params: Promise<Param
           {/* Direct answer (featured-snippet style) */}
           <p className="mt-6 text-[15px] font-medium leading-7 text-foreground">{stack.answer}</p>
 
+          {/* Hero photo — photorealistic AI illustration of this country's money life */}
+          <figure className="mt-6 overflow-hidden rounded-xl border">
+            <img
+              src={stack.photo}
+              alt={stack.photoAlt}
+              className="aspect-[1344/768] w-full object-cover"
+              loading="lazy"
+            />
+            <figcaption className="border-t bg-muted/40 px-4 py-2.5 text-xs text-muted-foreground">
+              {stack.photoAlt}. AI-generated illustration for {SITE.name}.
+            </figcaption>
+          </figure>
+
           {/* The series concept */}
           <section className="mt-6">
             <h2 className="text-xl font-bold tracking-tight sm:text-2xl">What is a &ldquo;money stack&rdquo;?</h2>

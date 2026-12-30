@@ -11,6 +11,7 @@ import { Reveal } from "./reveal";
 import { CalculatorSection } from "./calculator";
 import { GuidesSection } from "./guides";
 import { MoneyStacksSection } from "./money-stacks";
+import { StatsSummary } from "./stats-summary";
 import { NewsletterSection } from "./newsletter";
 
 export default function App() {
@@ -21,9 +22,10 @@ export default function App() {
     setActiveSection(id);
   }, []);
 
-  // Track which section is in view (scroll spy)
+  // Track which section is in view (scroll spy) — these ids match the homepage
+  // section elements AND the "Home" dropdown children in NAV_MENUS (site.ts).
   useEffect(() => {
-    const ids = ["home", "calculator", "guides", "money-stacks", "newsletter"];
+    const ids = ["home", "pillars", "calculator", "guides", "money-stacks", "stats", "newsletter"];
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -78,6 +80,7 @@ export default function App() {
           </Link>
         </div>
         <MoneyStacksSection />
+        <StatsSummary />
         <NewsletterSection />
       </main>
       <Footer onNavigate={scrollToSection} />

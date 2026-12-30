@@ -34,6 +34,12 @@ export function MoneyStacksSection() {
               aria-label={`Read the money stack for ${stack.countryShort}`}
             >
               <Card className="card-lift h-full pt-0">
+                <img
+                  src={stack.photo}
+                  alt={stack.photoAlt}
+                  className="aspect-[16/9] w-full rounded-t-xl object-cover"
+                  loading="lazy"
+                />
                 <CardHeader className="pb-3">
                   <Badge
                     variant="outline"
