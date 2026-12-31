@@ -14,12 +14,15 @@ export function AffiliateButton({ partnerId, label, variant = "default", classNa
   if (!partner) return null;
 
   const isPlaceholder = partner.affiliateUrl.includes("YOUR_");
+  // Placeholder tracking IDs mean the program is not joined yet: fall back to
+  // the provider's official URL so visitors never land on a broken ?ref= link.
+  const href = isPlaceholder ? partner.officialUrl : partner.affiliateUrl;
 
   return (
     <span className={className}>
       <Button asChild variant={variant} className="w-full sm:w-auto">
         <a
-          href={partner.affiliateUrl}
+          href={href}
           target="_blank"
           rel="sponsored nofollow noopener noreferrer"
           aria-label={`${label} — ${partner.name} partner link`}

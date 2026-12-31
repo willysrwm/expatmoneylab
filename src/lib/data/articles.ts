@@ -1,4 +1,4 @@
-// FILE LOCATION: src/lib/data/articles.ts — all 16 guides' content lives here.
+// FILE LOCATION: src/lib/data/articles.ts — all 18 guides' content lives here.
 // To add a new guide: copy the shape of an existing entry and append it to ARTICLES.
 import { PARTNERS } from "./affiliates";
 
@@ -2184,6 +2184,295 @@ export const ARTICLES: Article[] = [
       {
         type: "p",
         text: "The Wise-versus-Revolut debate dissolves the moment you stop asking which brand is better and start asking which job comes first in your first weeks. Receive and convert cheaply, spend with control, and keep both apps inside their strengths — that is the whole answer, and it fits on the back of a boarding pass.",
+      },
+    ],
+  },
+  {
+    slug: "best-money-transfer-services-expats",
+    title: "Best Ways to Send Money Abroad in 2026: 6 Options for Newcomers, Compared",
+    metaDescription:
+      "Wise, Revolut, Remitly, WorldRemit, bank wires and cash pickup compared for newcomers sending money abroad — real costs, speed, coverage and which option fits which situation.",
+    targetKeyword: "best ways to send money abroad",
+    secondaryKeywords: [
+      "best money transfer services for expats",
+      "best international money transfer 2026",
+      "cheapest way to send money to family abroad",
+      "wise vs remitly vs worldremit",
+      "send money home as a newcomer",
+    ],
+    category: "Money transfer",
+    readMinutes: 10,
+    updated: "December 2026",
+    blocks: [
+      {
+        type: "p",
+        text: "Six ways exist to send money across a border in 2026, and the price gap between them is enormous: the World Bank's quarterly pricing study puts the global average at about 6.4% of the amount sent, while banks charging wire fees plus exchange-rate margins can quietly take 15% of a $200 transfer. On a typical newcomer's remittance budget, that difference is a monthly phone bill. Here are the six options — what each costs, how fast each arrives, where each covers — and the matching rule that most senders end up following.",
+      },
+      {
+        type: "image",
+        src: "/images/guides/best-money-transfer.png",
+        alt: "A diverse group of four international newcomers comparing money transfer apps on their phones around a wooden table",
+        caption: "The six options are not equal: the same $200 can arrive with 3% or 15% missing, depending only on which door you use.",
+      },
+      { type: "h2", text: "The short answer" },
+      {
+        type: "p",
+        text: "For bank-to-bank transfers in major currencies, a multi-currency account like Wise is usually the cheapest door, because it charges an explicit fee at the mid-market exchange rate instead of hiding a margin inside the rate. For family remittances to Africa, Asia and Latin America — including recipients without bank accounts — specialist services such as Remitly and WorldRemit are built exactly for that corridor, with cash pickup and mobile-wallet delivery. For everyday spending conversions and smaller amounts, Revolut's plan allowances work well. Your own bank's international wire is the last resort: familiar, but almost always the most expensive and slowest of the six.",
+      },
+      {
+        type: "table",
+        head: ["Option", "Typical cost", "Speed", "Best for"],
+        rows: [
+          ["Wise (multi-currency account)", "Explicit fee, mid-market rate — often the cheapest for bank deposits", "Minutes to 1–2 business days", "Larger amounts, salaries, bank-to-bank"],
+          ["Revolut (plan allowances)", "Low within plan; weekend markup outside terms", "Mostly instant between Revolut users", "Small frequent amounts, spending money"],
+          ["Remitly", "Tiered economy/express fees on remittance corridors", "Minutes (express) to 3–5 days (economy)", "First-generation remittances to home countries"],
+          ["WorldRemit", "Corridor-based fees, strong mobile-wallet and cash-pickup network", "Often minutes; varies by country", "Recipients without bank accounts, airtime top-ups"],
+          ["Bank international wire", "Wire fee + FX margin — commonly the worst total cost", "1–5 business days", "Only when the bank is the only door"],
+          ["Cash transfer agents", "High fixed fees, counter rates vary", "Minutes at the counter", "No-internet, no-bank emergencies"],
+        ],
+      },
+      { type: "h2", text: "How the cost actually hides — and how to see it" },
+      {
+        type: "p",
+        text: "Every provider quotes two numbers: a fee and a rate. The fee is small and honest; the rate is where the money hides. A provider can advertise \"zero fees\" and still take 4% by giving you an exchange rate 4% worse than the mid-market rate you see on Google. The only comparison that never lies is the recipient-gets number: enter the same amount into two services and compare what lands on the other side. The calculator below runs that logic on the route most senders use first.",
+      },
+      { type: "calculator" },
+      { type: "h2", text: "The six options in detail" },
+      { type: "h3", text: "1. Wise — the rate is the product" },
+      {
+        type: "p",
+        text: "Wise converts at the mid-market rate and charges an explicit fee shown before you commit, which makes it the reference point the others should be compared against. Local account details in several major currencies mean you can also receive salary-style payments like a local — the reason it is the usual first account for newcomers, not just a transfer tool. Coverage is strongest between major currencies and bank accounts; for corridors ending in cash pickup or mobile wallets, the specialists below often match or beat it.",
+      },
+      {
+        type: "cta",
+        partnerId: "wise",
+        heading: "Best for bank-to-bank and large amounts",
+        text: "Mid-market rate with the fee shown upfront — and local receiving details that make salary payments land like local transfers.",
+        buttonLabel: "Open a Wise account",
+      },
+      { type: "h3", text: "2. Revolut — small amounts and spending money" },
+      {
+        type: "p",
+        text: "Revolut is at its best on small, frequent conversions inside your plan's allowance — sending pocket money, topping up your own travel card, splitting costs with friends. Instant transfers between Revolut users make it popular among young expat circles. The two cautions from our account comparison still apply: weekend exchanges carry a markup because markets are closed, and plan allowances reset monthly — a corridor decision for small amounts, not a tool for a family's rent.",
+      },
+      { type: "h3", text: "3. Remitly — built for the home-country corridor" },
+      {
+        type: "p",
+        text: "Remitly focuses on remittances: one sender country, one receiver country, with economy and express tiers where express often delivers in minutes. Bank deposit, mobile money and cash pickup options cover recipients who never open a banking app. Its pricing is tiered by speed — if the family can wait three to five days, the economy tier is usually the cheapest of the six doors on supported corridors. Newcomers sending their first months' support home should quote both tiers before choosing.",
+      },
+      {
+        type: "cta",
+        partnerId: "remitly",
+        heading: "Best for remittance corridors with cash options",
+        text: "Economy and express tiers on major remittance corridors — bank deposit, mobile money or cash pickup on the other side.",
+        buttonLabel: "Check Remitly rates",
+      },
+      { type: "h3", text: "4. WorldRemit — the mobile-first network" },
+      {
+        type: "p",
+        text: "WorldRemit's strength is the last mile: airtime top-ups, mobile-money wallets and a large cash-pickup network across more than a hundred countries — doors that matter when the recipient's bank is not part of the picture. Sending is app-first and often instant on popular corridors. As with Remitly, the total cost moves with the corridor and payment method, so the recipient-gets quote is the only number to trust.",
+      },
+      {
+        type: "cta",
+        partnerId: "worldremit",
+        heading: "Best for recipients without bank accounts",
+        text: "Mobile wallets, airtime top-up and cash pickup across a very wide country network — the last mile where bank transfers stop.",
+        buttonLabel: "Check WorldRemit rates",
+      },
+      { type: "h3", text: "5. Your bank's international wire — the familiar door" },
+      {
+        type: "p",
+        text: "The wire your bank offers is the option most newcomers try first and use least afterward. Between the flat wire fee, correspondent-bank deductions, and an exchange-rate margin that is rarely shown until after you commit, the total cost on a $200 transfer routinely reaches the double digits in percent — the World Bank's pricing study consistently finds banks the most expensive channel, near 15% at the time our data hub was built. Use it when the paperwork demands a specific bank (some rent deposits, for instance), not because it is the default.",
+      },
+      { type: "h3", text: "6. Cash transfer agents — the emergency door" },
+      {
+        type: "p",
+        text: "Counter-based cash transfer still exists for good reasons: no internet needed, money in hand within minutes, and no bank account on either side. It is also typically the priciest per dollar after bank wires, because branches and staff cost more than code. Keep it in your pocket for genuine emergencies — a family member needs cash today and nobody has a smartphone — and let the app-based options handle the routine months.",
+      },
+      { type: "h2", text: "The habit that saves the most money" },
+      {
+        type: "list",
+        items: [
+          "Quote two services on the same amount once a month — corridors and promos move, and five minutes of comparison is worth more than any fixed loyalty.",
+          "Compare the recipient-gets number, never the advertised fee — the rate margin lives between those two numbers.",
+          "Batch small transfers into bigger, less frequent ones — fixed fees hurt proportionally more on $50 than on $500.",
+          "Send on weekdays when using plan-based apps — weekend markups are a structural, avoidable cost.",
+          "Register the recipient's details carefully once — failed transfers lose fees twice, and name mismatches are the top fixable cause.",
+        ],
+      },
+      { type: "h2", text: "Mistakes newcomers make when sending money home" },
+      {
+        type: "list",
+        items: [
+          "Using the bank wire out of habit for the first six months — on average remittance budgets that habit can cost hundreds of dollars a year.",
+          "Chasing 'zero fee' offers without checking the rate — the margin moved, not disappeared.",
+          "Ignoring the receiving side entirely — a cheap transfer into an expensive cash-out step can end up net-negative.",
+          "Sending in the wrong currency direction — letting the provider convert twice when one conversion at the mid-market rate would do.",
+          "Skipping the small print on promo rates — first-transfer discounts are real, but they are for the first transfer, not the habit.",
+        ],
+      },
+      { type: "h2", text: "FAQ" },
+      {
+        type: "faq",
+        items: [
+          {
+            q: "What is the cheapest way to send money abroad in 2026?",
+            a: "There is no single cheapest — the answer moves with corridor, amount and speed. As a rule of thumb: multi-currency accounts (like Wise) win on bank-to-bank transfers in major currencies, remittance specialists (Remitly, WorldRemit) win on corridors with cash pickup or mobile wallets, and bank wires are consistently the most expensive channel in the World Bank's quarterly pricing study.",
+          },
+          {
+            q: "How much do international transfers actually cost?",
+            a: "The World Bank's Remittance Prices Worldwide database put the global average near 6.4% of a $200 transfer in late 2025, with banks near 15%, money transfer operators near 4.7% and digital channels near 4.6% — our Data & Statistics page charts the full breakdown with sources.",
+          },
+          {
+            q: "Can I send money to someone who has no bank account?",
+            a: "Yes — that is exactly what Remitly and WorldRemit are built for: cash pickup at agents, mobile-money wallet deposits, and in some corridors airtime top-ups. The sender pays from their side; the recipient collects cash or spends from their wallet.",
+          },
+          {
+            q: "Is it safe to use an app instead of my bank?",
+            a: "Licensed digital providers are regulated as e-money institutions or banks depending on the country — funds are safeguarded or insured per the entity serving your region. Check the licensing paragraph inside the app for your country, keep transfers inside the app, and never send to someone you have not verified — provider safety and recipient verification are two separate questions.",
+          },
+          {
+            q: "How do I know the real exchange rate I am getting?",
+            a: "Search the currency pair on any search engine — the top result is the mid-market rate. Divide what your provider actually gives you by it: the gap is the hidden margin. Anything above ~1–2% combined with fees deserves a second quote from another provider.",
+          },
+        ],
+      },
+      {
+        type: "p",
+        text: "None of the six doors is wrong — each is the cheapest for a different shape of transfer. The expensive mistake is not picking the wrong brand once; it is using one door for every job without ever comparing the recipient-gets number. Run the calculator, quote two providers on your real corridor, and let the numbers — not habit — pick the door.",
+      },
+    ],
+  },
+  {
+    slug: "safetywing-vs-worldnomads-newcomer-insurance",
+    title: "SafetyWing vs World Nomads (2026): Travel Insurance for Your First Year Abroad",
+    metaDescription:
+      "SafetyWing and World Nomads compared for newcomers: subscription vs per-trip coverage, adventure activities, home-country visits, pricing structure — and which traveler each one is really built for.",
+    targetKeyword: "safetywing vs world nomads",
+    secondaryKeywords: [
+      "safetywing nomad insurance review",
+      "world nomads travel insurance review",
+      "best travel insurance for expats and digital nomads",
+      "travel medical insurance for newcomers abroad",
+      "long term travel insurance subscription",
+    ],
+    category: "Insurance comparison",
+    readMinutes: 9,
+    updated: "December 2026",
+    blocks: [
+      {
+        type: "p",
+        text: "Two names dominate the insurance conversation among people who move abroad young and without a fixed address: SafetyWing and World Nomads. They are often compared as if they were the same product with different logos — they are not. One is a subscription that renews monthly and follows you across trips; the other is classic per-trip travel insurance with one of the widest adventure-activity lists in the market. The right pick depends less on price and more on the shape of your first year: one long move, or several moves and border hops.",
+      },
+      {
+        type: "image",
+        src: "/images/guides/insurance-comparison.png",
+        alt: "Three international travelers with backpacks checking travel insurance on a smartphone in an airport terminal",
+        caption: "Same airport, different lives: a subscription for the open-ended stay, per-trip policies for the planned circuit.",
+      },
+      { type: "h2", text: "The short answer" },
+      {
+        type: "p",
+        text: "Choose SafetyWing if you cannot name your end date: its Nomad Insurance works like a subscription — buy it while already abroad, renew month by month, and stop whenever you settle. Choose World Nomads if your first year is a series of defined trips — it prices per journey, covers a very long list of adventure activities, and bundles the classic travel-insurance extras (baggage, delay, some electronics). For a newcomer settling into one country while paperwork completes, the subscription shape usually wins; for a working-holiday circuit, per-trip usually wins.",
+      },
+      {
+        type: "table",
+        head: ["Dimension", "SafetyWing (Nomad Insurance)", "World Nomads"],
+        rows: [
+          ["Model", "Subscription — monthly renewal, cancel anytime", "Per-trip policies (and some multi-trip plans)"],
+          ["Buy while already traveling", "Yes — a core feature", "Usually must buy before departure (rules vary by residence)"],
+          ["Adventure activities", "Leaner list, focused on nomad life", "One of the longest activity lists in the market (150+ activities)"],
+          ["Home-country visits", "Limited short visits covered under conditions", "Depends on policy — home country usually excluded"],
+          ["US coverage", "Special terms; dedicated US pricing tier", "Options exist; check your residence country's product"],
+          ["Extras (baggage, delays)", "Minimal — it is medical-first cover", "Broad classic travel-insurance bundle"],
+          ["Best fit", "Open-ended stays, month-to-month life abroad", "Defined trips, adventure-heavy itineraries"],
+        ],
+      },
+      { type: "h2", text: "SafetyWing: the subscription that follows your life, not a trip" },
+      {
+        type: "p",
+        text: "SafetyWing built Nomad Insurance around the exact problem newcomers describe: you landed, you are between statuses, and traditional insurers want a return date. The policy is bought online in minutes, can start while you are already abroad (with a short waiting period), and renews in 28-day or monthly cycles until you cancel. Coverage is medical-first — emergencies, hospital visits, evacuation — deliberately lighter on the baggage-and-delay extras. Two structural details to know before buying: home-country visits are covered only for short windows within each period, and US-based care has special terms with its own pricing tier. For a first year abroad with an uncertain end date, that subscription shape is why many newcomers pick it.",
+      },
+      { type: "h2", text: "World Nomads: the per-trip veteran with the long activity list" },
+      {
+        type: "p",
+        text: "World Nomads is the classic model executed at scale: you insure a defined trip, and in exchange you get the full traditional bundle — medical, baggage, trip delays, plus an adventure-activity list that spans everything from diving to winter sports, which is precisely why gap-year travelers and working-holiday crowds keep choosing it. Pricing scales with trip length and destinations, so an unpredictable year can mean repeated quote-and-buy cycles. The partnership model is also worth knowing: World Nomads was created by a travel company and sells through travelers' sites, which is why it appears on so many blogs — and why checking the policy wording for your residence country matters more than any listicle's verdict.",
+      },
+      { type: "h2", text: "The questions that decide it for you" },
+      {
+        type: "list",
+        items: [
+          "Can you name your end date? No → subscription (SafetyWing). Yes, and it is one trip → per-trip (World Nomads).",
+          "Will you do adventure sports that define the trip? Long list → World Nomads; casual hiking and city life → either.",
+          "Do you need baggage and delay cover? Business-trip style cover → World Nomads; medical-first minimalism → SafetyWing.",
+          "Are you already abroad without cover? Buy-while-traveling → SafetyWing is the natural door.",
+          "Will you spend time in the US? Both have special US terms — read them before buying, not after the first claim.",
+        ],
+      },
+      { type: "h2", text: "What to check before you buy either one" },
+      {
+        type: "p",
+        text: "Insurance is a contract of exclusions, and two minutes with the policy wording beats a hundred reviews. Verify four things for your own situation: the deductible per claim and whether you pay first; how pre-existing conditions are treated (both products restrict them — definitions matter); whether your planned activities are on the covered list, including gear-specific clauses like altitude or depth limits; and which legal entity covers your residence country, because the product name is the same while terms can differ by region. Price quotes change with age, trip length and destination mix — always take the live quote on the official site as the only real number.",
+      },
+      { type: "h2", text: "How this fits the newcomer money sequence" },
+      {
+        type: "p",
+        text: "Insurance is the third pillar of the first-month stack on this site: the banking layer (a multi-currency account that receives money), the health layer (a policy that keeps one hospital visit from becoming a debt story), and the credit layer (starting your history the right way, which insurance never builds). If you are assembling the stack in order, the health insurance guide walks the full first-policy decision, and the account comparison covers the first two doors. Whichever insurer you pick here, buy it in week one — the days you are uninsured are precisely the days new arrivals get sick.",
+      },
+      {
+        type: "cta",
+        partnerId: "safetywing",
+        heading: "The subscription shape",
+        text: "Nomad Insurance renews month to month, starts while you are abroad, and stops when you settle — medical-first cover for open-ended stays.",
+        buttonLabel: "Get a SafetyWing quote",
+      },
+      {
+        type: "cta",
+        partnerId: "worldnomads",
+        heading: "The per-trip shape",
+        text: "Defined trips, a very long adventure-activity list, and the classic baggage-and-delay bundle — built for planned itineraries.",
+        buttonLabel: "Get a World Nomads quote",
+      },
+      { type: "h2", text: "Mistakes people make with travel insurance" },
+      {
+        type: "list",
+        items: [
+          "Buying on price alone and reading the exclusions after a claim — the deductible and activity clauses are where expectations break.",
+          "Assuming 'travel insurance' includes routine care — most products are emergency-first; routine and dental are limited or excluded.",
+          "Letting a subscription lapse between renewals during a border move — coverage gaps are exactly where claims get denied.",
+          "Skipping the US terms — care costs there dwarf every other destination, and both products handle US coverage specially.",
+          "Covering a trip with a product meant for residents of another country — residence country determines which policy wording applies to you.",
+        ],
+      },
+      { type: "h2", text: "FAQ" },
+      {
+        type: "faq",
+        items: [
+          {
+            q: "Is SafetyWing cheaper than World Nomads?",
+            a: "It depends on the shape of the year, not just the price tag: SafetyWing's subscription is typically cheaper for long, open-ended stays, while World Nomads per-trip pricing is often cheaper for a couple of short, defined trips — and adventure activities push World Nomads' value up because they are included in its core list. Take live quotes for your real itinerary before deciding.",
+          },
+          {
+            q: "Can I buy either one after I have already left home?",
+            a: "SafetyWing's Nomad Insurance is explicitly designed to be purchased while already traveling, with a short waiting period for non-accident conditions. World Nomads generally requires buying before the trip starts, with rules that vary by residence country — check the eligibility wording for your nationality and residence.",
+          },
+          {
+            q: "Do these policies cover adventure sports?",
+            a: "World Nomads is known for one of the longest covered-activity lists in travel insurance (150+ activities, with tiered limits for higher-risk ones). SafetyWing covers a leaner, nomad-lifestyle-oriented list. If your trip is defined by a specific sport — diving, climbing, skiing — search that activity in the policy wording before buying either.",
+          },
+          {
+            q: "Will insurance cover my pre-existing condition?",
+            a: "Both products restrict pre-existing conditions, with specific definitions and limited exceptions (sometimes acute-onset clauses). This is one of the top claim-denial causes in travel insurance — read the pre-existing clause for your situation and, if it is complex, ask the insurer's support directly before purchase and keep the answer in writing.",
+          },
+          {
+            q: "Which one should a newcomer settling in one country pick?",
+            a: "If your first year is one long stay with an unknown end date — a job search, paperwork queue, or probation period abroad — the subscription shape (SafetyWing) usually fits better than quoting per-trip policies repeatedly. If your year is a sequence of defined trips, per-trip pricing usually wins. The structure question comes before the price question.",
+          },
+        ],
+      },
+      {
+        type: "p",
+        text: "The SafetyWing-versus-World-Nomads question is really a life-shape question: an open-ended month-to-month abroad, or a circuit of defined trips. Match the insurance model to that shape, read the exclusions for your own country's wording, and buy in week one — then the policy disappears from your mental load, which is exactly what good insurance should do.",
       },
     ],
   },

@@ -148,6 +148,17 @@ export const PARTNERS: Record<string, Partner> = {
     category: "money-transfer",
     highlight: "Remittance-focused transfers with economy and express delivery",
   },
+  worldremit: {
+    id: "worldremit",
+    name: "WorldRemit",
+    officialUrl: "https://www.worldremit.com",
+    // TODO: replace YOUR_WORLDREMIT_ID once the Impact.com application is
+    // approved (submitted 31 Dec 2026; Impact validates new profiles within
+    // ~72h) — then join the WorldRemit program inside Impact and replace.
+    affiliateUrl: "https://www.worldremit.com/?ref=YOUR_WORLDREMIT_ID",
+    category: "money-transfer",
+    highlight: "Mobile-first remittances: bank deposit, airtime top-up and cash pickup in 130+ countries",
+  },
   payoneer: {
     id: "payoneer",
     name: "Payoneer",

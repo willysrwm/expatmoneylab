@@ -59,7 +59,7 @@ export const NAV_MENUS: NavMenu[] = [
     id: "guides",
     label: "Guides",
     children: [
-      { label: "All 16 guides", href: "/guides" },
+      { label: "All 18 guides", href: "/guides" },
       { label: "Credit score, country by country", href: "/credit-score" },
       { label: "US bank account from zero", href: "/guides/us-bank-account-new-arrivals-no-credit-history" },
       { label: "Send money home for less", href: "/guides/send-money-home-low-fees-any-country" },

@@ -3,7 +3,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ARTICLES, articleBySlug } from "@/lib/data/articles";
+import { ARTICLES, articleBySlug, type ArticleBlock } from "@/lib/data/articles";
 import { SITE } from "@/lib/data/site";
 import { ArticleView } from "@/components/site/guides";
 import { NewsletterSection } from "@/components/site/newsletter";
@@ -91,6 +91,23 @@ export default async function GuidePage({ params }: { params: Promise<Params> })
     ],
   };
 
+  // FAQPage JSON-LD: rendered when the guide carries a faq block — makes the
+  // questions eligible for FAQ rich results in Google (same pattern as /stats).
+  const faqBlock = article.blocks.find(
+    (b): b is Extract<ArticleBlock, { type: "faq" }> => b.type === "faq",
+  );
+  const faqJsonLd = faqBlock
+    ? {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: faqBlock.items.map((item) => ({
+          "@type": "Question",
+          name: item.q,
+          acceptedAnswer: { "@type": "Answer", text: item.a },
+        })),
+      }
+    : null;
+
   // Related guides: same category first (keeps readers in their topic), then others.
   const related = [
     ...ARTICLES.filter((a) => a.slug !== article.slug && a.category === article.category),
@@ -107,6 +124,12 @@ export default async function GuidePage({ params }: { params: Promise<Params> })
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
+      {faqJsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        />
+      )}
       <SiteHeader />
 
       <main className="flex-1">
