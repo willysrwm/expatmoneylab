@@ -26,17 +26,17 @@ import { ReceiveFinder } from "./receive-finder";
 export function Block({ block }: { block: ArticleBlock }) {
   switch (block.type) {
     case "p":
-      return <p className="text-[15px] leading-7 text-foreground/90">{block.text}</p>;
+      return <p className="text-[17px] leading-[1.85] text-foreground/90">{block.text}</p>;
     case "h2":
-      return <h2 className="mt-8 text-xl font-bold tracking-tight sm:text-2xl">{block.text}</h2>;
+      return <h2 className="mt-12 text-[22px] font-bold tracking-tight sm:text-2xl">{block.text}</h2>;
     case "h3":
-      return <h3 className="mt-6 text-lg font-semibold tracking-tight">{block.text}</h3>;
+      return <h3 className="mt-10 text-xl font-semibold tracking-tight">{block.text}</h3>;
     case "list":
       return (
-        <ul className="my-2 space-y-2">
+        <ul className="my-3 space-y-3">
           {block.items.map((item, i) => (
-            <li key={i} className="flex gap-2 text-[15px] leading-7 text-foreground/90">
-              <span className="mt-2.5 size-1.5 shrink-0 rounded-full bg-primary" aria-hidden />
+            <li key={i} className="flex gap-3 text-[17px] leading-[1.85] text-foreground/90">
+              <span className="mt-[11px] size-2 shrink-0 rounded-full bg-primary" aria-hidden />
               <span><FlagText text={item} /></span>
             </li>
           ))}
@@ -44,13 +44,13 @@ export function Block({ block }: { block: ArticleBlock }) {
       );
     case "table":
       return (
-        <div className="my-4">
-          <div className="overflow-x-auto rounded-lg border">
-            <table className="w-full min-w-[420px] text-sm">
+        <div className="my-5">
+          <div className="overflow-x-auto rounded-lg border md:overflow-x-visible">
+            <table className="w-full min-w-[420px] text-[15px]">
               <thead>
                 <tr className="border-b bg-muted/50 text-left">
                   {block.head.map((h, i) => (
-                    <th key={i} className="px-3 py-2.5 font-semibold">
+                    <th key={i} className="px-4 py-3 font-semibold">
                       {h}
                     </th>
                   ))}
@@ -60,7 +60,7 @@ export function Block({ block }: { block: ArticleBlock }) {
                 {block.rows.map((row, i) => (
                   <tr key={i} className="border-b last:border-0">
                     {row.map((cell, j) => (
-                      <td key={j} className="px-3 py-2.5 text-foreground/90">
+                      <td key={j} className="px-4 py-3 leading-[1.7] text-foreground/90">
                         <FlagText text={cell} />
                       </td>
                     ))}
@@ -117,7 +117,7 @@ export function Block({ block }: { block: ArticleBlock }) {
     }
     case "tip":
       return (
-        <div className="my-4 rounded-lg border-l-4 border-primary bg-primary/10 p-4 text-[15px] leading-7">
+        <div className="my-5 rounded-lg border-l-4 border-primary bg-primary/10 p-5 text-[17px] leading-[1.85]">
           {block.text}
         </div>
       );
@@ -147,8 +147,8 @@ export function Block({ block }: { block: ArticleBlock }) {
         <Accordion type="single" collapsible className="mt-2">
           {block.items.map((item, i) => (
             <AccordionItem key={i} value={`faq-${i}`}>
-              <AccordionTrigger className="text-left text-[15px] font-medium">{item.q}</AccordionTrigger>
-              <AccordionContent className="text-[15px] leading-7 text-foreground/90">{item.a}</AccordionContent>
+              <AccordionTrigger className="text-left text-[16px] font-medium">{item.q}</AccordionTrigger>
+              <AccordionContent className="text-[17px] leading-[1.85] text-foreground/90">{item.a}</AccordionContent>
             </AccordionItem>
           ))}
         </Accordion>
@@ -165,7 +165,7 @@ type ArticleViewProps = {
 
 export function ArticleView({ article, related = [] }: ArticleViewProps) {
   return (
-    <article className="mx-auto max-w-3xl px-4 pb-10 pt-6">
+    <article className="mx-auto max-w-3xl px-4 pb-16 pt-8 sm:px-6">
       <Reveal>
       <Button asChild variant="ghost" size="sm" className="mb-6 -ml-2 text-muted-foreground">
         <Link href="/guides">
@@ -179,18 +179,18 @@ export function ArticleView({ article, related = [] }: ArticleViewProps) {
         {article.category} · {article.readMinutes} min read
       </Badge>
       <h1 className="text-2xl font-extrabold leading-tight tracking-tight sm:text-3xl">{article.title}</h1>
-      <p className="mt-2 text-xs text-muted-foreground">
+      <p className="mt-2 text-[13px] text-muted-foreground">
         By {SITE.author} · Updated {article.updated} · Fact-checked against official provider pages
       </p>
       </Reveal>
 
-      <Alert className="mt-5">
-        <AlertDescription className="text-xs leading-relaxed text-muted-foreground">
+      <Alert className="mt-6">
+        <AlertDescription className="text-[13px] leading-relaxed text-muted-foreground">
           {FTC_DISCLOSURE} {NO_ADVICE_NOTICE}
         </AlertDescription>
       </Alert>
 
-      <div className="mt-6 space-y-4">
+      <div className="mt-8 space-y-6">
         {article.blocks.map((block, i) => (
           <Block key={i} block={block} />
         ))}
@@ -216,9 +216,9 @@ export function ArticleView({ article, related = [] }: ArticleViewProps) {
         </section>
       )}
 
-      <div className="mt-10 rounded-xl border bg-muted/40 p-5">
-        <p className="text-sm font-semibold">Found this useful?</p>
-        <p className="mt-1 text-sm text-muted-foreground">
+      <div className="mt-12 rounded-xl border bg-muted/40 p-6">
+        <p className="text-[15px] font-semibold">Found this useful?</p>
+        <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">
           Join the free newsletter: one short email per month with fee changes, eligibility updates
           and new guides — written for people starting their money life abroad.
         </p>

@@ -324,3 +324,52 @@ html.kit-spotlight .kit-spot-gift {
     transform: none !important;
   }
 }
+
+/* ── Country flags with instant hover tooltip ────────────────────────────
+   .cflag wraps the inline flag SVG (CountryFlag component); hovering reveals
+   the full country name in a small dark tooltip — pure CSS, no JS. The
+   wrapper keeps the img's baseline alignment (-2px) unchanged. */
+
+.cflag {
+  position: relative;
+  display: inline-flex;
+  vertical-align: -2px;
+  cursor: help;
+}
+
+.cflag-tip {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 7px);
+  transform: translateX(-50%) translateY(3px);
+  background: #0b281d;
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  padding: 6px 10px;
+  border-radius: 7px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.16s ease, transform 0.16s ease;
+  z-index: 80;
+  box-shadow: 0 6px 18px rgba(6, 43, 29, 0.28);
+}
+
+.cflag-tip::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 5px solid transparent;
+  border-top-color: #0b281d;
+}
+
+.cflag:hover .cflag-tip,
+.cflag:focus-visible .cflag-tip {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}

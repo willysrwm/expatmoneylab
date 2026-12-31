@@ -95,7 +95,7 @@ export default function MoneyStackHubPage() {
       <SiteHeader />
 
       <main className="flex-1">
-        <article className="mx-auto max-w-3xl px-4 pb-10 pt-6">
+        <article className="mx-auto max-w-3xl px-4 pb-16 pt-8 sm:px-6">
           <Reveal>
           <Badge variant="secondary" className="mb-3">
             Money Stacks · 7 countries · Updated December 2026
@@ -114,7 +114,7 @@ export default function MoneyStackHubPage() {
             </AlertDescription>
           </Alert>
 
-          <p className="mt-6 text-[15px] font-medium leading-7 text-foreground">
+          <p className="mt-8 text-[17px] font-medium leading-[1.8] text-foreground">
             The expat money stack is the four-layer setup that makes money work in a new country:
             an account that receives payments like a local, a local account for daily life, insurance
             that fits your visa or status, and the cheapest rail for sending money home. Build the
@@ -124,7 +124,7 @@ export default function MoneyStackHubPage() {
           </p>
 
           <section className="mt-10">
-            <h2 className="text-xl font-bold tracking-tight sm:text-2xl">The four layers, always in this order</h2>
+            <h2 className="text-[22px] font-bold tracking-tight sm:text-2xl">The four layers, always in this order</h2>
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
               {LAYERS.map((layer) => (
                 <Card key={layer.title} className="card-lift border-primary/25">
@@ -140,7 +140,7 @@ export default function MoneyStackHubPage() {
           </section>
 
           <section className="mt-10">
-            <h2 className="text-xl font-bold tracking-tight sm:text-2xl">Pick your country</h2>
+            <h2 className="text-[22px] font-bold tracking-tight sm:text-2xl">Pick your country</h2>
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
               {MONEY_STACKS.map((stack) => (
                 <Link key={stack.slug} href={`/money-stack/${stack.slug}`} className="group">
@@ -173,8 +173,8 @@ export default function MoneyStackHubPage() {
           </section>
 
           <section className="mt-10">
-            <h2 className="text-xl font-bold tracking-tight sm:text-2xl">Not sure where to start?</h2>
-            <p className="mt-3 text-[15px] leading-7 text-foreground/90">
+            <h2 className="text-[22px] font-bold tracking-tight sm:text-2xl">Not sure where to start?</h2>
+            <p className="mt-3 text-[17px] leading-[1.85] text-foreground/90">
               The Money Finder asks four quick questions — country, situation, first priority, monthly
               volume — and builds your personal starting order from the same layers, with the matched
               guides. It takes about a minute.

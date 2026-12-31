@@ -5,8 +5,14 @@
 // cards, the header country menu, /receive and /finder so every country list is
 // visually illustrated. Emoji flags are deliberately avoided: Windows renders
 // them as plain letter pairs ("IN", "MX") instead of images.
+//
+// Hovering a flag reveals the full country name in a small dark tooltip
+// (pure CSS via .cflag/.cflag-tip in globals.css — no JS state, no native
+// `title` attribute which would duplicate the tooltip). The img alt carries
+// the country name for screen readers, since the visible name is replaced
+// by the flag in some contexts.
 import type { ReactNode } from "react";
-import { findFlags } from "@/lib/flags";
+import { countryNameFor, findFlags } from "@/lib/flags";
 
 export function CountryFlag({
   code,
@@ -19,15 +25,19 @@ export function CountryFlag({
   className?: string;
 }) {
   return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
-      src={`/images/flags/${code}.svg`}
-      alt=""
-      aria-hidden
-      loading="lazy"
-      style={{ height: size, aspectRatio: "3 / 2" }}
-      className={`inline-block shrink-0 rounded-[2px] align-[-2px] ring-1 ring-black/15 mx-[2px] ${className}`}
-    />
+    <span className="cflag">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={`/images/flags/${code}.svg`}
+        alt={countryNameFor(code)}
+        loading="lazy"
+        style={{ height: size, aspectRatio: "3 / 2" }}
+        className={`inline-block shrink-0 rounded-[2px] align-[-2px] ring-1 ring-black/15 mx-[2px] ${className}`}
+      />
+      <span className="cflag-tip" aria-hidden>
+        {countryNameFor(code)}
+      </span>
+    </span>
   );
 }
 

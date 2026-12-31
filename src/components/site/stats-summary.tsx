@@ -77,7 +77,7 @@ export function StatsSummary() {
           <h2 className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">
             The global money map, in numbers
           </h2>
-          <p className="mt-3 text-[15px] leading-7 text-muted-foreground">
+          <p className="mt-3 text-[17px] leading-[1.85] text-muted-foreground">
             How much do migrants send home? What does a $200 transfer really cost? We chart the verified
             figures — from the World Bank, IFAD and IOM — so you can see exactly where you stand before you
             send your next transfer.

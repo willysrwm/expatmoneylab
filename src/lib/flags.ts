@@ -109,3 +109,20 @@ export function flagFor(country: string): string | null {
   const code = COUNTRY_FLAG_CODES[country.trim().toLowerCase()];
   return code ?? null;
 }
+
+// Canonical English display name per ISO code (longest alias wins —
+// "united states" beats "usa" and "us") used by the hover tooltip.
+const CODE_DISPLAY_NAMES: Record<string, string> = (() => {
+  const best: Record<string, string> = {};
+  for (const [name, code] of Object.entries(COUNTRY_FLAG_CODES)) {
+    const prev = best[code];
+    if (!prev || name.length > prev.length) best[code] = name;
+  }
+  return best;
+})();
+
+/** "us" → "United States", "gb" → "United Kingdom" — tooltip label for a flag. */
+export function countryNameFor(code: string): string {
+  const name = CODE_DISPLAY_NAMES[code];
+  return name ? name.replace(/\b\w/g, (c) => c.toUpperCase()) : code.toUpperCase();
+}

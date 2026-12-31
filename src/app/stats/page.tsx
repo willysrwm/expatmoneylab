@@ -100,7 +100,7 @@ export default function StatsPage() {
       <SiteHeader />
 
       <main className="flex-1">
-        <article className="mx-auto max-w-3xl px-4 pb-10 pt-6">
+        <article className="mx-auto max-w-3xl px-4 pb-16 pt-8 sm:px-6">
           <Reveal>
             <Badge variant="secondary" className="mb-3">
               Data &amp; Stats · Updated December 2026 · Sources: World Bank, IFAD, IOM
@@ -120,7 +120,7 @@ export default function StatsPage() {
             </AlertDescription>
           </Alert>
 
-          <p className="mt-6 text-[15px] font-medium leading-7 text-foreground">
+          <p className="mt-8 text-[17px] font-medium leading-[1.8] text-foreground">
             Money sent home by migrants is one of the largest financial flows on Earth — and one of the least
             understood. On this page we put the verified numbers in one place: how much flows, where it goes,
             and what it costs to send. If you have ever wondered whether you are paying too much to send money
@@ -147,7 +147,7 @@ export default function StatsPage() {
             <h2 className="text-xl font-bold tracking-tight sm:text-2xl">
               1 · Money flowing home keeps setting records
             </h2>
-            <p className="mt-3 text-[15px] leading-7 text-foreground/90">
+            <p className="mt-3 text-[17px] leading-[1.85] text-foreground/90">
               Remittances into low- and middle-income countries have grown every year since 2020 — from $551
               billion in 2019 to a record $728.6 billion in 2025, up {growth}% in six years. Unlike foreign
               investment or aid, which swing with politics and markets, migrant money moves steadily: through
@@ -162,7 +162,7 @@ export default function StatsPage() {
           {/* Chart 2 — top recipients */}
           <section id="recipients" className="mt-12 scroll-mt-24">
             <h2 className="text-xl font-bold tracking-tight sm:text-2xl">2 · Where the money goes</h2>
-            <p className="mt-3 text-[15px] leading-7 text-foreground/90">
+            <p className="mt-3 text-[17px] leading-[1.85] text-foreground/90">
               India is the world&apos;s remittance superpower: $150.7 billion in 2025 — more than twice Mexico,
               the number two. Europe is more present on this list than most people expect: France ($44.5B) and
               Germany ($23.9B) rank high largely because of intra-European transfers between workers and
@@ -178,7 +178,7 @@ export default function StatsPage() {
           {/* Chart 3 — donut */}
           <section className="mt-12">
             <h2 className="text-xl font-bold tracking-tight sm:text-2xl">3 · How the top-10 money is split</h2>
-            <p className="mt-3 text-[15px] leading-7 text-foreground/90">
+            <p className="mt-3 text-[17px] leading-[1.85] text-foreground/90">
               Of the $494 billion received by the ten largest recipients in 2025, India alone takes about 30%.
               If your family is in India, Mexico, the Philippines or Nigeria, the transfer market around you is
               huge and competitive — which is exactly why comparing providers pays off.
@@ -192,7 +192,7 @@ export default function StatsPage() {
           {/* Chart 4 — cost by channel */}
           <section id="costs" className="mt-12 scroll-mt-24">
             <h2 className="text-xl font-bold tracking-tight sm:text-2xl">4 · What a $200 transfer really costs</h2>
-            <p className="mt-3 text-[15px] leading-7 text-foreground/90">
+            <p className="mt-3 text-[17px] leading-[1.85] text-foreground/90">
               This is the chart the money-transfer industry would rather you did not study. The global average
               cost of sending $200 is 6.36% — more than double the UN target of 3% by 2030 (SDG 10.c). At a
               traditional bank you lose nearly 15 cents of every dollar; with a digital provider, about 4.6
@@ -204,7 +204,7 @@ export default function StatsPage() {
               <CostChannelChart />
             </div>
             <p className="mt-2 text-xs text-muted-foreground">{STATS_SOURCES.costs}</p>
-            <ul className="mt-4 space-y-2 text-[15px] leading-7 text-foreground/90">
+            <ul className="mt-4 space-y-2 text-[17px] leading-[1.85] text-foreground/90">
               <li className="flex gap-2">
                 <span className="mt-2.5 size-1.5 shrink-0 rounded-full bg-primary" aria-hidden />
                 <span>
@@ -232,7 +232,7 @@ export default function StatsPage() {
           {/* What this means for you */}
           <section className="mt-12">
             <h2 className="text-xl font-bold tracking-tight sm:text-2xl">Turn the data into your own savings</h2>
-            <p className="mt-3 text-[15px] leading-7 text-foreground/90">
+            <p className="mt-3 text-[17px] leading-[1.85] text-foreground/90">
               Global averages are one thing — your corridor is what matters. Our tools apply the same
               conservative model to the routes our readers actually use:
             </p>
@@ -287,8 +287,8 @@ export default function StatsPage() {
             <Accordion type="single" collapsible className="mt-2">
               {FAQS.map((item, i) => (
                 <AccordionItem key={i} value={`faq-${i}`}>
-                  <AccordionTrigger className="text-left text-[15px] font-medium">{item.q}</AccordionTrigger>
-                  <AccordionContent className="text-[15px] leading-7 text-foreground/90">{item.a}</AccordionContent>
+                  <AccordionTrigger className="text-left text-[16px] font-medium">{item.q}</AccordionTrigger>
+                  <AccordionContent className="text-[17px] leading-[1.85] text-foreground/90">{item.a}</AccordionContent>
                 </AccordionItem>
               ))}
             </Accordion>

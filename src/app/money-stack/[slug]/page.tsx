@@ -121,7 +121,7 @@ export default async function MoneyStackPage({ params }: { params: Promise<Param
       <SiteHeader />
 
       <main className="flex-1">
-        <article className="mx-auto max-w-3xl px-4 pb-10 pt-6">
+        <article className="mx-auto max-w-3xl px-4 pb-16 pt-8 sm:px-6">
           <Reveal>
           <Button asChild variant="ghost" size="sm" className="mb-6 -ml-2 text-muted-foreground">
             <Link href="/money-stack">
@@ -147,7 +147,7 @@ export default async function MoneyStackPage({ params }: { params: Promise<Param
           </Alert>
 
           {/* Direct answer (featured-snippet style) */}
-          <p className="mt-6 text-[15px] font-medium leading-7 text-foreground">{stack.answer}</p>
+          <p className="mt-8 text-[17px] font-medium leading-[1.8] text-foreground">{stack.answer}</p>
 
           {/* Hero photo — photorealistic AI illustration of this country's money life */}
           <figure className="mt-6 overflow-hidden rounded-xl border">
@@ -164,8 +164,8 @@ export default async function MoneyStackPage({ params }: { params: Promise<Param
 
           {/* The series concept */}
           <section className="mt-6">
-            <h2 className="text-xl font-bold tracking-tight sm:text-2xl">What is a &ldquo;money stack&rdquo;?</h2>
-            <p className="mt-3 text-[15px] leading-7 text-foreground/90">
+            <h2 className="text-[22px] font-bold tracking-tight sm:text-2xl">What is a &ldquo;money stack&rdquo;?</h2>
+            <p className="mt-3 text-[17px] leading-[1.85] text-foreground/90">
               A money stack is the four-layer setup that makes money work in a new country: the account
               that receives payments like a local, the local account for daily life, insurance that fits
               your visa or status, and the cheapest rail for sending money home. Get the layers in this
@@ -178,12 +178,12 @@ export default async function MoneyStackPage({ params }: { params: Promise<Param
           {/* The four layers */}
           {stack.layers.map((layer) => (
             <section key={layer.title} className="mt-8">
-              <h2 className="text-xl font-bold tracking-tight sm:text-2xl">{layer.title}</h2>
-              <p className="mt-3 text-[15px] leading-7 text-foreground/90">{layer.intro}</p>
-              <ul className="mt-4 space-y-2">
+              <h2 className="text-[22px] font-bold tracking-tight sm:text-2xl">{layer.title}</h2>
+              <p className="mt-3 text-[17px] leading-[1.85] text-foreground/90">{layer.intro}</p>
+              <ul className="mt-4 space-y-3">
                 {layer.bullets.map((item, i) => (
-                  <li key={i} className="flex gap-2 text-[15px] leading-7 text-foreground/90">
-                    <span className="mt-2.5 size-1.5 shrink-0 rounded-full bg-primary" aria-hidden />
+                  <li key={i} className="flex gap-3 text-[17px] leading-[1.85] text-foreground/90">
+                    <span className="mt-[11px] size-2 shrink-0 rounded-full bg-primary" aria-hidden />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -193,38 +193,38 @@ export default async function MoneyStackPage({ params }: { params: Promise<Param
 
           {/* Build-time cost table — numbers come from src/lib/fees.ts, same as the calculator */}
           <section className="mt-10">
-            <h2 className="text-xl font-bold tracking-tight sm:text-2xl">
+            <h2 className="text-[22px] font-bold tracking-tight sm:text-2xl">
               What it costs to send money home from <FlagText text={stack.country} />
             </h2>
-            <p className="mt-3 text-[15px] leading-7 text-foreground/90">
+            <p className="mt-3 text-[17px] leading-[1.85] text-foreground/90">
               Estimated all-in cost of a {formatMoney(stack.demoAmount, demoCurrency)} transfer, computed
               with our own conservative model (bank: wire fee + ~2% exchange-rate margin + correspondent
               charges; transparent provider: small fixed fee + ~0.4–0.5% at the mid-market rate). Real
               quotes vary — always confirm on the provider&apos;s live calculator before sending.
             </p>
-            <div className="mt-4 overflow-x-auto rounded-lg border">
-              <table className="w-full min-w-[560px] text-sm">
+            <div className="mt-4 overflow-x-auto rounded-lg border md:overflow-x-visible">
+              <table className="w-full min-w-[560px] text-[15px]">
                 <thead>
                   <tr className="border-b bg-muted/50 text-left">
-                    <th className="px-3 py-2.5 font-semibold">Corridor</th>
-                    <th className="px-3 py-2.5 text-right font-semibold">Traditional bank</th>
-                    <th className="px-3 py-2.5 text-right font-semibold">Mid-market provider</th>
-                    <th className="px-3 py-2.5 text-right font-semibold">You keep</th>
+                    <th className="px-4 py-3 font-semibold">Corridor</th>
+                    <th className="px-4 py-3 text-right font-semibold">Traditional bank</th>
+                    <th className="px-4 py-3 text-right font-semibold">Mid-market provider</th>
+                    <th className="px-4 py-3 text-right font-semibold">You keep</th>
                   </tr>
                 </thead>
                 <tbody>
                   {tableRows.map((row) => (
                     <tr key={row.corridor} className="border-b last:border-0">
-                      <td className="px-3 py-2.5 font-medium">{row.corridor}</td>
-                      <td className="px-3 py-2.5 text-right text-destructive">
+                      <td className="px-4 py-3 font-medium">{row.corridor}</td>
+                      <td className="px-4 py-3 text-right text-destructive">
                         ≈ {formatMoney(row.bank, demoCurrency)}{" "}
                         <span className="text-xs text-muted-foreground">({row.bankPct}%)</span>
                       </td>
-                      <td className="px-3 py-2.5 text-right text-primary">
+                      <td className="px-4 py-3 text-right text-primary">
                         ≈ {formatMoney(row.provider, demoCurrency)}{" "}
                         <span className="text-xs text-muted-foreground">({row.providerPct}%)</span>
                       </td>
-                      <td className="px-3 py-2.5 text-right font-medium">
+                      <td className="px-4 py-3 text-right font-medium">
                         + {formatMoney(row.savings, demoCurrency)}{" "}
                         <span className="text-xs text-muted-foreground">({row.savingsPct}%)</span>
                       </td>
@@ -249,13 +249,13 @@ export default async function MoneyStackPage({ params }: { params: Promise<Param
 
           {/* Mistakes */}
           <section className="mt-10">
-            <h2 className="text-xl font-bold tracking-tight sm:text-2xl">
+            <h2 className="text-[22px] font-bold tracking-tight sm:text-2xl">
               Five mistakes that cost new arrivals in <FlagText text={stack.country} /> the most
             </h2>
-            <ul className="mt-4 space-y-2">
+            <ul className="mt-4 space-y-3">
               {stack.mistakes.map((item, i) => (
-                <li key={i} className="flex gap-2 text-[15px] leading-7 text-foreground/90">
-                  <span className="mt-2.5 size-1.5 shrink-0 rounded-full bg-destructive/70" aria-hidden />
+                <li key={i} className="flex gap-3 text-[17px] leading-[1.85] text-foreground/90">
+                  <span className="mt-[11px] size-2 shrink-0 rounded-full bg-destructive/70" aria-hidden />
                   <span>{item}</span>
                 </li>
               ))}
@@ -264,12 +264,12 @@ export default async function MoneyStackPage({ params }: { params: Promise<Param
 
           {/* FAQ */}
           <section className="mt-10">
-            <h2 className="text-xl font-bold tracking-tight sm:text-2xl">Frequently asked questions</h2>
+            <h2 className="text-[22px] font-bold tracking-tight sm:text-2xl">Frequently asked questions</h2>
             <Accordion type="single" collapsible className="mt-2">
               {stack.faqs.map((item, i) => (
                 <AccordionItem key={i} value={`faq-${i}`}>
-                  <AccordionTrigger className="text-left text-[15px] font-medium">{item.q}</AccordionTrigger>
-                  <AccordionContent className="text-[15px] leading-7 text-foreground/90">{item.a}</AccordionContent>
+                  <AccordionTrigger className="text-left text-[16px] font-medium">{item.q}</AccordionTrigger>
+                  <AccordionContent className="text-[17px] leading-[1.85] text-foreground/90">{item.a}</AccordionContent>
                 </AccordionItem>
               ))}
             </Accordion>

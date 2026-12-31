@@ -222,10 +222,10 @@ export default function ReceivePage() {
               <Accordion type="single" collapsible className="mt-2">
                 {faqItems.map((item, i) => (
                   <AccordionItem key={i} value={`rfaq-${i}`}>
-                    <AccordionTrigger className="text-left text-[15px] font-medium">
+                    <AccordionTrigger className="text-left text-[16px] font-medium">
                       {item.q}
                     </AccordionTrigger>
-                    <AccordionContent className="text-[15px] leading-7 text-foreground/90">
+                    <AccordionContent className="text-[17px] leading-[1.85] text-foreground/90">
                       {item.a}
                     </AccordionContent>
                   </AccordionItem>
