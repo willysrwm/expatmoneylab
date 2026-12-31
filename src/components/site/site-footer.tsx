@@ -25,6 +25,7 @@ const EXPLORE_LINKS: FooterLinkDef[] = [
   // Same translatable wording as the header nav (Google Translate leaves the
   // Title-Case product name "Money Finder" in English; see site.ts).
   { label: "Find my setup", href: "/finder" },
+  { label: "Receiving details finder", href: "/receive" },
   { label: "Fee calculator", href: "/#calculator", sectionId: "calculator" },
   { label: "Guides", href: "/guides", sectionId: "guides" },
   { label: "Money Stacks", href: "/money-stack", sectionId: "money-stacks" },

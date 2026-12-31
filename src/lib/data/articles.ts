@@ -1,4 +1,4 @@
-// FILE LOCATION: src/lib/data/articles.ts — all 18 guides' content lives here.
+// FILE LOCATION: src/lib/data/articles.ts — all 23 guides' content lives here.
 // To add a new guide: copy the shape of an existing entry and append it to ARTICLES.
 import { PARTNERS } from "./affiliates";
 
@@ -11,6 +11,7 @@ export type ArticleBlock =
   | { type: "cta"; partnerId: string; heading: string; text: string; buttonLabel: string; visual?: string }
   | { type: "tip"; text: string }
   | { type: "calculator" }
+  | { type: "receive-finder"; country?: string }
   | { type: "image"; src: string; alt: string; caption?: string }
   | { type: "faq"; items: { q: string; a: string }[] };
 
@@ -2473,6 +2474,629 @@ export const ARTICLES: Article[] = [
       {
         type: "p",
         text: "The SafetyWing-versus-World-Nomads question is really a life-shape question: an open-ended month-to-month abroad, or a circuit of defined trips. Match the insurance model to that shape, read the exclusions for your own country's wording, and buy in week one — then the policy disappears from your mental load, which is exactly what good insurance should do.",
+      },
+    ],
+  },
+  {
+    slug: "send-money-to-india",
+    title: "Send Money to India (2026): Cheapest Ways, Bank Deposit Rules and NRI Accounts",
+    metaDescription:
+      "How to send money to India cheaply in 2026: why the corridor is bank-deposit only, how INR conversion and NRE/NRO accounts work, and the costs to expect per channel.",
+    targetKeyword: "send money to india",
+    secondaryKeywords: [
+      "best way to send money to india from usa",
+      "send money to india from uk",
+      "wise india transfer inr",
+      "remitly india bank deposit",
+      "nre vs nro account remittance",
+    ],
+    category: "Remittance corridor",
+    readMinutes: 8,
+    updated: "December 2026",
+    blocks: [
+      {
+        type: "p",
+        text: "India receives more remittances than any other country on Earth — an estimated $150.7 billion in 2025, mostly from the United States, the Gulf states and the United Kingdom, according to the World Bank figures charted on our Data & Statistics hub. But India is also structurally different from almost every other corridor: there is no meaningful cash-pickup network for international senders, and money must arrive in rupees. Those two facts decide everything — the providers worth using, the details you need from the recipient, and the rules your family should know about their own account.",
+      },
+      {
+        type: "image",
+        src: "/images/guides/send-money-to-india.png",
+        alt: "An Indian family in a Mumbai living room looking at a money transfer confirmation on a smartphone",
+        caption: "The India corridor has one door: a rupee deposit into a bank account — choosing the right provider is about total cost.",
+      },
+      { type: "h2", text: "The short answer" },
+      {
+        type: "p",
+        text: "For India, use a digital provider that deposits rupees straight into the recipient's bank account — the two names most senders compare are Wise and Remitly — and always compare the recipient-gets number on your exact amount before committing. Avoid your bank's SWIFT wire as a default: the World Bank's pricing study (Issue 54, September 2025) put traditional banks at 14.99% on a $200 transfer, the most expensive channel it tracks. And do not look for cash pickup in India: the corridor simply does not work that way, which is why the receiving details matter more here than anywhere else.",
+      },
+      { type: "h2", text: "How the money actually arrives" },
+      {
+        type: "list",
+        items: [
+          "Digital providers (Wise, Remitly and similar) convert your dollars, pounds or dirhams to INR and deposit into the recipient's account through India's domestic rails — often landing the same day or within two business days.",
+          "Bank SWIFT wires reach the same account but pass through correspondent banks, adding days and stacked fees before the rupee conversion.",
+          "Domestic rails (NEFT, IMPS, UPI) move money inside India once it has landed — a UPI ID alone is not something international senders can push money to directly.",
+          "Recipient accounts: most families receive into a regular savings account; NRI-specific account types exist (see below) and change how the money is treated.",
+        ],
+      },
+      {
+        type: "table",
+        head: ["Route", "How it lands", "Typical speed", "Best for"],
+        rows: [
+          ["Digital provider (Wise, Remitly)", "INR bank deposit via domestic rails", "Same day to ~2 business days", "The default for most senders"],
+          ["Bank SWIFT wire", "INR bank deposit via correspondent chain", "1–5 business days", "Only when paperwork demands the bank"],
+          ["Informal channels (hawala-style)", "Off-book handover", "Varies", "We do not list them: no legal protection, no receipt, legal risk on both sides"],
+        ],
+      },
+      { type: "h2", text: "What it costs — and how to compare honestly" },
+      {
+        type: "p",
+        text: "The global average cost of a $200 transfer was 6.36% in Q3 2025 (World Bank, Remittance Prices Worldwide), with digital channels at 4.59% and banks at 14.99%. India sits among the cheaper major corridors because competition between digital providers is intense — but the spread between two providers on the same day can still be several percent, which is real money on a monthly habit. The only comparison that never lies: enter your exact amount into two providers and compare what the recipient receives in rupees. The finder below tells you exactly which details to collect from the Indian account first.",
+      },
+      { type: "receive-finder", country: "india" },
+      { type: "h2", text: "The rules and quirks that surprise senders" },
+      {
+        type: "list",
+        items: [
+          "Rupees only: under India's FEMA rules, inward remittances convert to INR at the official rate — a normal savings account cannot hold your dollars.",
+          "FCNR(B) deposits are the exception: some banks let non-resident Indians hold foreign-currency term deposits — a conversation for the recipient to have with their bank, not a sender-side option.",
+          "NRE vs NRO: an NRE account holds money earned abroad (freely repatriable), while an NRO account holds India-based income (rent, dividends) with its own limits — if your family is unsure which they hold, the transfer still works, but the account type matters for taxation and moving money back out.",
+          "Documentation: large credits can trigger source-of-funds questions at the Indian bank — a proper receipt from a licensed provider solves this in one message; an informal channel creates it forever.",
+        ],
+      },
+      { type: "h2", text: "Mistakes people make on this corridor" },
+      {
+        type: "list",
+        items: [
+          "Sending through the bank out of habit — the SWIFT margin is the single most expensive default in the corridor.",
+          "Collecting only the account number and not the IFSC code — the deposit stalls until the branch code is supplied.",
+          "Chasing 'zero fee' offers without checking the rupee rate — the margin moved, not disappeared.",
+          "Sending many small transfers instead of batching — fixed fees hurt proportionally more at $50 than at $500.",
+          "Trusting a hand-carry informal handover — no receipt, no protection, and a documentation problem your family inherits.",
+        ],
+      },
+      {
+        type: "cta",
+        partnerId: "wise",
+        heading: "Bank-to-bank rupee deposits at the mid-market rate",
+        text: "Wise converts at the real exchange rate with the fee shown upfront and deposits INR into the recipient's account — the reference point on this corridor.",
+        buttonLabel: "Send to India with Wise",
+      },
+      {
+        type: "cta",
+        partnerId: "remitly",
+        heading: "The remittance specialist's India lane",
+        text: "Remitly deposits into Indian bank accounts with economy and express tiers — quote both against your Wise quote before you send.",
+        buttonLabel: "Check Remitly for India",
+      },
+      { type: "h2", text: "FAQ" },
+      {
+        type: "faq",
+        items: [
+          {
+            q: "Can I send US dollars to an Indian bank account?",
+            a: "No — a normal Indian savings account receives rupees: your dollars convert at the official rate on arrival. The exceptions are NRI-specific products like FCNR(B) foreign-currency deposits, which the recipient must arrange with their own bank first.",
+          },
+          {
+            q: "Can I send money directly to a UPI ID from abroad?",
+            a: "A UPI ID works inside India's domestic rails; international senders generally cannot push to it directly. Digital providers deposit into the bank account, and the family can move money onward via UPI once it has landed.",
+          },
+          {
+            q: "How long does a transfer to India take?",
+            a: "Digital providers often land funds the same day or within two business days; bank SWIFT wires typically take longer because correspondent banks sit between the two sides. Same-amount, same-day quotes from two providers are the only honest comparison.",
+          },
+          {
+            q: "Is there a limit on how much I can send to family in India?",
+            a: "There is no fixed cap on inward remittances for family maintenance, but large credits attract documentation requests at the receiving bank — keep the provider's receipt and be ready to describe the purpose. Rules and thresholds change, so confirm with the bank for unusually large amounts.",
+          },
+          {
+            q: "Is the money my family receives taxable in India?",
+            a: "Money sent to close relatives as family maintenance is generally treated as a remittance, not the recipient's income — but tax treatment depends on the account type (NRE/NRO), the purpose and the amounts involved. For large or regular flows, a one-time consultation with a tax professional in India is worth more than any forum thread.",
+          },
+        ],
+      },
+      {
+        type: "p",
+        text: "The India corridor rewards one habit above all others: compare the rupee number, not the marketing. Two quotes on your exact amount, the IFSC code collected once, and the bank wire demoted to the paperwork-only door — that is the whole playbook, and it saves money every single month.",
+      },
+    ],
+  },
+  {
+    slug: "send-money-to-mexico",
+    title: "Send Money to Mexico (2026): SPEI, CLABE, Card Deposits and Cash Pickup Compared",
+    metaDescription:
+      "The cheapest ways to send money to Mexico in 2026: how SPEI and 18-digit CLABE deposits work, direct-to-debit-card options, cash pickup networks and what a $200 transfer really costs.",
+    targetKeyword: "send money to mexico",
+    secondaryKeywords: [
+      "send money to mexico from usa",
+      "best way to send money to mexico 2026",
+      "spei transfer clabe remittance",
+      "remitly mexico cash pickup",
+      "cheapest us to mexico money transfer",
+    ],
+    category: "Remittance corridor",
+    readMinutes: 8,
+    updated: "December 2026",
+    blocks: [
+      {
+        type: "p",
+        text: "Mexico received an estimated $65.1 billion in remittances in 2025 — second only to India worldwide — and the United States to Mexico is the largest single-country corridor on the planet, per the World Bank figures on our Data & Statistics hub. It is also the corridor with the most delivery options: instant bank transfers through SPEI, deposits straight onto a debit card, and one of the densest cash-pickup networks anywhere. More doors means more ways to overpay — and one comparison habit that fixes all of them.",
+      },
+      {
+        type: "image",
+        src: "/images/guides/send-money-to-mexico.png",
+        alt: "A Mexican mother collecting cash at a small neighborhood money transfer counter in Guadalajara",
+        caption: "Bank deposit, card deposit or cash pickup — the same dollars can arrive three different ways at three different prices.",
+      },
+      { type: "h2", text: "The short answer" },
+      {
+        type: "p",
+        text: "For a bank account in Mexico, remittance specialists (Remitly, WorldRemit) and multi-currency providers like Wise all compete hard — quote two and compare the peso number. For recipients who prefer cash or use a debit card without full banking, the specialists' cash-pickup and card-deposit options are exactly what they are built for, often in minutes. What you should almost never do on US→Mexico is default to a traditional bank wire: the World Bank's Q3 2025 pricing data put banks at 14.99% on a $200 transfer — the worst channel in the study.",
+      },
+      { type: "h2", text: "How the money arrives: three doors" },
+      {
+        type: "list",
+        items: [
+          "Bank deposit via SPEI: Mexico's instant payment system moves pesos 24/7 between banks — your provider converts USD to MXN and pushes it to the recipient's CLABE, the 18-digit account key every Mexican bank account has.",
+          "Direct-to-card deposit: several providers can push money straight onto a Mexican Visa/Mastercard debit card — useful when the recipient banks lightly; the card must accept incoming deposits, which the recipient can confirm in their app.",
+          "Cash pickup: agent networks inside pharmacies, supermarkets and dedicated transfer shops hand over pesos in minutes — the default for recipients who live cash-first, with an identification document and the transfer reference.",
+        ],
+      },
+      {
+        type: "table",
+        head: ["Door", "Speed", "Best for", "Watch out"],
+        rows: [
+          ["SPEI bank deposit (CLABE)", "Often minutes to hours, 24/7", "Recipients with a Mexican bank account", "Wrong CLABE digit = return and re-fee"],
+          ["Debit-card deposit", "Often minutes", "Card-first recipients, thin banking", "Card must accept deposits; check limits"],
+          ["Cash pickup", "Minutes at the counter", "Cash-first recipients, no bank needed", "Fees are usually the highest of the three"],
+          ["Bank wire from your bank", "1–3 business days", "Only when paperwork demands it", "Wire fee + FX margin — worst total cost"],
+        ],
+      },
+      { type: "h2", text: "What it costs" },
+      {
+        type: "p",
+        text: "US→Mexico is the most competitive remittance corridor on Earth, which drapes prices down: digital providers sit far below the 6.36% global average the World Bank measured in Q3 2025, and promotional first transfers can be close to free. The trap is the daily rate: two providers quoting the same peso figure can differ by a visible margin, and cash pickup typically costs more than bank deposit for the same money. Get the recipient's CLABE once (the finder below shows you exactly what to ask for), then let the recipient-gets number decide every month.",
+      },
+      { type: "receive-finder", country: "mexico" },
+      { type: "h2", text: "Rules and quirks worth knowing" },
+      {
+        type: "list",
+        items: [
+          "Pesos on arrival: like India, Mexican accounts receive local currency — your dollars convert at the provider's rate before the SPEI push.",
+          "SPEI runs 24/7, but your sending side may not: US bank cutoffs and weekends can delay the start of the journey, not the Mexican leg.",
+          "Name matching matters: for cash pickup, the recipient's ID must match the sender's registered name — one typo at registration costs a second trip.",
+          "Large or business-shaped flows change the paperwork: regular high-value transfers can invite questions at the receiving bank — keep provider receipts.",
+        ],
+      },
+      { type: "h2", text: "Mistakes people make on this corridor" },
+      {
+        type: "list",
+        items: [
+          "Paying for cash pickup while the recipient actually has a bank account — bank deposit is usually cheaper for the same dollars.",
+          "Reading the fee and ignoring the peso rate — the margin lives between the two numbers.",
+          "Sending to a CLABE typed from a screenshot without confirmation — one wrong digit sends the money back into a re-fee loop.",
+          "Letting the family collect at an agent far from home because it is the sender's brand — pickup location is the recipient's choice at booking time.",
+          "Using a bank wire for rent-sized amounts out of 'safety' instinct — licensed digital providers are the regulated, receipted way.",
+        ],
+      },
+      {
+        type: "cta",
+        partnerId: "remitly",
+        heading: "Cash pickup, card deposit and bank deposit in one app",
+        text: "Remitly is built for this corridor: economy and express tiers, pickup networks and card deposits — quote it against your bank's wire once and the decision makes itself.",
+        buttonLabel: "Check Remitly for Mexico",
+      },
+      {
+        type: "cta",
+        partnerId: "worldremit",
+        heading: "The other strong Mexico lane",
+        text: "WorldRemit's mobile-first app covers bank deposits and pickup across Mexico — the second quote that keeps the first one honest.",
+        buttonLabel: "Check WorldRemit for Mexico",
+      },
+      { type: "h2", text: "FAQ" },
+      {
+        type: "faq",
+        items: [
+          {
+            q: "What is a CLABE and where does my family find it?",
+            a: "The CLABE is the 18-digit key that identifies a Mexican bank account for SPEI transfers — it appears in the recipient's banking app next to the account, usually labelled 'CLABE interbancaria'. It is the single detail you need for a bank deposit.",
+          },
+          {
+            q: "Can I send dollars and let them keep dollars?",
+            a: "Generally no — standard Mexican accounts receive pesos converted at the provider's rate. A few banks offer dollar accounts for specific cases, but the remittance rails you will actually use deliver MXN.",
+          },
+          {
+            q: "How fast does money reach Mexico?",
+            a: "SPEI deposits often land within minutes to hours once the provider has processed your side, and cash pickup is usually ready in minutes; the sending-side cutoffs (US evenings, weekends) are the common delay. The provider's own estimate at checkout is the accurate number for your route.",
+          },
+          {
+            q: "Is cash pickup more expensive than bank deposit?",
+            a: "Typically yes — maintaining agent counters costs more than pushing through SPEI, and the pricing reflects it. If your recipient has any bank account or card, compare the deposit quote before defaulting to pickup.",
+          },
+          {
+            q: "Which is cheaper, Remitly or WorldRemit, for Mexico?",
+            a: "It moves with the day, the amount and the delivery option — there is no permanent winner. Run your exact amount through both once a month and compare the peso figure the recipient receives; the five minutes is worth real money over a year.",
+          },
+        ],
+      },
+      {
+        type: "p",
+        text: "Mexico gives senders more doors than any other corridor — the winning habit is simply to walk through the cheapest one each month: collect the CLABE once, compare two providers on the same amount, and let cash pickup be a choice rather than a default.",
+      },
+    ],
+  },
+  {
+    slug: "send-money-to-philippines",
+    title: "Send Money to the Philippines (2026): GCash, Maya, Cash Pickup and Bank Deposit",
+    metaDescription:
+      "How to send money to the Philippines cheaply in 2026: GCash and Maya wallet deposits, pickup networks like Palawan and Cebuana, bank options and the real cost of a $200 transfer.",
+    targetKeyword: "send money to philippines",
+    secondaryKeywords: [
+      "send money to philippines from usa",
+      "gcash remittance from abroad",
+      "remitly philippines gcash",
+      "worldremit philippines cash pickup",
+      "cheapest way to send money to philippines 2026",
+    ],
+    category: "Remittance corridor",
+    readMinutes: 8,
+    updated: "December 2026",
+    blocks: [
+      {
+        type: "p",
+        text: "The Philippines received an estimated $41.6 billion in remittances in 2025 — money sent home by overseas Filipino workers from the United States, the Gulf, Singapore and Japan — and it is the corridor where mobile wallets genuinely matter. Unlike India's bank-only shape, a transfer to the Philippines can land as a GCash or Maya wallet balance in minutes, as pesos at a pickup counter, or as a bank deposit. Each door has a different price, and the difference compounds on an OFW's monthly schedule.",
+      },
+      {
+        type: "image",
+        src: "/images/guides/send-money-to-philippines.png",
+        alt: "A young Filipina woman showing a mobile wallet transfer on her smartphone to her mother outside a neighborhood store in Manila",
+        caption: "Wallet-first corridor: for many families the money never touches a bank — it lands straight in GCash or Maya.",
+      },
+      { type: "h2", text: "The short answer" },
+      {
+        type: "p",
+        text: "For wallet-first families, use a provider that deposits straight into GCash or Maya — Remitly and WorldRemit both serve the corridor and often deliver in minutes — and compare their peso numbers on your amount. For banked recipients, bank deposit through the same apps is usually the cheaper door than cash pickup. Traditional bank wires from the US are the expensive default: the World Bank's Q3 2025 study put banks at 14.99% on a $200 transfer versus 4.59% for digital channels. And always collect the receiving detail exactly — a wallet number and a bank account are different doors.",
+      },
+      { type: "h2", text: "How the money arrives: four doors" },
+      {
+        type: "list",
+        items: [
+          "Mobile wallets (GCash, Maya): the provider converts to pesos and credits the wallet's mobile number — often minutes, spendable immediately or withdrawable at partner outlets and ATMs.",
+          "Cash pickup: the Philippines has one of the world's densest counter networks — Palawan Pawnshop, Cebuana Lhuillier and M Lhuillier are household names — with collection against an ID and reference number.",
+          "Bank deposit: pesos pushed to a bank account (BDO, BPI and the rest) via the provider — the workhorse door for salaried recipients.",
+          "Bank wire from your own bank: arrives eventually, costs visibly more — reserve it for when paperwork demands a specific bank.",
+        ],
+      },
+      {
+        type: "table",
+        head: ["Door", "Speed", "Best for", "Watch out"],
+        rows: [
+          ["GCash / Maya deposit", "Often minutes", "Wallet-first families", "Wallet limits depend on verification level"],
+          ["Cash pickup (Palawan, Cebuana, M Lhuillier)", "Minutes at the counter", "Cash-first recipients", "Usually the priciest door; ID must match"],
+          ["Bank deposit", "Minutes to a day", "Banked recipients", "Account number + exact name required"],
+          ["Your bank's wire", "1–5 business days", "Paperwork cases only", "Fee + margin — worst total cost (14.99% channel avg)"],
+        ],
+      },
+      { type: "h2", text: "What it costs" },
+      {
+        type: "p",
+        text: "The corridor is fiercely competitive, so digital providers sit below the 6.36% global average the World Bank measured in Q3 2025 — and promos for first-time senders are common enough to plan around. The variables that move the price are the door (wallet and bank deposit usually beat pickup), the speed tier (economy versus express) and the exchange-rate margin, which is the number the marketing does not put on the banner. Quote two providers on your exact amount, compare pesos received, and keep the cheaper one until it stops being cheaper.",
+      },
+      { type: "receive-finder", country: "philippines" },
+      { type: "h2", text: "Rules and quirks worth knowing" },
+      {
+        type: "list",
+        items: [
+          "Wallet verification limits: GCash and Maya tie holding and withdrawal capacity to the wallet's verification level — a family receiving large monthly support should upgrade their wallet KYC or split the money into a bank account.",
+          "Exact name matching: pickup counters match the ID to the transfer's registered name — send with the full legal name as it appears on the ID, every time.",
+          "Pesos, not dollars: wallets and peso accounts receive converted pesos; the provider's rate is part of the price even when the fee banner says zero.",
+          "Typhoon and holiday rhythms: counter networks and banking hours compress around storms and holidays — schedule recurring support a few days early in those months.",
+        ],
+      },
+      { type: "h2", text: "Mistakes people make on this corridor" },
+      {
+        type: "list",
+        items: [
+          "Sending to a wallet number without confirming the wallet is GCash versus Maya — they are different networks and a misdirected deposit costs a support ticket.",
+          "Using cash pickup for a family that actually has a wallet — the wallet door is usually cheaper and faster.",
+          "Ignoring wallet verification limits until the family cannot withdraw a large month's support.",
+          "Chasing a 'zero fee' banner while the peso rate quietly widens — compare pesos received, always.",
+          "Sending through a bank wire because it feels safer — licensed providers are regulated and receipted; the wire is just slower and dearer.",
+        ],
+      },
+      {
+        type: "cta",
+        partnerId: "remitly",
+        heading: "GCash, Maya and pickup in one app",
+        text: "Remitly delivers to wallets, banks and the big pickup networks across the Philippines — economy and express tiers on the same screen.",
+        buttonLabel: "Check Remitly for the Philippines",
+      },
+      {
+        type: "cta",
+        partnerId: "worldremit",
+        heading: "The second quote that keeps the first honest",
+        text: "WorldRemit covers wallet deposits, bank accounts and pickup counters across the country — run your amount through both and compare pesos.",
+        buttonLabel: "Check WorldRemit for the Philippines",
+      },
+      { type: "h2", text: "FAQ" },
+      {
+        type: "faq",
+        items: [
+          {
+            q: "Can I send money directly to a GCash account from abroad?",
+            a: "Yes — providers like Remitly and WorldRemit let you credit a GCash (or Maya) wallet directly using the recipient's registered mobile number, often within minutes. Confirm the wallet brand with the family before you send; they are separate networks.",
+          },
+          {
+            q: "What does my family need to collect cash?",
+            a: "A government-issued ID matching the name on the transfer and the reference number the provider issues at booking. Pickup location is chosen at send time — pick the counter nearest them, not the brand you recognize.",
+          },
+          {
+            q: "How much does a $200 transfer to the Philippines cost?",
+            a: "It moves with the provider, door and day: digital channels averaged 4.59% globally in Q3 2025 (World Bank) and this corridor often beats that, while cash pickup and bank wires cost more. Two same-amount quotes give you the real number for your route.",
+          },
+          {
+            q: "Is GCash safe for receiving remittances?",
+            a: "GCash and Maya are licensed, regulated Philippine e-wallets used by tens of millions of people — the safety question is operational, not institutional: verify the mobile number with the family, keep the app's SIM on their phone, and treat wallet verification limits as part of the plan for larger amounts.",
+          },
+          {
+            q: "Wallet or bank deposit — which should my family choose?",
+            a: "Wallet for speed and daily spending, bank for saving and larger amounts; many families use both, with the wallet as the everyday layer. The cost difference between doors is usually small next to the rate margin — compare pesos received first, door second.",
+          },
+        ],
+      },
+      {
+        type: "p",
+        text: "The Philippines rewards precision over brand loyalty: the right wallet number, the right legal name, two quotes a month — and the same support money arrives minutes faster and percent cheaper, every single time.",
+      },
+    ],
+  },
+  {
+    slug: "send-money-to-egypt",
+    title: "Send Money to Egypt (2026): Official Rates, InstaPay and the Cheapest EGP Routes",
+    metaDescription:
+      "How to send money to Egypt in 2026: why the exchange-rate rule dominates this corridor, how InstaPay and bank deposits work, and why informal channels cost more than they save.",
+    targetKeyword: "send money to egypt",
+    secondaryKeywords: [
+      "send money to egypt from usa",
+      "best way to send money to egypt 2026",
+      "egypt remittance instapay",
+      "send pounds to egypt bank deposit",
+      "egyptian pound official rate remittance",
+    ],
+    category: "Remittance corridor",
+    readMinutes: 8,
+    updated: "December 2026",
+    blocks: [
+      {
+        type: "p",
+        text: "Egypt received an estimated $41.5 billion in remittances in 2025 — fifth-highest in the world, sent mainly from Saudi Arabia, the UAE, Kuwait, Europe and the United States, per the World Bank figures on our Data & Statistics hub. But Egypt is the corridor where the exchange rate itself is the main character: after years of a wide gap between the official and market pound, the Central Bank of Egypt unified the rate in March 2024 — and that single event reshaped which sending routes make sense. Understanding that rule matters more here than any single provider's fee table.",
+      },
+      {
+        type: "image",
+        src: "/images/guides/send-money-to-egypt.png",
+        alt: "An Egyptian father receiving a money transfer on his smartphone inside a modern bank branch in Cairo",
+        caption: "The rate rule decided the corridor: with the pound unified in March 2024, official channels became the sensible default again.",
+      },
+      { type: "h2", text: "The short answer" },
+      {
+        type: "p",
+        text: "Send through formal, licensed channels — remittance apps that deposit Egyptian pounds into a bank account, or licensed banks and exchange companies — and compare the EGP figure your family actually receives. The historical reason is the rate gap: when the official pound sat far above the street rate, informal handovers looked tempting; since the March 2024 unification, the arithmetic that favored them mostly collapsed, while the risks did not — no receipt, no protection, and documentation problems at the receiving bank. Formal channels also occasionally carry official incentives: the central bank has at times paid a cash bonus on remittances routed through banks, so check what is currently on offer before you send.",
+      },
+      { type: "h2", text: "How the money arrives" },
+      {
+        type: "list",
+        items: [
+          "Bank deposit in EGP: the provider or bank converts your dollars, euros or dirhams at the official rate and credits the family's account — the workhorse door for this corridor.",
+          "InstaPay onward: Egypt's instant payment app moves money between Egyptian accounts in seconds once your transfer has landed — it is the domestic rail, not an international receiving route.",
+          "Cash options: licensed exchange companies and bank counters pay out pounds against a reference and ID — useful for cash-first families in a corridor where bank coverage varies by governorate.",
+          "Your own bank's SWIFT wire: the expensive default again — the World Bank's Q3 2025 study put traditional banks at 14.99% on a $200 transfer, the worst channel tracked.",
+        ],
+      },
+      {
+        type: "table",
+        head: ["Door", "Speed", "Best for", "Watch out"],
+        rows: [
+          ["Remittance app → bank deposit (EGP)", "Hours to ~2 business days", "The default for most families", "Compare the EGP number, not the fee"],
+          ["Cash via licensed exchange or bank counter", "Same day at the counter", "Cash-first recipients", "Bring the reference and an ID that matches"],
+          ["Your bank's SWIFT wire", "1–5 business days", "Paperwork cases only", "Fee + margin — worst total cost"],
+          ["Informal handover", "Varies", "We do not list it", "No receipt, no protection, legal risk on both sides"],
+        ],
+      },
+      { type: "h2", text: "What it costs — and the rate rule that dominates" },
+      {
+        type: "p",
+        text: "Channel fees on this corridor follow the global pattern the World Bank measured in Q3 2025: digital channels around 4.59% on average, banks near 14.99%, cash-heavy options in between. What makes Egypt different is that the pound-to-dollar rate itself is volatile — a transfer sent at the wrong moment can 'cost' several percent more in conversion than any fee you were shown. Two habits manage that: quote two providers on the same day (their EGP numbers differ), and for large one-off amounts, watch the rate for a few days before committing. The finder below lists the exact details to collect from the Egyptian account first.",
+      },
+      { type: "receive-finder", country: "egypt" },
+      { type: "h2", text: "Rules and quirks worth knowing" },
+      {
+        type: "list",
+        items: [
+          "Official rate, by design: banks and licensed providers convert at the official rate — that is the whole point of the formal system, and since March 2024 it tracks the market far more closely than it used to.",
+          "Incentives come and go: the central bank has run programs paying a bonus on remittances sent through banks; the current offer changes, so ask the receiving bank what applies this month.",
+          "Documentation is normal: Egyptian banks may ask about the purpose and source of larger credits — a provider's receipt answers it instantly.",
+          "Pound volatility is real: families who budget in dollars sometimes ask senders to batch large amounts when the rate is favorable — a decision worth making explicitly, not by accident.",
+        ],
+      },
+      { type: "h2", text: "Mistakes people make on this corridor" },
+      {
+        type: "list",
+        items: [
+          "Comparing only fees and ignoring the EGP rate — on a volatile currency, the rate is the bigger half of the price.",
+          "Treating an informal handover as harmless — no receipt, no legal protection, and a source-of-funds story your family tells alone.",
+          "Sending a large one-off the same hour the rate spiked — for big amounts, a few days of patience is worth more than any promo.",
+          "Forgetting the reference number at the counter — cash collection stalls without it.",
+          "Assuming InstaPay receives international money — it moves pounds inside Egypt after your transfer has landed.",
+        ],
+      },
+      {
+        type: "cta",
+        partnerId: "remitly",
+        heading: "The specialist's Egypt lane",
+        text: "Remitly serves the Egypt corridor with bank deposits and cash options — quote its EGP number against your bank's wire once and you will see the gap.",
+        buttonLabel: "Check Remitly for Egypt",
+      },
+      {
+        type: "cta",
+        partnerId: "worldremit",
+        heading: "The second quote that keeps the first honest",
+        text: "WorldRemit covers Egyptian bank deposits and pickup options — two same-amount quotes are the only comparison that never lies.",
+        buttonLabel: "Check WorldRemit for Egypt",
+      },
+      { type: "h2", text: "FAQ" },
+      {
+        type: "faq",
+        items: [
+          {
+            q: "Why did the exchange rate matter so much for Egypt?",
+            a: "For years Egypt ran an official pound rate far above the market rate, which made informal channels look cheaper and starved the formal system. The Central Bank of Egypt unified the rate in March 2024, closing most of that gap — formal channels became the arithmetically sensible default, not just the legal one.",
+          },
+          {
+            q: "Can I send dollars and have them stay dollars in Egypt?",
+            a: "Standard Egyptian accounts receive pounds converted at the official rate. Foreign-currency accounts exist at Egyptian banks for specific cases — the recipient would need to arrange one with their bank; the remittance apps you will use deliver EGP.",
+          },
+          {
+            q: "How much does a $200 transfer to Egypt cost?",
+            a: "Digital channels averaged 4.59% globally in Q3 2025 (World Bank), and corridor pricing varies by provider and door — but on a volatile currency, the conversion rate moves the total more than the fee. Compare the EGP your family receives on the same day from two providers.",
+          },
+          {
+            q: "What does my family need to collect cash in Egypt?",
+            a: "The transfer reference number and an ID matching the registered name, at the licensed bank branch or exchange outlet chosen when you booked. Keep the provider's receipt — it doubles as the documentation banks ask for on larger credits.",
+          },
+          {
+            q: "Is there a good time to send money to Egypt?",
+            a: "For routine monthly support, consistency beats timing. For large one-off amounts, watching the pound for a few days and batching when the rate is favorable is a legitimate, honest strategy — the volatility is real, and pretending otherwise helps nobody.",
+          },
+        ],
+      },
+      {
+        type: "p",
+        text: "Egypt's corridor lesson is older than any app: send through the formal system, compare pounds received, and respect the rate. Since the 2024 unification, the legal route and the cheap route finally point the same direction — all that is left is the comparison habit.",
+      },
+    ],
+  },
+  {
+    slug: "send-money-to-pakistan",
+    title: "Send Money to Pakistan (2026): Raast, Roshan Digital Accounts and Cash Pickup",
+    metaDescription:
+      "The cheapest ways to send money to Pakistan in 2026: formal SBP channels, the Raast instant system, cash pickup networks and the Roshan Digital Account that changes the game for diaspora families.",
+    targetKeyword: "send money to pakistan",
+    secondaryKeywords: [
+      "send money to pakistan from uk",
+      "best way to send money to pakistan 2026",
+      "roshan digital account remittance",
+      "worldremit pakistan cash pickup",
+      "remitly pakistan bank transfer",
+    ],
+    category: "Remittance corridor",
+    readMinutes: 8,
+    updated: "December 2026",
+    blocks: [
+      {
+        type: "p",
+        text: "Pakistan received an estimated $40.5 billion in remittances in 2025 — sent overwhelmingly from Saudi Arabia, the UAE, the United Kingdom and the United States — and it is the corridor where the state has pushed hardest to formalize the flow, per the World Bank figures on our Data & Statistics hub. Two Pakistan-specific products matter to every sender: the Raast instant payment system, and the Roshan Digital Account that lets overseas Pakistanis bank and invest from abroad. Both change the default answer for this corridor.",
+      },
+      {
+        type: "image",
+        src: "/images/guides/send-money-to-pakistan.png",
+        alt: "A Pakistani family at the counter of a small exchange shop in Lahore collecting a money transfer",
+        caption: "A corridor built on formal channels: licensed banks and exchange companies, with instant rails waiting on the receiving side.",
+      },
+      { type: "h2", text: "The short answer" },
+      {
+        type: "p",
+        text: "Send through State Bank–regulated channels only — remittance apps and licensed banks or exchange companies that deliver rupees to a bank account or cash over a counter — and compare the PKR number your family receives. Pakistan's regulators have spent years steering flows into formal channels, which means the formal options are now genuinely good: app-based bank deposits often land within a day, pickup counters are dense in major cities, and once the money is in a Pakistani account, Raast moves it onward instantly and free between individuals. Informal handovers are the one door to never use: no receipt, no protection, and they are precisely what the formalization drive exists to replace.",
+      },
+      { type: "h2", text: "How the money arrives" },
+      {
+        type: "list",
+        items: [
+          "Bank deposit in PKR: the provider or bank converts and credits the family's account — often within a day through the licensed apps; large banks are all reachable this way.",
+          "Cash pickup: exchange-company counters and bank branches across the country pay rupees against a reference and ID — the workhorse for cash-first families.",
+          "Raast onward: Pakistan's instant payment system moves money between Pakistani accounts immediately at no cost for individuals — the receiving family's own tool for splitting or forwarding what you sent.",
+          "Roshan Digital Account (RDA): an SBP product that lets overseas Pakistanis open a Pakistani account from abroad — including foreign-currency options — and invest; for senders who are themselves Pakistani nationals abroad, this is the structural answer, not just a remittance door.",
+        ],
+      },
+      {
+        type: "table",
+        head: ["Door", "Speed", "Best for", "Watch out"],
+        rows: [
+          ["Remittance app → bank deposit (PKR)", "Often within a day", "The default for banked families", "Collect the IBAN (starts PK) once"],
+          ["Cash pickup at licensed counters", "Same day, often minutes", "Cash-first recipients", "Reference number + matching ID"],
+          ["Raast (onward, inside Pakistan)", "Instant, free for individuals", "Splitting funds between family", "Domestic rail — not an international receiving route"],
+          ["Your bank's SWIFT wire", "1–5 business days", "Paperwork cases only", "Fee + margin — worst total cost"],
+        ],
+      },
+      { type: "h2", text: "What it costs" },
+      {
+        type: "p",
+        text: "Pricing follows the global pattern the World Bank measured in Q3 2025 — digital channels near 4.59% on a $200 transfer, banks near 14.99%, pickup options between — with competition between apps keeping the digital end sharp. The comparison habit is the same as everywhere: two providers, your exact amount, the rupee figure received. One Pakistan-specific note: exchange-rate movement on the rupee adds or subtracts a percent on larger amounts, so for one-off big sends, checking the rate for a few days is worth more than any fee discount.",
+      },
+      { type: "receive-finder", country: "pakistan" },
+      { type: "h2", text: "Rules and quirks worth knowing" },
+      {
+        type: "list",
+        items: [
+          "Formal channels only: remittances into Pakistan run through SBP-regulated banks and exchange companies — receipts from those channels are also what families show banks when larger credits raise questions.",
+          "Roshan Digital Account details: opened fully online from abroad against overseas residency proof, it can hold PKR — and in some variants foreign currency — with investment options attached; rules and eligibility evolve, so the SBP page and the bank's RDA desk are the sources to check.",
+          "IBAN is standard: Pakistani accounts identify with an IBAN starting PK (24 characters) — collect it once, correctly, and bank deposits stop being a recurring risk.",
+          "Documentation on big credits is normal: purpose and source questions at the receiving bank are answered by the provider's receipt, not by a story.",
+        ],
+      },
+      { type: "h2", text: "Mistakes people make on this corridor" },
+      {
+        type: "list",
+        items: [
+          "Using an informal handover because 'everyone does it' — the formal system is now faster, cheaper and receipted; the informal one is just risk.",
+          "Sending to an account number without the IBAN — the PK-format IBAN is what the deposit rails actually want.",
+          "Paying pickup fees for a family that has a bank account — deposit is usually cheaper for the same rupees.",
+          "Ignoring the rupee rate on large transfers — the rate moves the total more than the fee on a volatile currency.",
+          "Assuming Raast receives international money — it is the domestic onward rail; your provider lands the money first.",
+        ],
+      },
+      {
+        type: "cta",
+        partnerId: "worldremit",
+        heading: "Bank deposit and pickup across Pakistan",
+        text: "WorldRemit serves Pakistani bank deposits and cash pickup with a mobile-first app — the first quote on your exact amount.",
+        buttonLabel: "Check WorldRemit for Pakistan",
+      },
+      {
+        type: "cta",
+        partnerId: "remitly",
+        heading: "The second quote that keeps the first honest",
+        text: "Remitly's Pakistan lane covers bank deposits with economy and express tiers — run the same amount through both apps and compare rupees.",
+        buttonLabel: "Check Remitly for Pakistan",
+      },
+      { type: "h2", text: "FAQ" },
+      {
+        type: "faq",
+        items: [
+          {
+            q: "What is the Roshan Digital Account and does my family need one?",
+            a: "The RDA is for overseas Pakistanis themselves — a Pakistani account opened online from abroad, with foreign-currency options in some variants and investment access attached. Your family in Pakistan does not need one; you, as a Pakistani national abroad, might — it turns the receiving relationship around and makes long-term banking and investing in Pakistan possible without flying home.",
+          },
+          {
+            q: "Can I send money directly through Raast from abroad?",
+            a: "No — Raast is Pakistan's domestic instant rail. International money arrives through a regulated provider or bank first, and the family can then move it onward via Raast instantly and free.",
+          },
+          {
+            q: "How much does a $200 transfer to Pakistan cost?",
+            a: "Digital channels averaged 4.59% globally in Q3 2025 (World Bank), and competition keeps corridor pricing near that for app-based sends, while pickup and bank wires cost more. Two same-amount quotes on the same day are the only honest number.",
+          },
+          {
+            q: "What does my family need to collect cash in Pakistan?",
+            a: "The transfer reference and an ID matching the registered name, at the licensed bank branch or exchange counter chosen at booking. Name mismatches are the top fixable delay — register the recipient's full legal name exactly once, correctly.",
+          },
+          {
+            q: "Is there a limit on remittances to Pakistan?",
+            a: "There is no fixed cap on legitimate family remittances through formal channels, but larger credits attract standard documentation at the receiving bank — the provider's receipt plus a simple purpose statement handles it. Thresholds and rules evolve, so confirm with the bank for unusually large amounts.",
+          },
+        ],
+      },
+      {
+        type: "p",
+        text: "Pakistan's corridor is the proof that formalization can win on convenience, not just compliance: instant domestic rails, dense counters, and a diaspora account that banks from abroad. Collect the IBAN once, compare two apps a month, and let the formal system do what it was rebuilt to do.",
       },
     ],
   },

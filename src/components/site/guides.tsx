@@ -20,6 +20,7 @@ import { FTC_DISCLOSURE, NO_ADVICE_NOTICE, PARTNERS } from "@/lib/data/affiliate
 import { SITE } from "@/lib/data/site";
 import { AffiliateButton } from "./affiliate-button";
 import { GuideCalculator } from "./guide-calculator";
+import { ReceiveFinder } from "./receive-finder";
 
 export function Block({ block }: { block: ArticleBlock }) {
   switch (block.type) {
@@ -121,6 +122,8 @@ export function Block({ block }: { block: ArticleBlock }) {
       );
     case "calculator":
       return <GuideCalculator />;
+    case "receive-finder":
+      return <ReceiveFinder defaultCountry={block.country} />;
     case "image":
       return (
         <figure className="my-6">
