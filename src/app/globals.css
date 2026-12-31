@@ -119,6 +119,13 @@
   body {
     @apply bg-background text-foreground;
   }
+  /* Smooth fade for link color changes — elements that carry their own
+     transition utility keep it (utilities win over this base rule). */
+  a {
+    transition-property: color, text-decoration-color, background-color, border-color, transform, opacity, box-shadow;
+    transition-duration: 180ms;
+    transition-timing-function: ease;
+  }
 }
 
 /* ── Classic, distinguished motion design ────────────────────────────────
@@ -298,6 +305,27 @@ html.kit-spotlight .kit-spot-gift {
   .anim-float {
     animation: eml-float 5s ease-in-out infinite;
   }
+}
+
+/* ── Link hover contract: every text link visibly changes color ────────────
+   Site-wide rule requested by the owner. Two exclusions keep the design
+   safe:
+   1. [class*="hover:text-"] — links that ALREADY change color on hover
+      (nav links, footer links, hero CTAs…) keep their own hover color;
+   2. [class*="bg-"] — solid/outline buttons and card blocks (they already
+      give hover feedback via their background and must keep white text).
+   The rule is deliberately UNLAYERED (outside @layer) so it wins over
+   persistent color utilities (text-muted-foreground, text-primary,
+   text-teal-700…) for links that define a base color but no hover color.
+   Focus-visible is included so keyboard users get the same feedback. */
+:root {
+  --eml-link-hover: oklch(0.45 0.13 163); /* deep emerald — readable on white and on dark */
+}
+.dark {
+  --eml-link-hover: oklch(0.72 0.14 163);
+}
+a:not([class*="hover:text-"]):not([class*="bg-"]):is(:hover, :focus-visible) {
+  color: var(--eml-link-hover);
 }
 
 @media (prefers-reduced-motion: reduce) {
