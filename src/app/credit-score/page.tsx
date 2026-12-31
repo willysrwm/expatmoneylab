@@ -180,6 +180,24 @@ export default function CreditScorePage() {
           </Reveal>
         </section>
 
+        <section className="px-4 pb-2">
+          <Reveal>
+            <figure className="mx-auto max-w-3xl">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/pages/credit-score-hero.png"
+                alt="A credit card standing upright against a staircase of ascending wooden blocks in the sunlight"
+                className="w-full rounded-lg border"
+                loading="lazy"
+              />
+              <figcaption className="mt-2 text-xs leading-5 text-muted-foreground">
+                A credit score is just a history that grows block by block. Here is where each
+                country keeps it — and how to start yours for free.
+              </figcaption>
+            </figure>
+          </Reveal>
+        </section>
+
         <section className="px-4 pb-10">
           <Reveal>
             <div className="mx-auto max-w-3xl">

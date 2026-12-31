@@ -42,6 +42,7 @@ export const NAV_MENUS: NavMenu[] = [
       { label: "Start here", sectionId: "home" },
       { label: "Six pillars, in order", sectionId: "pillars" },
       { label: "Fee calculator", sectionId: "calculator" },
+      { label: "Solution Finder", sectionId: "solutions" },
       { label: "Guides", sectionId: "guides" },
       { label: "Money stacks", sectionId: "money-stacks" },
       { label: "Data & stats", sectionId: "stats" },
@@ -52,6 +53,7 @@ export const NAV_MENUS: NavMenu[] = [
     id: "tools",
     label: "Tools",
     children: [
+      { label: "Solution Finder", href: "/solution-finder" },
       { label: "Money Finder", href: "/finder" },
       { label: "Receiving details finder", href: "/receive" },
       { label: "Fee calculator", sectionId: "calculator" },

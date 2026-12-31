@@ -19,6 +19,7 @@ import {
   PiggyBank,
   Send,
   ShieldCheck,
+  Sparkles,
   TrendingUp,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
@@ -347,4 +348,85 @@ export function TrustSection() {
 export function Footer({ onNavigate }: { onNavigate: (id: string) => void }) {
   // Bi-color footer shared by every page — see ./site-footer.tsx
   return <SiteFooter onNavigate={onNavigate} />;
+}
+
+// ------------------------------------------------------------------
+// Solution Finder homepage section ("Your Challenges. Our Solutions.")
+// The beginner front door: a photo summary of everything the tool solves,
+// each chip deep-linking /solution-finder?c=<challenge> so the quiz opens
+// with that challenge preselected (read in useEffect on the finder page).
+// ------------------------------------------------------------------
+const SF_CHALLENGES: { id: string; label: string }[] = [
+  { id: "just-arrived", label: "I just arrived" },
+  { id: "bank-account", label: "Open a bank account" },
+  { id: "receive", label: "Receive money from abroad" },
+  { id: "send-home", label: "Send money home" },
+  { id: "cut-fees", label: "Cut my transfer fees" },
+  { id: "first-card", label: "Get my first card" },
+  { id: "credit-score", label: "Build my credit score" },
+  { id: "insurance", label: "Health & travel insurance" },
+  { id: "get-paid", label: "Get paid remotely" },
+  { id: "invest", label: "Start investing small" },
+];
+
+export function SolutionFinderSection() {
+  return (
+    <section id="solutions" className="scroll-mt-20 border-t bg-muted/30 px-4 py-14">
+      <div className="mx-auto grid max-w-6xl items-center gap-8 lg:grid-cols-2">
+        <Reveal className="order-2 lg:order-1">
+          <figure>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/pages/solution-finder-hero.png"
+              alt="Two people smiling together at a bright desk, solving a money question on a laptop"
+              className="w-full rounded-xl border shadow-md"
+              loading="lazy"
+            />
+            <figcaption className="mt-2 text-xs leading-5 text-muted-foreground">
+              A real person reads every question that the instant matcher can&apos;t answer — no chatbot dead ends.
+            </figcaption>
+          </figure>
+        </Reveal>
+
+        <Reveal delay={130} className="order-1 lg:order-2">
+          <Badge variant="outline" className="border-primary/40 bg-primary/10 text-primary">
+            <Sparkles className="mr-1 size-3" aria-hidden />
+            New — for beginners &amp; busy readers
+          </Badge>
+          <h2 className="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">
+            Your Challenges. <span className="text-primary">Our Solutions.</span>
+          </h2>
+          <p className="mt-3 max-w-xl text-[17px] leading-[1.8] text-muted-foreground">
+            One page that answers everything the guides solve — for beginners and for anyone who
+            doesn&apos;t have time to read. Answer three questions and get a concrete starting plan;
+            or ask your question in your own words: instant answer if we cover it, a human reply
+            within two business days if we don&apos;t.
+          </p>
+          <p className="mt-4 text-xs font-bold uppercase tracking-widest text-muted-foreground">
+            What can we solve for you?
+          </p>
+          <ul className="mt-2 flex flex-wrap gap-2">
+            {SF_CHALLENGES.map((c) => (
+              <li key={c.id}>
+                <Link
+                  href={`/solution-finder?c=${c.id}`}
+                  className="inline-flex items-center gap-1.5 rounded-full border bg-background px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:border-primary/50 hover:text-primary"
+                >
+                  {c.label}
+                  <ArrowRight className="size-3 text-primary" aria-hidden />
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <Link
+            href="/solution-finder"
+            className="btn-shine mt-6 inline-flex h-12 items-center justify-center rounded-md bg-gradient-to-r from-[#00AE78] to-[#007A4C] px-7 text-sm font-medium text-white shadow-md shadow-primary/25 transition-transform hover:scale-[1.03]"
+          >
+            <Sparkles className="mr-2 size-4" aria-hidden />
+            Open the Solution Finder
+          </Link>
+        </Reveal>
+      </div>
+    </section>
+  );
 }

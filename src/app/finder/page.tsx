@@ -97,6 +97,23 @@ export default function FinderPage() {
             </p>
           </div></Reveal>
         </section>
+        <section className="px-4 pb-4">
+          <Reveal>
+            <figure className="mx-auto max-w-2xl">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/pages/finder-hero.png"
+                alt="Hands holding a smartphone with colorful quiz cards, a passport and bank cards on a cafe table"
+                className="w-full rounded-lg border"
+                loading="lazy"
+              />
+              <figcaption className="mt-2 text-xs leading-5 text-muted-foreground">
+                Four questions, one plan — the Money Finder turns your situation into a starting
+                stack, no sign-up needed.
+              </figcaption>
+            </figure>
+          </Reveal>
+        </section>
         <section className="px-4 pb-12">
           <Reveal><FinderQuiz /></Reveal>
         </section>

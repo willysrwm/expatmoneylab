@@ -127,6 +127,23 @@ export default function StatsPage() {
             home, these charts give you the global benchmark.
           </p>
 
+          <Reveal>
+            <figure className="mt-6">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/pages/stats-hero.png"
+                alt="A world globe beside stacks of coins and banknotes on a bright desk"
+                className="w-full rounded-lg border"
+                loading="lazy"
+              />
+              <figcaption className="mt-2 text-xs leading-5 text-muted-foreground">
+                Behind every chart below: the money migrants send home — counted in hundreds of
+                billions of dollars every year, and cheaper when you know the numbers. Sources:
+                World Bank–KNOMAD, IFAD, IOM.
+              </figcaption>
+            </figure>
+          </Reveal>
+
           {/* Big-number callouts */}
           <section className="mt-8">
             <div className="grid gap-3 sm:grid-cols-2">

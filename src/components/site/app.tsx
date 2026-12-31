@@ -6,7 +6,7 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { Header } from "./header";
-import { Hero, Pillars, Footer } from "./sections";
+import { Hero, Pillars, Footer, SolutionFinderSection } from "./sections";
 import { Reveal } from "./reveal";
 import { CalculatorSection } from "./calculator";
 import { GuidesSection } from "./guides";
@@ -25,7 +25,7 @@ export default function App() {
   // Track which section is in view (scroll spy) — these ids match the homepage
   // section elements AND the "Home" dropdown children in NAV_MENUS (site.ts).
   useEffect(() => {
-    const ids = ["home", "pillars", "calculator", "guides", "money-stacks", "stats", "newsletter"];
+    const ids = ["home", "pillars", "calculator", "solutions", "guides", "money-stacks", "stats", "newsletter"];
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -70,6 +70,7 @@ export default function App() {
           </div>
           </Reveal>
         </div>
+        <SolutionFinderSection />
         <GuidesSection />
         <div className="px-4 pb-10 text-center">
           <Link

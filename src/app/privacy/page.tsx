@@ -184,6 +184,20 @@ export default function PrivacyPage() {
             updated: December 2026.
           </p>
 
+          <figure className="mt-8">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/pages/privacy-hero.png"
+              alt="A closed leather notebook with a small padlock and key beside a credit card"
+              className="w-full rounded-lg border"
+              loading="lazy"
+            />
+            <figcaption className="mt-2 text-xs leading-5 text-muted-foreground">
+              What we collect: a newsletter email, and nothing else. The details below explain
+              why, for how long, and the rights you have over it.
+            </figcaption>
+          </figure>
+
           <div className="mt-10 space-y-8">
             {SECTIONS.map((section) => (
               <section key={section.heading}>

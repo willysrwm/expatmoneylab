@@ -173,6 +173,25 @@ export default function ReceivePage() {
           </Reveal>
         </section>
 
+        <section className="px-4 pb-2">
+          <Reveal>
+            <figure className="mx-auto max-w-3xl">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/pages/receive-hero.png"
+                alt="A passport and a debit card on a cozy home-office desk beside an open laptop"
+                className="w-full rounded-lg border"
+                loading="lazy"
+              />
+              <figcaption className="mt-2 text-xs leading-5 text-muted-foreground">
+                The bank details you hand out — a routing number, a sort code, an IBAN — are the
+                easy part. What they trigger on arrival, and what it costs you, is what this page
+                explains.
+              </figcaption>
+            </figure>
+          </Reveal>
+        </section>
+
         <section className="px-4 pb-10">
           <Reveal delay={90}>
             <div className="mx-auto max-w-3xl">
