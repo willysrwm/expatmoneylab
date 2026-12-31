@@ -19,6 +19,7 @@ import { ARTICLES, type Article, type ArticleBlock } from "@/lib/data/articles";
 import { FTC_DISCLOSURE, NO_ADVICE_NOTICE, PARTNERS } from "@/lib/data/affiliates";
 import { SITE } from "@/lib/data/site";
 import { AffiliateButton } from "./affiliate-button";
+import { FlagText } from "./country-flag";
 import { GuideCalculator } from "./guide-calculator";
 import { ReceiveFinder } from "./receive-finder";
 
@@ -36,7 +37,7 @@ export function Block({ block }: { block: ArticleBlock }) {
           {block.items.map((item, i) => (
             <li key={i} className="flex gap-2 text-[15px] leading-7 text-foreground/90">
               <span className="mt-2.5 size-1.5 shrink-0 rounded-full bg-primary" aria-hidden />
-              <span>{item}</span>
+              <span><FlagText text={item} /></span>
             </li>
           ))}
         </ul>
@@ -60,7 +61,7 @@ export function Block({ block }: { block: ArticleBlock }) {
                   <tr key={i} className="border-b last:border-0">
                     {row.map((cell, j) => (
                       <td key={j} className="px-3 py-2.5 text-foreground/90">
-                        {cell}
+                        <FlagText text={cell} />
                       </td>
                     ))}
                   </tr>

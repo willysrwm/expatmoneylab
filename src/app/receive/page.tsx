@@ -14,6 +14,7 @@ import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/header";
 import { Reveal } from "@/components/site/reveal";
 import { ReceiveFinder } from "@/components/site/receive-finder";
+import { FlagText } from "@/components/site/country-flag";
 import {
   Accordion,
   AccordionContent,
@@ -163,9 +164,8 @@ export default function ReceivePage() {
                 Which bank details do you give for international payments?
               </h1>
               <p className="mt-3 text-sm leading-7 text-muted-foreground sm:text-base">
-                Every country&apos;s payment system asks for different details — a routing
-                number in the US, a sort code in the UK, an IBAN in Europe, an IFSC in
-                India, a CLABE in Mexico, a mobile number for GCash. Pick your country
+                <FlagText text="Every country's payment system asks for different details — a routing number in the US, a sort code in the UK, an IBAN in Europe, an IFSC in India, a CLABE in Mexico, a mobile number for GCash." />{" "}
+                Pick your country
                 and your payer below: you get the exact list, what converts on arrival,
                 and the route that fits your situation.
               </p>
@@ -199,7 +199,7 @@ export default function ReceivePage() {
                   <tbody>
                     {QUICK_TABLE.map((row) => (
                       <tr key={row.country} className="border-t align-top">
-                        <td className="px-4 py-3 font-semibold text-foreground">{row.country}</td>
+                        <td className="px-4 py-3 font-semibold text-foreground"><FlagText text={row.country} /></td>
                         <td className="px-4 py-3 leading-6 text-muted-foreground">{row.format}</td>
                         <td className="px-4 py-3 leading-6 text-muted-foreground">{row.check}</td>
                       </tr>
@@ -243,7 +243,7 @@ export default function ReceivePage() {
                 className="rounded-xl border p-4 transition-colors hover:border-primary/50"
               >
                 <span className="block text-sm font-semibold">
-                  Corridor guides: India, Mexico, Philippines &amp; more
+                  <FlagText text="Corridor guides: India, Mexico, Philippines, Egypt, Pakistan & more" />
                 </span>
                 <span className="mt-1 block text-xs leading-5 text-muted-foreground">
                   The five largest receiving countries — costs, local rails and provider picks, corridor by corridor.

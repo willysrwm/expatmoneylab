@@ -12,6 +12,7 @@ import { FTC_DISCLOSURE, NO_ADVICE_NOTICE } from "@/lib/data/affiliates";
 import { SITE } from "@/lib/data/site";
 import { SiteHeader } from "@/components/site/header";
 import { Reveal } from "@/components/site/reveal";
+import { FlagText } from "@/components/site/country-flag";
 
 export const metadata: Metadata = {
   title: "The Expat Money Stack by Country (2026): Your Four-Layer Setup, Built Locally",
@@ -158,7 +159,7 @@ export default function MoneyStackHubPage() {
                         {stack.region}
                       </Badge>
                       <CardTitle className="text-base leading-snug group-hover:text-primary">
-                        The Expat Money Stack in {stack.country}
+                        <FlagText text={`The Expat Money Stack in ${stack.country}`} />
                       </CardTitle>
                     </CardHeader>
                     <CardContent className="pb-5">
@@ -193,7 +194,7 @@ export default function MoneyStackHubPage() {
           <div className="mt-10 rounded-xl border bg-muted/40 p-5">
             <p className="text-sm font-semibold">New countries are coming</p>
             <p className="mt-1 text-sm text-muted-foreground">
-              Canada, Australia and the UAE are next in the series. Subscribers vote on the order —
+              <FlagText text="Canada, Australia and the UAE are next in the series." /> Subscribers vote on the order —
               join the newsletter below to get the next stack the day it is published.
             </p>
           </div>

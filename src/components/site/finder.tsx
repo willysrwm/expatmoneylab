@@ -22,6 +22,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { AffiliateButton } from "./affiliate-button";
+import { FlagText } from "./country-flag";
 import { useSubscribe } from "./use-subscribe";
 import { articleBySlug, type Article } from "@/lib/data/articles";
 import { FTC_DISCLOSURE, NO_ADVICE_NOTICE } from "@/lib/data/affiliates";
@@ -374,7 +375,7 @@ export function FinderQuiz() {
               onClick={() => choose(q.key, opt.value)}
               className="w-full rounded-lg border border-border bg-background p-3 text-left transition-colors hover:border-primary/50 hover:bg-accent"
             >
-              <span className="block text-sm font-medium">{opt.label}</span>
+              <span className="block text-sm font-medium"><FlagText text={opt.label} /></span>
               {opt.hint ? (
                 <span className="mt-0.5 block text-xs text-muted-foreground">{opt.hint}</span>
               ) : null}
@@ -403,7 +404,7 @@ export function FinderQuiz() {
         <CardHeader className="pb-2">
           <CardTitle className="flex items-center gap-2 text-lg sm:text-xl">
             <CheckCircle2 className="size-5 text-primary" aria-hidden />
-            Your Money Stack for {DEST_LABEL[a.dest]}
+            <FlagText text={`Your Money Stack for ${DEST_LABEL[a.dest]}`} />
           </CardTitle>
           <CardDescription className="text-sm">
             Built for {PROFILE_LABEL[a.profile]} whose first priority is to {GOAL_LABEL[a.goal]}. Two
@@ -521,7 +522,7 @@ export function FinderQuiz() {
         className="block rounded-lg border border-primary/30 bg-primary/5 p-3 transition-colors hover:border-primary/60"
       >
         <span className="block text-sm font-medium text-primary">
-          Read the full Money Stack for {DEST_LABEL[a.dest]}
+          <FlagText text={`Read the full Money Stack for ${DEST_LABEL[a.dest]}`} />
         </span>
         <span className="mt-0.5 block text-xs text-muted-foreground">
           The four layers in detail — receiving account, daily-life account, insurance and sending

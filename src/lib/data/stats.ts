@@ -16,20 +16,21 @@ export const REMITTANCE_TREND_LMIC: TrendPoint[] = [
   { year: 2025, usd: 728.6 }, // IFAD, Sending Money Home 2026, citing World Bank
 ];
 
+/** ISO 3166-1 alpha-2 codes → SVG files in public/images/flags/ (flagcdn.com). */
 export type Recipient = { country: string; usd: number; flag: string };
 
 /** Top remittance recipients 2025, USD billions — World Bank estimates. */
 export const TOP_RECIPIENTS_2025: Recipient[] = [
-  { country: "India", usd: 150.7, flag: "🇮🇳" },
-  { country: "Mexico", usd: 65.1, flag: "🇲🇽" },
-  { country: "France", usd: 44.5, flag: "🇫🇷" },
-  { country: "Philippines", usd: 41.6, flag: "🇵🇭" },
-  { country: "Egypt", usd: 41.5, flag: "🇪🇬" },
-  { country: "Pakistan", usd: 40.5, flag: "🇵🇰" },
-  { country: "Bangladesh", usd: 33.9, flag: "🇧🇩" },
-  { country: "China", usd: 30.0, flag: "🇨🇳" },
-  { country: "Germany", usd: 23.9, flag: "🇩🇪" },
-  { country: "Nigeria", usd: 22.8, flag: "🇳🇬" },
+  { country: "India", usd: 150.7, flag: "in" },
+  { country: "Mexico", usd: 65.1, flag: "mx" },
+  { country: "France", usd: 44.5, flag: "fr" },
+  { country: "Philippines", usd: 41.6, flag: "ph" },
+  { country: "Egypt", usd: 41.5, flag: "eg" },
+  { country: "Pakistan", usd: 40.5, flag: "pk" },
+  { country: "Bangladesh", usd: 33.9, flag: "bd" },
+  { country: "China", usd: 30.0, flag: "cn" },
+  { country: "Germany", usd: 23.9, flag: "de" },
+  { country: "Nigeria", usd: 22.8, flag: "ng" },
 ];
 
 export type CostChannel = { channel: string; pct: number; note?: string };

@@ -14,6 +14,7 @@ import { GuideCalculator } from "@/components/site/guide-calculator";
 import { NewsletterSection } from "@/components/site/newsletter";
 import { SiteFooter } from "@/components/site/site-footer";
 import { articleBySlug } from "@/lib/data/articles";
+import { FlagText } from "@/components/site/country-flag";
 import { moneyStackBySlug, MONEY_STACKS } from "@/lib/data/money-stacks";
 import { FTC_DISCLOSURE, NO_ADVICE_NOTICE } from "@/lib/data/affiliates";
 import { SITE } from "@/lib/data/site";
@@ -132,7 +133,7 @@ export default async function MoneyStackPage({ params }: { params: Promise<Param
             Money Stack · {stack.region} · Updated {stack.updated}
           </Badge>
           <h1 className="text-2xl font-extrabold leading-tight tracking-tight sm:text-3xl">
-            The Expat Money Stack in {stack.country}
+            <FlagText text={`The Expat Money Stack in ${stack.country}`} />
           </h1>
           <p className="mt-2 text-xs text-muted-foreground">
             By {SITE.author} · Updated {stack.updated} · Transfer figures from our own conservative fee model
@@ -169,7 +170,7 @@ export default async function MoneyStackPage({ params }: { params: Promise<Param
               that receives payments like a local, the local account for daily life, insurance that fits
               your visa or status, and the cheapest rail for sending money home. Get the layers in this
               order and each one makes the next easier — skip a layer and you pay for it in fees, fines
-              or paperwork. This page is the country-specific version for {stack.country}: same four
+              or paperwork. This page is the country-specific version for <FlagText text={stack.country} />: same four
               layers, local realities, local corridors.
             </p>
           </section>
@@ -193,7 +194,7 @@ export default async function MoneyStackPage({ params }: { params: Promise<Param
           {/* Build-time cost table — numbers come from src/lib/fees.ts, same as the calculator */}
           <section className="mt-10">
             <h2 className="text-xl font-bold tracking-tight sm:text-2xl">
-              What it costs to send money home from {stack.country}
+              What it costs to send money home from <FlagText text={stack.country} />
             </h2>
             <p className="mt-3 text-[15px] leading-7 text-foreground/90">
               Estimated all-in cost of a {formatMoney(stack.demoAmount, demoCurrency)} transfer, computed
@@ -249,7 +250,7 @@ export default async function MoneyStackPage({ params }: { params: Promise<Param
           {/* Mistakes */}
           <section className="mt-10">
             <h2 className="text-xl font-bold tracking-tight sm:text-2xl">
-              Five mistakes that cost new arrivals in {stack.country} the most
+              Five mistakes that cost new arrivals in <FlagText text={stack.country} /> the most
             </h2>
             <ul className="mt-4 space-y-2">
               {stack.mistakes.map((item, i) => (

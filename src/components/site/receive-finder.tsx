@@ -15,8 +15,21 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { AffiliateButton } from "./affiliate-button";
+import { CountryFlag } from "./country-flag";
 
 type PurposeId = "employer" | "client" | "family" | "savings";
+
+/** receive-finder country id → flag code (public/images/flags/*.svg). */
+const FLAG_BY_ID: Record<string, string> = {
+  us: "us",
+  uk: "gb",
+  euro: "eu",
+  india: "in",
+  mexico: "mx",
+  philippines: "ph",
+  egypt: "eg",
+  pakistan: "pk",
+};
 
 const PURPOSES: { id: PurposeId; label: string }[] = [
   { id: "employer", label: "A salaried employer abroad" },
@@ -206,7 +219,10 @@ export function ReceiveFinder({ defaultCountry }: ReceiveFinderProps) {
               <SelectContent>
                 {COUNTRIES.map((c) => (
                   <SelectItem key={c.id} value={c.id}>
-                    {c.label}
+                    <span className="flex items-center">
+                      <CountryFlag code={FLAG_BY_ID[c.id] ?? "us"} />
+                      {c.label}
+                    </span>
                   </SelectItem>
                 ))}
               </SelectContent>

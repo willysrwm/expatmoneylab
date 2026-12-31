@@ -3,6 +3,7 @@
 // fill="currentColor" and inherits Tailwind text-* color classes). Data comes from
 // src/lib/data/stats.ts, every figure carries its source on the page.
 import { COST_BY_CHANNEL_Q3_2025, REMITTANCE_TREND_LMIC, SDG_COST_TARGET, TOP_RECIPIENTS_2025 } from "@/lib/data/stats";
+import { CountryFlag } from "./country-flag";
 
 const fmt = (n: number) => (Number.isInteger(n) ? `${n}` : n.toFixed(1));
 
@@ -90,10 +91,9 @@ export function RecipientsChart() {
             <text x={cx} y={y(r.usd) - 7} textAnchor="middle" fontSize="11.5" fontWeight="700" fill="currentColor" className="text-foreground">
               {fmt(r.usd)}
             </text>
-            <text x={cx} y={H - B + 16} textAnchor="middle" fontSize="12" fill="currentColor" className="text-foreground">
-              {r.flag}
-            </text>
-            <text x={cx} y={H - B + 32} textAnchor="middle" fontSize="10" fill="currentColor" className="text-muted-foreground" transform={`rotate(-28 ${cx} ${H - B + 32})`}>
+            {/* Flag image inside the SVG — emoji flags render as letter pairs on Windows. */}
+            <image href={`/images/flags/${r.flag}.svg`} x={cx - 10.5} y={H - B + 7} width="21" height="14" />
+            <text x={cx} y={H - B + 36} textAnchor="middle" fontSize="10" fill="currentColor" className="text-muted-foreground" transform={`rotate(-28 ${cx} ${H - B + 36})`}>
               {r.country}
             </text>
           </g>
@@ -157,6 +157,7 @@ export function RecipientsDonut() {
           <li key={s.country} className="flex items-center justify-between gap-2 border-b border-border/50 py-1">
             <span className="flex min-w-0 items-center gap-2">
               <span aria-hidden className="size-2.5 shrink-0 rounded-full" style={{ backgroundColor: s.color }} />
+              <CountryFlag code={s.flag} />
               <span className="truncate">{s.country}</span>
             </span>
             <span className="shrink-0 tabular-nums text-muted-foreground">

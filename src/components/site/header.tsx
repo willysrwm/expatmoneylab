@@ -14,6 +14,7 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetTrigger, SheetTitle } from "@/components/ui/sheet";
 import { useTheme } from "next-themes";
 import { NAV_MENUS, SITE, type NavChild } from "@/lib/data/site";
+import { CountryFlag } from "./country-flag";
 
 type Props = {
   onNavigate?: (sectionId: string) => void;
@@ -71,6 +72,14 @@ export function SiteHeader({ onNavigate, activeSection }: Props) {
     (NAV_MENUS.find((m) => m.id === menuId)?.children.some((c) => c.sectionId === activeSection) ??
       false);
 
+  /** Country menu children carry a flag; homepage sections keep the simple dot. */
+  const childDot = (child: NavChild) =>
+    child.flag ? (
+      <CountryFlag code={child.flag} size={14} />
+    ) : (
+      <span className="size-1.5 shrink-0 rounded-full bg-primary/60" aria-hidden />
+    );
+
   const renderChild = (menuId: string, child: NavChild) => {
     const base =
       "flex w-full items-center rounded-md px-3 py-2 text-left text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground";
@@ -82,7 +91,7 @@ export function SiteHeader({ onNavigate, activeSection }: Props) {
           onClick={() => go(child.sectionId as string)}
           className={base}
         >
-          <span className="size-1.5 shrink-0 rounded-full bg-primary/60" aria-hidden />
+          {childDot(child)}
           {child.label}
         </button>
       );
@@ -306,7 +315,7 @@ export function SiteHeader({ onNavigate, activeSection }: Props) {
                               className="drawer-item flex w-full items-center gap-3 rounded-md px-3 py-2 text-left text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
                               style={{ animationDelay: delay }}
                             >
-                              <span className="size-1.5 shrink-0 rounded-full bg-primary/60" aria-hidden />
+                              {childDot(child)}
                               {child.label}
                             </button>
                           );
@@ -319,7 +328,7 @@ export function SiteHeader({ onNavigate, activeSection }: Props) {
                             className="drawer-item flex w-full items-center gap-3 rounded-md px-3 py-2 text-left text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
                             style={{ animationDelay: delay }}
                           >
-                            <span className="size-1.5 shrink-0 rounded-full bg-primary/60" aria-hidden />
+                            {childDot(child)}
                             {child.label}
                           </Link>
                         );

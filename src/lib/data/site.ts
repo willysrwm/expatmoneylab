@@ -18,6 +18,8 @@ export type NavChild = {
   label: string;
   href?: string;
   sectionId?: string;
+  /** ISO code → public/images/flags/<code>.svg, rendered before the label. */
+  flag?: string;
 };
 
 /** One top-level menu with its dropdown children. */
@@ -72,13 +74,13 @@ export const NAV_MENUS: NavMenu[] = [
     label: "Money Stacks",
     children: [
       { label: "Overview — all countries", href: "/money-stack" },
-      { label: "United States", href: "/money-stack/usa" },
-      { label: "United Kingdom", href: "/money-stack/uk" },
-      { label: "Germany", href: "/money-stack/germany" },
-      { label: "France", href: "/money-stack/france" },
-      { label: "Netherlands", href: "/money-stack/netherlands" },
-      { label: "Spain", href: "/money-stack/spain" },
-      { label: "Ireland", href: "/money-stack/ireland" },
+      { label: "United States", href: "/money-stack/usa", flag: "us" },
+      { label: "United Kingdom", href: "/money-stack/uk", flag: "gb" },
+      { label: "Germany", href: "/money-stack/germany", flag: "de" },
+      { label: "France", href: "/money-stack/france", flag: "fr" },
+      { label: "Netherlands", href: "/money-stack/netherlands", flag: "nl" },
+      { label: "Spain", href: "/money-stack/spain", flag: "es" },
+      { label: "Ireland", href: "/money-stack/ireland", flag: "ie" },
     ],
   },
   {

@@ -6,6 +6,7 @@ import { MapPin, Clock3 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { MONEY_STACKS } from "@/lib/data/money-stacks";
+import { FlagText } from "./country-flag";
 import { Reveal } from "./reveal";
 
 export function MoneyStacksSection() {
@@ -48,7 +49,7 @@ export function MoneyStacksSection() {
                     {stack.region}
                   </Badge>
                   <CardTitle className="text-base leading-snug group-hover:text-primary">
-                    The Expat Money Stack in {stack.countryShort}
+                    <FlagText text={`The Expat Money Stack in ${stack.countryShort}`} />
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="pb-5">
@@ -65,7 +66,7 @@ export function MoneyStacksSection() {
         </div>
 
         <p className="mt-6 text-center text-sm text-muted-foreground">
-          Canada, Australia and the UAE are next in the series.{" "}
+          <FlagText text="Canada, Australia and the UAE are next in the series." />{" "}
           <Link
             href="/money-stack"
             className="font-medium text-primary underline underline-offset-4 hover:text-primary/80"
