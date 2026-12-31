@@ -129,7 +129,7 @@ export default async function MoneyStackPage({ params }: { params: Promise<Param
             </Link>
           </Button>
 
-          <Badge variant="secondary" className="mb-3">
+          <Badge variant="secondary" className="mb-3 max-w-full whitespace-normal">
             Money Stack · {stack.region} · Updated {stack.updated}
           </Badge>
           <h1 className="text-2xl font-extrabold leading-tight tracking-tight sm:text-3xl">
@@ -184,7 +184,7 @@ export default async function MoneyStackPage({ params }: { params: Promise<Param
                 {layer.bullets.map((item, i) => (
                   <li key={i} className="flex gap-3 text-[17px] leading-[1.85] text-foreground/90">
                     <span className="mt-[11px] size-2 shrink-0 rounded-full bg-primary" aria-hidden />
-                    <span>{item}</span>
+                    <span className="min-w-0 break-words">{item}</span>
                   </li>
                 ))}
               </ul>

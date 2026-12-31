@@ -37,7 +37,7 @@ export function Block({ block }: { block: ArticleBlock }) {
           {block.items.map((item, i) => (
             <li key={i} className="flex gap-3 text-[17px] leading-[1.85] text-foreground/90">
               <span className="mt-[11px] size-2 shrink-0 rounded-full bg-primary" aria-hidden />
-              <span><FlagText text={item} /></span>
+              <span className="min-w-0 break-words"><FlagText text={item} /></span>
             </li>
           ))}
         </ul>

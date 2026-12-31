@@ -97,7 +97,7 @@ export default function MoneyStackHubPage() {
       <main className="flex-1">
         <article className="mx-auto max-w-3xl px-4 pb-16 pt-8 sm:px-6">
           <Reveal>
-          <Badge variant="secondary" className="mb-3">
+          <Badge variant="secondary" className="mb-3 max-w-full whitespace-normal">
             Money Stacks · 7 countries · Updated December 2026
           </Badge>
           <h1 className="text-2xl font-extrabold leading-tight tracking-tight sm:text-3xl">

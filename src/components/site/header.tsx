@@ -167,7 +167,7 @@ export function SiteHeader({ onNavigate, activeSection }: Props) {
         >
           <button
             onClick={() => (homeMode ? go("home") : undefined)}
-            className="group flex min-w-0 items-center gap-2.5 font-bold tracking-tight"
+            className="group -my-1.5 flex min-w-0 items-center gap-2.5 py-1.5 font-bold tracking-tight"
             aria-label={`${SITE.name} — go to top`}
           >
             <span className="grid size-8 shrink-0 place-items-center rounded-xl bg-primary/10 ring-1 ring-primary/25 transition-transform duration-300 group-hover:scale-105 group-hover:-rotate-3 sm:size-10">

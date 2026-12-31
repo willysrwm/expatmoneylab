@@ -70,7 +70,7 @@ export function NewsletterSection() {
                   placeholder="you@example.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="h-11 flex-1"
+                  className="h-11 sm:flex-1"
                 />
                 {/* Honeypot: invisible to humans, bots tend to fill every input. */}
                 <div aria-hidden="true" className="hidden">

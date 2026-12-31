@@ -686,7 +686,7 @@ export function SolutionFinder() {
               onKeyDown={(e) => { if (e.key === "Enter") submitQuestion(); }}
               placeholder="e.g. what is a routing number? or: my card got declined abroad"
               aria-label="Your question"
-              className="h-11 flex-1"
+              className="h-11 sm:flex-1"
             />
             <button
               type="button"

@@ -102,7 +102,7 @@ export default function StatsPage() {
       <main className="flex-1">
         <article className="mx-auto max-w-3xl px-4 pb-16 pt-8 sm:px-6">
           <Reveal>
-            <Badge variant="secondary" className="mb-3">
+            <Badge variant="secondary" className="mb-3 max-w-full whitespace-normal">
               Data &amp; Stats · Updated December 2026 · Sources: World Bank, IFAD, IOM
             </Badge>
             <h1 className="text-2xl font-extrabold leading-tight tracking-tight sm:text-3xl">

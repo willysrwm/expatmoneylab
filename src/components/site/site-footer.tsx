@@ -55,7 +55,7 @@ function FooterLink({
   onNavigate?: (id: string) => void;
 }) {
   const cls =
-    "text-sm text-[#C9E5D6] underline-offset-4 transition-colors hover:text-white hover:underline";
+    "inline-block -my-2 py-2 text-sm text-[#C9E5D6] underline-offset-4 transition-colors hover:text-white hover:underline";
   if (onNavigate && link.sectionId) {
     const sectionId: string = link.sectionId;
     return (

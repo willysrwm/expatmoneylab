@@ -133,7 +133,7 @@ export function HeroCarousel({ onNavigate }: { onNavigate?: (id: string) => void
     <button
       type="button"
       onClick={() => onNavigate(slide.targetId as string)}
-      className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-2 text-xs font-semibold text-white backdrop-blur transition-colors hover:bg-white hover:text-[#062B1D] sm:px-3.5 sm:py-1.5 sm:text-sm"
+      className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-white/15 px-3 py-2 text-xs font-semibold text-white backdrop-blur transition-colors hover:bg-white hover:text-[#062B1D] sm:px-3.5 sm:py-1.5 sm:text-sm"
     >
       {slide.cta}
       <ArrowRight className="size-3.5 sm:size-4" aria-hidden />
@@ -141,7 +141,7 @@ export function HeroCarousel({ onNavigate }: { onNavigate?: (id: string) => void
   ) : (
     <Link
       href={slide.href}
-      className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-2 text-xs font-semibold text-white backdrop-blur transition-colors hover:bg-white hover:text-[#062B1D] sm:px-3.5 sm:py-1.5 sm:text-sm"
+      className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-white/15 px-3 py-2 text-xs font-semibold text-white backdrop-blur transition-colors hover:bg-white hover:text-[#062B1D] sm:px-3.5 sm:py-1.5 sm:text-sm"
     >
       {slide.cta}
       <ArrowRight className="size-3.5 sm:size-4" aria-hidden />
@@ -200,9 +200,9 @@ export function HeroCarousel({ onNavigate }: { onNavigate?: (id: string) => void
         </div>
 
         {/* Clickable dots — bottom center (GeniVexa-style). Each dot sits inside
-            a 24px tap target (Apple HIG minimum) while the visible dot stays
-            8–10px, so thumbs never miss on phones. */}
-        <div className="absolute inset-x-0 bottom-2 z-10 flex items-center justify-center gap-1 sm:bottom-4 sm:gap-2">
+            a 40px tap target (comfortable thumb zone) while the visible dot
+            stays 8–10px, so thumbs never miss on phones. */}
+        <div className="absolute inset-x-0 bottom-2 z-10 flex items-center justify-center gap-0.5 sm:bottom-4 sm:gap-1">
           {SLIDES.map((s, i) => (
             <button
               key={s.src}
@@ -210,7 +210,7 @@ export function HeroCarousel({ onNavigate }: { onNavigate?: (id: string) => void
               onClick={() => goTo(i)}
               aria-label={`Show slide ${i + 1}: ${s.kicker}`}
               aria-current={i === index ? "true" : undefined}
-              className="flex size-6 items-center justify-center rounded-full"
+              className="flex size-10 items-center justify-center rounded-full"
             >
               <span
                 className={`rounded-full transition-all duration-200 ${
@@ -228,7 +228,7 @@ export function HeroCarousel({ onNavigate }: { onNavigate?: (id: string) => void
           type="button"
           onClick={() => setUserPaused((p) => !p)}
           aria-pressed={userPaused}
-          className="absolute bottom-3 right-3 z-10 inline-flex items-center gap-1.5 rounded-full bg-black/45 px-3 py-1.5 text-[11px] font-semibold text-white/90 backdrop-blur transition-colors hover:bg-black/65 hover:text-white sm:bottom-4 sm:right-4 sm:text-xs"
+          className="absolute bottom-3 right-3 z-10 inline-flex min-h-10 items-center gap-1.5 rounded-full bg-black/45 px-3 py-1.5 text-[11px] font-semibold text-white/90 backdrop-blur transition-colors hover:bg-black/65 hover:text-white sm:bottom-4 sm:right-4 sm:text-xs"
         >
           {userPaused ? (
             <Play className="size-3.5" aria-hidden />
