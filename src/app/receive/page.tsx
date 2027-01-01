@@ -203,12 +203,12 @@ export default function ReceivePage() {
         <section className="px-4 pb-10">
           <Reveal>
             <div className="mx-auto max-w-3xl">
-              <h2 className="text-lg font-bold tracking-tight">
+              <h2 className="text-2xl font-extrabold tracking-tight">
                 Quick reference: the eight most common destinations
               </h2>
-              <div className="mt-3 overflow-x-auto rounded-xl border">
-                <table className="w-full min-w-[640px] text-left text-sm">
-                  <thead className="bg-muted/60 text-xs uppercase tracking-wide text-muted-foreground">
+              <div className="mt-4 overflow-x-auto rounded-xl border">
+                <table className="w-full min-w-[640px] text-left text-base">
+                  <thead className="bg-muted/60 text-sm uppercase tracking-wide text-muted-foreground">
                     <tr>
                       <th className="px-4 py-3 font-semibold">Country</th>
                       <th className="px-4 py-3 font-semibold">Details to give</th>
@@ -219,8 +219,8 @@ export default function ReceivePage() {
                     {QUICK_TABLE.map((row) => (
                       <tr key={row.country} className="border-t align-top">
                         <td className="px-4 py-3 font-semibold text-foreground"><FlagText text={row.country} /></td>
-                        <td className="px-4 py-3 leading-6 text-muted-foreground">{row.format}</td>
-                        <td className="px-4 py-3 leading-6 text-muted-foreground">{row.check}</td>
+                        <td className="px-4 py-3.5 leading-7 text-muted-foreground">{row.format}</td>
+                        <td className="px-4 py-3.5 leading-7 text-muted-foreground">{row.check}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -236,15 +236,15 @@ export default function ReceivePage() {
 
         <section className="px-4 pb-10">
           <Reveal>
-            <div className="mx-auto max-w-3xl rounded-xl border bg-card p-6">
-              <h2 className="text-lg font-bold tracking-tight">Receiving details FAQ</h2>
-              <Accordion type="single" collapsible className="mt-2">
+            <div className="mx-auto max-w-3xl rounded-2xl border bg-card p-6 sm:p-7">
+              <h2 className="text-2xl font-extrabold tracking-tight">Receiving details FAQ</h2>
+              <Accordion type="single" collapsible className="mt-3">
                 {faqItems.map((item, i) => (
                   <AccordionItem key={i} value={`rfaq-${i}`}>
-                    <AccordionTrigger className="text-left text-[16px] font-medium">
+                    <AccordionTrigger className="text-left text-[17px] font-medium sm:text-lg">
                       {item.q}
                     </AccordionTrigger>
-                    <AccordionContent className="text-[17px] leading-[1.85] text-foreground/90">
+                    <AccordionContent className="text-lg leading-[1.9] text-foreground/90">
                       {item.a}
                     </AccordionContent>
                   </AccordionItem>
@@ -259,21 +259,21 @@ export default function ReceivePage() {
             <div className="mx-auto grid max-w-3xl gap-3 sm:grid-cols-2">
               <Link
                 href="/guides/send-money-to-india"
-                className="rounded-xl border p-4 transition-colors hover:border-primary/50"
+                className="rounded-2xl border p-5 transition-colors hover:border-primary/50"
               >
-                <span className="block text-sm font-semibold">
+                <span className="block text-base font-semibold">
                   <FlagText text="Corridor guides: India, Mexico, Philippines, Egypt, Pakistan & more" />
                 </span>
-                <span className="mt-1 block text-xs leading-5 text-muted-foreground">
+                <span className="mt-1.5 block text-sm leading-6 text-muted-foreground">
                   The five largest receiving countries — costs, local rails and provider picks, corridor by corridor.
                 </span>
               </Link>
               <Link
                 href="/guides/best-money-transfer-services-expats"
-                className="rounded-xl border p-4 transition-colors hover:border-primary/50"
+                className="rounded-2xl border p-5 transition-colors hover:border-primary/50"
               >
-                <span className="block text-sm font-semibold">Best ways to send money abroad (2027)</span>
-                <span className="mt-1 block text-xs leading-5 text-muted-foreground">
+                <span className="block text-base font-semibold">Best ways to send money abroad (2027)</span>
+                <span className="mt-1.5 block text-sm leading-6 text-muted-foreground">
                   The six options compared — real costs, speed and which door fits which transfer.
                 </span>
               </Link>

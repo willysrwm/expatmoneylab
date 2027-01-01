@@ -105,10 +105,10 @@ export default function StatsPage() {
             <Badge variant="secondary" className="mb-3 max-w-full whitespace-normal">
               Data &amp; Stats · Updated January 2027 · Sources: World Bank, IFAD, IOM
             </Badge>
-            <h1 className="text-2xl font-extrabold leading-tight tracking-tight sm:text-3xl">
+            <h1 className="text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl lg:text-[2.6rem]">
               Global Money Transfer Statistics (2027)
             </h1>
-            <p className="mt-2 text-xs text-muted-foreground">
+            <p className="mt-3 text-sm text-muted-foreground">
               By {SITE.author} · Every figure on this page names its source — World Bank–KNOMAD briefs, World Bank
               Remittance Prices Worldwide, IFAD and IOM reports.
             </p>
@@ -120,7 +120,7 @@ export default function StatsPage() {
             </AlertDescription>
           </Alert>
 
-          <p className="mt-8 text-[17px] font-medium leading-[1.8] text-foreground">
+          <p className="mt-9 text-lg font-medium leading-[1.9] text-foreground">
             Money sent home by migrants is one of the largest financial flows on Earth — and one of the least
             understood. On this page we put the verified numbers in one place: how much flows, where it goes,
             and what it costs to send. If you have ever wondered whether you are paying too much to send money
@@ -150,8 +150,8 @@ export default function StatsPage() {
               {CALLOUTS.map((c) => (
                 <Card key={c.value} className="card-lift border-primary/20">
                   <CardContent className="p-4 pb-4">
-                    <p className="text-2xl font-extrabold tracking-tight text-primary">{c.value}</p>
-                    <p className="mt-1 text-sm leading-6 text-foreground/90">{c.label}</p>
+                    <p className="text-3xl font-extrabold tracking-tight text-primary">{c.value}</p>
+                    <p className="mt-1 text-base leading-7 text-foreground/90">{c.label}</p>
                     <p className="mt-1.5 text-[11px] text-muted-foreground">Source: {c.source}</p>
                   </CardContent>
                 </Card>
@@ -161,10 +161,10 @@ export default function StatsPage() {
 
           {/* Chart 1 — trend */}
           <section id="trend" className="mt-12 scroll-mt-24">
-            <h2 className="text-xl font-bold tracking-tight sm:text-2xl">
+            <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">
               1 · Money flowing home keeps setting records
             </h2>
-            <p className="mt-3 text-[17px] leading-[1.85] text-foreground/90">
+            <p className="mt-3 text-lg leading-[1.9] text-foreground/90">
               Remittances into low- and middle-income countries have grown every year since 2020 — from $551
               billion in 2019 to a record $728.6 billion in 2025, up {growth}% in six years. Unlike foreign
               investment or aid, which swing with politics and markets, migrant money moves steadily: through
@@ -178,8 +178,8 @@ export default function StatsPage() {
 
           {/* Chart 2 — top recipients */}
           <section id="recipients" className="mt-12 scroll-mt-24">
-            <h2 className="text-xl font-bold tracking-tight sm:text-2xl">2 · Where the money goes</h2>
-            <p className="mt-3 text-[17px] leading-[1.85] text-foreground/90">
+            <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">2 · Where the money goes</h2>
+            <p className="mt-3 text-lg leading-[1.9] text-foreground/90">
               India is the world&apos;s remittance superpower: $150.7 billion in 2025 — more than twice Mexico,
               the number two. Europe is more present on this list than most people expect: France ($44.5B) and
               Germany ($23.9B) rank high largely because of intra-European transfers between workers and
@@ -194,8 +194,8 @@ export default function StatsPage() {
 
           {/* Chart 3 — donut */}
           <section className="mt-12">
-            <h2 className="text-xl font-bold tracking-tight sm:text-2xl">3 · How the top-10 money is split</h2>
-            <p className="mt-3 text-[17px] leading-[1.85] text-foreground/90">
+            <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">3 · How the top-10 money is split</h2>
+            <p className="mt-3 text-lg leading-[1.9] text-foreground/90">
               Of the $494 billion received by the ten largest recipients in 2025, India alone takes about 30%.
               If your family is in India, Mexico, the Philippines or Nigeria, the transfer market around you is
               huge and competitive — which is exactly why comparing providers pays off.
@@ -208,8 +208,8 @@ export default function StatsPage() {
 
           {/* Chart 4 — cost by channel */}
           <section id="costs" className="mt-12 scroll-mt-24">
-            <h2 className="text-xl font-bold tracking-tight sm:text-2xl">4 · What a $200 transfer really costs</h2>
-            <p className="mt-3 text-[17px] leading-[1.85] text-foreground/90">
+            <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">4 · What a $200 transfer really costs</h2>
+            <p className="mt-3 text-lg leading-[1.9] text-foreground/90">
               This is the chart the money-transfer industry would rather you did not study. The global average
               cost of sending $200 is 6.36% — more than double the UN target of 3% by 2030 (SDG 10.c). At a
               traditional bank you lose nearly 15 cents of every dollar; with a digital provider, about 4.6
@@ -221,23 +221,23 @@ export default function StatsPage() {
               <CostChannelChart />
             </div>
             <p className="mt-2 text-xs text-muted-foreground">{STATS_SOURCES.costs}</p>
-            <ul className="mt-4 space-y-2 text-[17px] leading-[1.85] text-foreground/90">
+            <ul className="mt-4 space-y-2 text-lg leading-[1.9] text-foreground/90">
               <li className="flex gap-2">
-                <span className="mt-2.5 size-1.5 shrink-0 rounded-full bg-primary" aria-hidden />
+                <span className="mt-3 size-2 shrink-0 rounded-full bg-primary" aria-hidden />
                 <span>
                   Sub-Saharan Africa is the most expensive region to send money to: 8.46% average (Q3 2025) —
                   and sending money <em>from</em> South Africa costs 15.65%, the highest of any market tracked.
                 </span>
               </li>
               <li className="flex gap-2">
-                <span className="mt-2.5 size-1.5 shrink-0 rounded-full bg-primary" aria-hidden />
+                <span className="mt-3 size-2 shrink-0 rounded-full bg-primary" aria-hidden />
                 <span>
                   Transfers within the same bank (or its partners) average 13.91% — the &ldquo;safe &amp;
                   familiar&rdquo; option is often the costliest.
                 </span>
               </li>
               <li className="flex gap-2">
-                <span className="mt-2.5 size-1.5 shrink-0 rounded-full bg-primary" aria-hidden />
+                <span className="mt-3 size-2 shrink-0 rounded-full bg-primary" aria-hidden />
                 <span>
                   Receiving G20 markets average 5.68% — cheaper than the global average, still far above the
                   3% goal.
@@ -248,17 +248,17 @@ export default function StatsPage() {
 
           {/* What this means for you */}
           <section className="mt-12">
-            <h2 className="text-xl font-bold tracking-tight sm:text-2xl">Turn the data into your own savings</h2>
-            <p className="mt-3 text-[17px] leading-[1.85] text-foreground/90">
+            <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">Turn the data into your own savings</h2>
+            <p className="mt-3 text-lg leading-[1.9] text-foreground/90">
               Global averages are one thing — your corridor is what matters. Our tools apply the same
               conservative model to the routes our readers actually use:
             </p>
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
               <Link href="/#calculator" className="group">
                 <Card className="card-lift h-full">
-                  <CardContent className="p-4 pb-4">
-                    <p className="font-semibold group-hover:text-primary">Fee Calculator</p>
-                    <p className="mt-1 text-sm text-muted-foreground">
+                  <CardContent className="p-5 pb-5">
+                    <p className="text-base font-semibold group-hover:text-primary">Fee Calculator</p>
+                    <p className="mt-1.5 text-[15px] leading-7 text-muted-foreground">
                       Compare the estimated bank cost against a mid-market provider on your corridor, in your
                       currency.
                     </p>
@@ -267,9 +267,9 @@ export default function StatsPage() {
               </Link>
               <Link href="/guides/send-money-home-low-fees-any-country" className="group">
                 <Card className="card-lift h-full">
-                  <CardContent className="p-4 pb-4">
-                    <p className="font-semibold group-hover:text-primary">Guide: send money home for less</p>
-                    <p className="mt-1 text-sm text-muted-foreground">
+                  <CardContent className="p-5 pb-5">
+                    <p className="text-base font-semibold group-hover:text-primary">Guide: send money home for less</p>
+                    <p className="mt-1.5 text-[15px] leading-7 text-muted-foreground">
                       The four-step routine that keeps the margin in your pocket, whatever country you send to.
                     </p>
                   </CardContent>
@@ -277,9 +277,9 @@ export default function StatsPage() {
               </Link>
               <Link href="/money-stack" className="group">
                 <Card className="card-lift h-full">
-                  <CardContent className="p-4 pb-4">
-                    <p className="font-semibold group-hover:text-primary">Money Stacks by country</p>
-                    <p className="mt-1 text-sm text-muted-foreground">
+                  <CardContent className="p-5 pb-5">
+                    <p className="text-base font-semibold group-hover:text-primary">Money Stacks by country</p>
+                    <p className="mt-1.5 text-[15px] leading-7 text-muted-foreground">
                       Country pages with local corridors, costs and the four-layer money setup for newcomers.
                     </p>
                   </CardContent>
@@ -287,9 +287,9 @@ export default function StatsPage() {
               </Link>
               <Link href="/finder" className="group">
                 <Card className="card-lift h-full">
-                  <CardContent className="p-4 pb-4">
-                    <p className="font-semibold group-hover:text-primary">Money Finder</p>
-                    <p className="mt-1 text-sm text-muted-foreground">
+                  <CardContent className="p-5 pb-5">
+                    <p className="text-base font-semibold group-hover:text-primary">Money Finder</p>
+                    <p className="mt-1.5 text-[15px] leading-7 text-muted-foreground">
                       Four questions, a personalized starting order — matched to the guides that fit your case.
                     </p>
                   </CardContent>
@@ -300,12 +300,12 @@ export default function StatsPage() {
 
           {/* FAQ */}
           <section className="mt-12">
-            <h2 className="text-xl font-bold tracking-tight sm:text-2xl">Frequently asked questions</h2>
-            <Accordion type="single" collapsible className="mt-2">
+            <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">Frequently asked questions</h2>
+            <Accordion type="single" collapsible className="mt-3">
               {FAQS.map((item, i) => (
                 <AccordionItem key={i} value={`faq-${i}`}>
-                  <AccordionTrigger className="text-left text-[16px] font-medium">{item.q}</AccordionTrigger>
-                  <AccordionContent className="text-[17px] leading-[1.85] text-foreground/90">{item.a}</AccordionContent>
+                  <AccordionTrigger className="text-left text-[17px] font-medium sm:text-lg">{item.q}</AccordionTrigger>
+                  <AccordionContent className="text-lg leading-[1.9] text-foreground/90">{item.a}</AccordionContent>
                 </AccordionItem>
               ))}
             </Accordion>
@@ -313,7 +313,7 @@ export default function StatsPage() {
 
           {/* Sources */}
           <section className="mt-12">
-            <h2 className="text-xl font-bold tracking-tight sm:text-2xl">Sources &amp; methodology notes</h2>
+            <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">Sources &amp; methodology notes</h2>
             <ul className="mt-4 space-y-3 text-sm leading-6 text-muted-foreground">
               <li>
                 <span className="font-semibold text-foreground">Volumes ({REMITTANCE_TREND_LMIC[0].year}–{REMITTANCE_TREND_LMIC[REMITTANCE_TREND_LMIC.length - 1].year}):</span>{" "}
@@ -338,9 +338,9 @@ export default function StatsPage() {
             </p>
           </section>
 
-          <div className="mt-10 rounded-xl border bg-muted/40 p-5">
-            <p className="text-sm font-semibold">Want the next data drop?</p>
-            <p className="mt-1 text-sm text-muted-foreground">
+          <div className="mt-14 rounded-2xl border bg-muted/40 p-7">
+            <p className="text-lg font-bold">Want the next data drop?</p>
+            <p className="mt-2 text-base leading-7 text-muted-foreground">
               Subscribers get one short email per month: updated figures, fee changes on major corridors and the
               new guides worth reading.
             </p>

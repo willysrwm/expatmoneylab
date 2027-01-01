@@ -119,13 +119,13 @@ export default function FinderPage() {
         </section>
         <section className="px-4 pb-12">
           <div className="mx-auto max-w-2xl space-y-4">
-            <h2 className="text-lg font-bold tracking-tight">How these recommendations work</h2>
+            <h2 className="text-2xl font-extrabold tracking-tight">How these recommendations work</h2>
             {HOW_IT_WORKS.map((item, i) => (
-              <div key={item.title} className="rounded-lg border border-border p-4">
-                <p className="text-sm font-semibold">
+              <div key={item.title} className="rounded-xl border border-border p-5">
+                <p className="text-base font-semibold">
                   {i + 1}. {item.title}
                 </p>
-                <p className="mt-1 text-sm leading-6 text-muted-foreground">{item.text}</p>
+                <p className="mt-1.5 text-[15px] leading-7 text-muted-foreground">{item.text}</p>
               </div>
             ))}
           </div>

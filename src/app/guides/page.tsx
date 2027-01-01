@@ -70,12 +70,12 @@ export default function GuidesHubPage() {
       <SiteHeader />
 
       <main className="flex-1">
-        <section className="px-4 pb-2 pt-10">
+        <section className="px-4 pb-4 pt-10">
           <Reveal><div className="mx-auto max-w-3xl">
-            <h1 className="text-2xl font-extrabold leading-tight tracking-tight sm:text-3xl">
+            <h1 className="text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl lg:text-[2.6rem]">
               Every guide, on one page
             </h1>
-            <p className="mt-3 text-sm leading-7 text-muted-foreground">
+            <p className="mt-4 text-base leading-8 text-muted-foreground">
               This is the complete guide library of {SITE.name}. Each guide answers one specific
               question that comes up when you start your money life abroad — opening a US or UK
               bank account without credit history, sending money home without hidden fees, choosing
@@ -83,7 +83,7 @@ export default function GuidesHubPage() {
               dollars. Every page is tested against official provider documentation and updated as
               rules change.
             </p>
-            <p className="mt-4 text-sm text-muted-foreground">
+            <p className="mt-4 text-base text-muted-foreground">
               New here?{" "}
               <Link
                 href="/finder"
@@ -94,6 +94,23 @@ export default function GuidesHubPage() {
               and get a personalized money stack before you dive into the guides.
             </p>
           </div></Reveal>
+        </section>
+        <section className="px-4 pb-2">
+          <Reveal>
+            <figure className="mx-auto max-w-3xl">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/pages/guides-hero.png"
+                alt="A bright desk with an open laptop, a neat stack of guide notebooks, a passport and a cup of coffee"
+                className="w-full rounded-2xl border shadow-md"
+                loading="lazy"
+              />
+              <figcaption className="mt-2 text-xs leading-5 text-muted-foreground">
+                23 guides, one question each: banking, transfers, cards, credit, insurance, taxes
+                and investing — written for your first months abroad.
+              </figcaption>
+            </figure>
+          </Reveal>
         </section>
         <GuidesSection />
         <NewsletterSection />

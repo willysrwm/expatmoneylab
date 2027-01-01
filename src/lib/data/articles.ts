@@ -17,6 +17,9 @@ export type ArticleBlock =
 
 export type Article = {
   slug: string;
+  /** Three headline figures shown as big stat chips under the title (values that
+   *  appear in the article itself — never invented). Optional; 2 also renders. */
+  keyStats?: { value: string; label: string }[];
   title: string;
   metaDescription: string;
   targetKeyword: string;
@@ -31,6 +34,11 @@ export type Article = {
 export const ARTICLES: Article[] = [
   {
     slug: "us-bank-account-new-arrivals-no-credit-history",
+    keyStats: [
+      { value: "0", label: "credit checks for a checking account" },
+      { value: "7", label: "realistic options compared" },
+      { value: "6 months", label: "of history before card applications" },
+    ],
     title: "No Credit Check Bank Account (US): 7 Realistic Options for New Arrivals (2027)",
     metaDescription:
       "Can you open a US bank account with no credit check? Yes — here is what banks actually verify, 7 options that approve newcomers, and the documents to prepare.",
@@ -184,6 +192,11 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "wise-vs-traditional-bank-transfer-fees",
+    keyStats: [
+      { value: "$15–35", label: "typical bank wire fee" },
+      { value: "1–3%", label: "hidden bank exchange-rate margin" },
+      { value: "$335+", label: "saved on a $20,000 transfer" },
+    ],
     title: "Wise vs Bank Transfer: Real Fees, Exchange Rates and Hidden Costs (2027)",
     metaDescription:
       "Wise vs bank transfer compared: wire fees, hidden exchange-rate margins and correspondent charges, with worked examples from $500 to $20,000. See the real cost before you send.",
@@ -303,6 +316,10 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "revolut-without-credit-history-newcomer-guide",
+    keyStats: [
+      { value: "≈10 min", label: "to open the account" },
+      { value: "4", label: "common reasons applications stall" },
+    ],
     title: "Can You Get Revolut Without a Credit History? A Newcomer's Eligibility Guide",
     metaDescription:
       "Does Revolut require a credit history or SSN? What newcomers to the US and UK actually need to sign up, plus the common reasons applications stall.",
@@ -400,6 +417,11 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "open-wise-account-before-moving-abroad",
+    keyStats: [
+      { value: "40+", label: "currencies at the mid-market rate" },
+      { value: "2–3 weeks", label: "open it before you move" },
+      { value: "Same day", label: "verification with clean documents" },
+    ],
     title: "Can You Open a Wise Account Before Moving Abroad? Documents, Limits & Setup (2027)",
     metaDescription:
       "Yes — you can open and fund a Wise account from abroad before you move. What documents you need, what limits apply, and how to use it for rent, tuition and your first salary.",
@@ -508,6 +530,11 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "uk-bank-account-new-arrival-no-credit-history",
+    keyStats: [
+      { value: "0", label: "credit checks for a current account" },
+      { value: "10 min", label: "digital neobank sign-up" },
+      { value: "6 months", label: "of history before credit products" },
+    ],
     title: "No Credit Check Bank Account UK: 7 Realistic Options for New Arrivals (2027)",
     metaDescription:
       "Can you open a UK bank account with no credit check? Yes — here is what banks actually verify, the 7 options that approve newcomers, and the documents to prepare.",
@@ -674,6 +701,11 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "start-investing-small-amounts-newcomer-broker",
+    keyStats: [
+      { value: "1–3 months", label: "emergency buffer before investing" },
+      { value: "3", label: "checks before your first deposit" },
+      { value: "2", label: "beginner-friendly brokers compared" },
+    ],
     title: "How to Start Investing With Little Money as a Newcomer (US, UK & EU)",
     metaDescription:
       "Investing with a small budget as an expat: what to check in a beginner broker, realistic minimums, the costs that eat small portfolios, and a safe first setup.",
@@ -788,6 +820,11 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "send-money-home-low-fees-any-country",
+    keyStats: [
+      { value: "6%", label: "global average cost of sending $200" },
+      { value: "$300–480", label: "lost per year on $300/month" },
+      { value: "0.5%", label: "typical transparent-provider fee" },
+    ],
     title: "Cheapest Way to Send Money Home: Real Costs by Corridor (2027)",
     metaDescription:
       "What is the cheapest way to send money home? Real costs on four major corridors, the three fee layers, and how to keep 2–4% more of every paycheck.",
@@ -942,6 +979,11 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "multi-currency-account-digital-nomads",
+    keyStats: [
+      { value: "2–4%", label: "lost per payment without local details" },
+      { value: "3–7%", label: "DCC terminal markup to decline" },
+      { value: "10 sec", label: "to freeze a lost card instantly" },
+    ],
     title: "The Multi-Currency Money Setup Digital Nomads Actually Use",
     metaDescription:
       "Paid in USD, renting in EUR, spending in baht? Here is the three-layer multi-currency account stack nomads use to cut conversion fees, keep cards working, and stay safe anywhere.",
@@ -1060,6 +1102,11 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "get-paid-remote-work-anywhere",
+    keyStats: [
+      { value: "$60", label: "lost on a $2,000 invoice" },
+      { value: "$15–50", label: "per-invoice SWIFT wire fee" },
+      { value: "2–4%", label: "kept more on every payment" },
+    ],
     title: "How to Receive International Payments as a Freelancer (2027)",
     metaDescription:
       "How to receive international payments as a freelancer without losing 2–4% — local account details for USD, EUR and GBP clients, compared to SWIFT wires.",
@@ -1173,6 +1220,11 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "us-credit-score-from-zero-newcomer-guide",
+    keyStats: [
+      { value: "300–850", label: "the FICO score range" },
+      { value: "$49–200", label: "secured card deposit" },
+      { value: "6 months", label: "to a first FICO score" },
+    ],
     title: "Build a US Credit Score From Zero: The Newcomer's 5-Step Ladder (2027)",
     metaDescription:
       "How to build a US credit score from zero as a newcomer — secured cards, credit-builder loans, Experian Go and rent reporting, in the order that actually works. No SSN needed to start.",
@@ -1352,6 +1404,11 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "first-credit-card-newcomer-no-credit-history",
+    keyStats: [
+      { value: "25–35%", label: "starter card APR to avoid carrying" },
+      { value: "$200", label: "refundable secured deposit" },
+      { value: "£1,500", label: "typical UK starter card limit" },
+    ],
     title: "Your First Credit Card as a Newcomer: Build Credit From Zero (US, UK & EU, 2027)",
     metaDescription:
       "No credit history? Here is how newcomers actually get a first card — secured cards in the US, credit builder cards in the UK, the bank-first path in the EU — and the rules that make a score move.",
@@ -1508,6 +1565,11 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "expat-health-insurance-first-policy-newcomer",
+    keyStats: [
+      { value: "€30,000", label: "Schengen visa coverage minimum" },
+      { value: "$100,000", label: "J-1 visa medical minimum" },
+      { value: "7", label: "checks before you sign" },
+    ],
     title: "Expat & Nomad Health Insurance: How to Pick Your First Policy (2027)",
     metaDescription:
       "Travel insurance is not health insurance. How newcomers and digital nomads pick a first international policy: visa requirements, coverage types, the 7 checks before signing and the traps that cost money.",
@@ -1660,6 +1722,11 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "free-credit-report-us-uk-eu-newcomer",
+    keyStats: [
+      { value: "10 min", label: "to read your credit report" },
+      { value: "2 months", label: "before new activity reports" },
+      { value: "1/year", label: "free SCHUFA self-inquiry" },
+    ],
     title: "Your Free Credit Report in a New Country: US, UK & EU Sources That Never Charge (2027)",
     metaDescription:
       "Where to get a genuinely free credit report in the US, UK and EU — official sources only, no card required — and how to read it before you apply for any credit.",
@@ -1793,6 +1860,11 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "credit-builder-loan-newcomer-us-uk",
+    keyStats: [
+      { value: "12–24 mo", label: "typical credit-builder term" },
+      { value: "$25/mo", label: "builds the same history as $150/mo" },
+      { value: "$200+", label: "secured card deposit alternative" },
+    ],
     title: "Credit Builder Loans: Build US Credit Without a Credit Card (2027)",
     metaDescription:
       "How credit-builder loans work: locked savings, monthly payments reported to all three bureaus, what they cost — and when one beats a secured card for a newcomer with no credit history.",
@@ -1920,6 +1992,11 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "first-year-us-taxes-newcomer-checklist",
+    keyStats: [
+      { value: "183 days", label: "substantial presence threshold" },
+      { value: "$10,000", label: "FBAR reporting trigger" },
+      { value: "15%", label: "self-employment contributions" },
+    ],
     title: "US Taxes Your First Year as a Newcomer: A Calm, Correct Checklist (2027)",
     metaDescription:
       "Resident or nonresident? 1040 or 1040-NR? ITIN, Form 8843, FBAR — what a first-year newcomer actually needs to file, in the right order, with the official source for every step.",
@@ -2052,6 +2129,11 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "wise-vs-revolut-multi-currency-account-comparison",
+    keyStats: [
+      { value: "2 min", label: "to verify who protects your money" },
+      { value: "90%", label: "of users skip that check" },
+      { value: "Month 1", label: "when to add the second account" },
+    ],
     title: "Wise vs Revolut for Newcomers: Which Multi-Currency Account First? (2027)",
     metaDescription:
       "Wise and Revolut compared for people starting out abroad: exchange rates, fee structure, receiving account details, cards and safety — and the sequence most newcomers end up happy with.",
@@ -2190,6 +2272,11 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "best-money-transfer-services-expats",
+    keyStats: [
+      { value: "6.4%", label: "global average cost of $200" },
+      { value: "15%", label: "what banks charge on $200" },
+      { value: "4.6%", label: "what digital channels charge" },
+    ],
     title: "Best Ways to Send Money Abroad in 2027: 6 Options for Newcomers, Compared",
     metaDescription:
       "Wise, Revolut, Remitly, WorldRemit, bank wires and cash pickup compared for newcomers sending money abroad — real costs, speed, coverage and which option fits which situation.",
@@ -2346,6 +2433,11 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "safetywing-vs-worldnomads-newcomer-insurance",
+    keyStats: [
+      { value: "150+", label: "adventure activities covered" },
+      { value: "28 days", label: "SafetyWing renewal cycle" },
+      { value: "Week 1", label: "when to buy your policy" },
+    ],
     title: "SafetyWing vs World Nomads (2027): Travel Insurance for Your First Year Abroad",
     metaDescription:
       "SafetyWing and World Nomads compared for newcomers: subscription vs per-trip coverage, adventure activities, home-country visits, pricing structure — and which traveler each one is really built for.",
@@ -2479,6 +2571,11 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "send-money-to-india",
+    keyStats: [
+      { value: "$150.7B", label: "sent home to India in 2025" },
+      { value: "14.99%", label: "bank cost on a $200 transfer" },
+      { value: "4.59%", label: "digital channel cost on $200" },
+    ],
     title: "Send Money to India (2027): Cheapest Ways, Bank Deposit Rules and NRI Accounts",
     metaDescription:
       "How to send money to India cheaply in 2027: why the corridor is bank-deposit only, how INR conversion and NRE/NRO accounts work, and the costs to expect per channel.",
@@ -2603,6 +2700,11 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "send-money-to-mexico",
+    keyStats: [
+      { value: "$65.1B", label: "sent home to Mexico in 2025" },
+      { value: "14.99%", label: "bank wire cost on $200" },
+      { value: "18 digits", label: "in every Mexican CLABE" },
+    ],
     title: "Send Money to Mexico (2027): SPEI, CLABE, Card Deposits and Cash Pickup Compared",
     metaDescription:
       "The cheapest ways to send money to Mexico in 2027: how SPEI and 18-digit CLABE deposits work, direct-to-debit-card options, cash pickup networks and what a $200 transfer really costs.",
@@ -2727,6 +2829,11 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "send-money-to-philippines",
+    keyStats: [
+      { value: "$41.6B", label: "sent home in 2025" },
+      { value: "14.99%", label: "bank wire channel average" },
+      { value: "4.59%", label: "digital channel average" },
+    ],
     title: "Send Money to the Philippines (2027): GCash, Maya, Cash Pickup and Bank Deposit",
     metaDescription:
       "How to send money to the Philippines cheaply in 2027: GCash and Maya wallet deposits, pickup networks like Palawan and Cebuana, bank options and the real cost of a $200 transfer.",
@@ -2852,6 +2959,11 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "send-money-to-egypt",
+    keyStats: [
+      { value: "$41.5B", label: "sent home in 2025" },
+      { value: "2024", label: "pound rate unification" },
+      { value: "14.99%", label: "bank cost on $200" },
+    ],
     title: "Send Money to Egypt (2027): Official Rates, InstaPay and the Cheapest EGP Routes",
     metaDescription:
       "How to send money to Egypt in 2027: why the exchange-rate rule dominates this corridor, how InstaPay and bank deposits work, and why informal channels cost more than they save.",
@@ -2977,6 +3089,11 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "send-money-to-pakistan",
+    keyStats: [
+      { value: "$40.5B", label: "sent home in 2025" },
+      { value: "4.59%", label: "digital channel average" },
+      { value: "14.99%", label: "bank channel average" },
+    ],
     title: "Send Money to Pakistan (2027): Raast, Roshan Digital Accounts and Cash Pickup",
     metaDescription:
       "The cheapest ways to send money to Pakistan in 2027: formal SBP channels, the Raast instant system, cash pickup networks and the Roshan Digital Account that changes the game for diaspora families.",

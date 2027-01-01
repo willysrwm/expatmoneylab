@@ -289,9 +289,9 @@ export function TrustSection() {
             <div className="mb-3 grid size-10 place-items-center rounded-lg bg-gradient-to-br from-primary/20 to-primary/5 text-primary ring-1 ring-primary/25">
               <ClipboardCheck className="size-5" aria-hidden />
             </div>
-            <CardTitle className="text-base">Our testing method</CardTitle>
+            <CardTitle className="text-lg">Our testing method</CardTitle>
             <CardContent className="px-0 pt-3">
-              <ol className="list-decimal space-y-2 pl-4 text-sm leading-6 text-muted-foreground">
+              <ol className="list-decimal space-y-2.5 pl-4 text-[15px] leading-7 text-muted-foreground">
                 <li>We read the provider&apos;s official eligibility and pricing pages before writing a word.</li>
                 <li>We open or simulate the account path ourselves, documenting each required document.</li>
                 <li>Claims that change over time are dated, hedged, and re-checked every quarter.</li>
@@ -304,9 +304,9 @@ export function TrustSection() {
             <div className="mb-3 grid size-10 place-items-center rounded-lg bg-gradient-to-br from-primary/20 to-primary/5 text-primary ring-1 ring-primary/25">
               <Landmark className="size-5" aria-hidden />
             </div>
-            <CardTitle className="text-base">Affiliate disclosure</CardTitle>
+            <CardTitle className="text-lg">Affiliate disclosure</CardTitle>
             <CardContent className="px-0 pt-3">
-              <p className="text-sm leading-6 text-muted-foreground">{FTC_DISCLOSURE}</p>
+              <p className="text-[15px] leading-7 text-muted-foreground">{FTC_DISCLOSURE}</p>
             </CardContent>
           </Card></Reveal>
 
@@ -314,9 +314,9 @@ export function TrustSection() {
             <div className="mb-3 grid size-10 place-items-center rounded-lg bg-gradient-to-br from-primary/20 to-primary/5 text-primary ring-1 ring-primary/25">
               <BookOpen className="size-5" aria-hidden />
             </div>
-            <CardTitle className="text-base">Editorial policy</CardTitle>
+            <CardTitle className="text-lg">Editorial policy</CardTitle>
             <CardContent className="px-0 pt-3">
-              <p className="text-sm leading-6 text-muted-foreground">
+              <p className="text-[15px] leading-7 text-muted-foreground">
                 Rankings are driven by eligibility clarity, total cost and newcomer-friendliness —
                 never by commission size. We do not publish paid placements, and we do not give
                 personalized financial advice. {NO_ADVICE_NOTICE}
@@ -332,7 +332,7 @@ export function TrustSection() {
             </div>
             <div>
               <p className="font-semibold">{SITE.author}</p>
-              <p className="mt-0.5 text-sm leading-6 text-muted-foreground">
+              <p className="mt-0.5 text-[15px] leading-7 text-muted-foreground">
                 {SITE.name} is an independent publisher built by people who went through the
                 &quot;no credit history, no local bank, no idea where to start&quot; phase themselves.
                 Everything published here follows the method above — and readers can challenge any
@@ -397,7 +397,7 @@ export function SolutionFinderSection() {
           <h2 className="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">
             Your Challenges. <span className="text-primary">Our Solutions.</span>
           </h2>
-          <p className="mt-3 max-w-xl text-[17px] leading-[1.8] text-muted-foreground">
+          <p className="mt-3 max-w-xl text-lg leading-[1.9] text-muted-foreground">
             One page that answers everything the guides solve — for beginners and for anyone who
             doesn&apos;t have time to read. Answer three questions and get a concrete starting plan;
             or ask your question in your own words: instant answer if we cover it, a human reply

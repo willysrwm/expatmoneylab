@@ -95,26 +95,26 @@ export default function MoneyStackHubPage() {
       <SiteHeader />
 
       <main className="flex-1">
-        <article className="mx-auto max-w-3xl px-4 pb-16 pt-8 sm:px-6">
+        <article className="mx-auto max-w-4xl px-4 pb-16 pt-8 sm:px-6">
           <Reveal>
           <Badge variant="secondary" className="mb-3 max-w-full whitespace-normal">
             Money Stacks · 7 countries · Updated January 2027
           </Badge>
-          <h1 className="text-2xl font-extrabold leading-tight tracking-tight sm:text-3xl">
+          <h1 className="text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl lg:text-[2.6rem]">
             The Expat Money Stack by Country (2027)
           </h1>
-          <p className="mt-2 text-xs text-muted-foreground">
+          <p className="mt-3 text-sm text-muted-foreground">
             By {SITE.author} · A country-by-country blueprint for your first months of money life abroad
           </p>
           </Reveal>
 
-          <Alert className="mt-5">
-            <AlertDescription className="text-xs leading-relaxed text-muted-foreground">
+          <Alert className="mt-6">
+            <AlertDescription className="text-[13px] leading-relaxed text-muted-foreground">
               {FTC_DISCLOSURE} {NO_ADVICE_NOTICE}
             </AlertDescription>
           </Alert>
 
-          <p className="mt-8 text-[17px] font-medium leading-[1.8] text-foreground">
+          <p className="mt-9 text-lg font-medium leading-[1.9] text-foreground">
             The expat money stack is the four-layer setup that makes money work in a new country:
             an account that receives payments like a local, a local account for daily life, insurance
             that fits your visa or status, and the cheapest rail for sending money home. Build the
@@ -124,15 +124,15 @@ export default function MoneyStackHubPage() {
           </p>
 
           <section className="mt-10">
-            <h2 className="text-[22px] font-bold tracking-tight sm:text-2xl">The four layers, always in this order</h2>
+            <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">The four layers, always in this order</h2>
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
               {LAYERS.map((layer) => (
                 <Card key={layer.title} className="card-lift border-primary/25">
                   <CardHeader className="pb-2">
-                    <CardTitle className="text-sm">{layer.title}</CardTitle>
+                    <CardTitle className="text-base">{layer.title}</CardTitle>
                   </CardHeader>
                   <CardContent className="pb-4">
-                    <CardDescription className="text-xs leading-6">{layer.text}</CardDescription>
+                    <CardDescription className="text-[15px] leading-7">{layer.text}</CardDescription>
                   </CardContent>
                 </Card>
               ))}
@@ -140,7 +140,7 @@ export default function MoneyStackHubPage() {
           </section>
 
           <section className="mt-10">
-            <h2 className="text-[22px] font-bold tracking-tight sm:text-2xl">Pick your country</h2>
+            <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">Pick your country</h2>
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
               {MONEY_STACKS.map((stack) => (
                 <Link key={stack.slug} href={`/money-stack/${stack.slug}`} className="group">
@@ -158,13 +158,13 @@ export default function MoneyStackHubPage() {
                       >
                         {stack.region}
                       </Badge>
-                      <CardTitle className="text-base leading-snug group-hover:text-primary">
+                      <CardTitle className="text-lg leading-snug group-hover:text-primary">
                         <FlagText text={`The Expat Money Stack in ${stack.country}`} />
                       </CardTitle>
                     </CardHeader>
                     <CardContent className="pb-5">
-                      <CardDescription className="line-clamp-3 text-xs">{stack.metaDescription}</CardDescription>
-                      <p className="mt-3 text-xs text-muted-foreground">Updated {stack.updated}</p>
+                      <CardDescription className="line-clamp-3 text-sm">{stack.metaDescription}</CardDescription>
+                      <p className="mt-3 text-[13px] text-muted-foreground">Updated {stack.updated}</p>
                     </CardContent>
                   </Card>
                 </Link>
@@ -173,8 +173,8 @@ export default function MoneyStackHubPage() {
           </section>
 
           <section className="mt-10">
-            <h2 className="text-[22px] font-bold tracking-tight sm:text-2xl">Not sure where to start?</h2>
-            <p className="mt-3 text-[17px] leading-[1.85] text-foreground/90">
+            <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">Not sure where to start?</h2>
+            <p className="mt-3 text-lg leading-[1.9] text-foreground/90">
               The Money Finder asks four quick questions — country, situation, first priority, monthly
               volume — and builds your personal starting order from the same layers, with the matched
               guides. It takes about a minute.

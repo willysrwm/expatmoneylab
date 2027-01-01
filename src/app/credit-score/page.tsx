@@ -167,7 +167,7 @@ export default function CreditScorePage() {
               <p className="text-xs font-bold uppercase tracking-widest text-primary">
                 Credit score basics
               </p>
-              <h1 className="mt-2 text-2xl font-extrabold leading-tight tracking-tight sm:text-3xl">
+              <h1 className="mt-2 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">
                 Your credit score, country by country
               </h1>
               <p className="mt-3 text-sm leading-7 text-muted-foreground sm:text-base">
@@ -202,8 +202,8 @@ export default function CreditScorePage() {
           <Reveal>
             <div className="mx-auto max-w-3xl">
               <div className="overflow-x-auto rounded-xl border">
-                <table className="w-full min-w-[640px] text-left text-sm">
-                  <thead className="bg-muted/60 text-xs uppercase tracking-wide text-muted-foreground">
+                <table className="w-full min-w-[640px] text-left text-base">
+                  <thead className="bg-muted/60 text-sm uppercase tracking-wide text-muted-foreground">
                     <tr>
                       <th className="px-4 py-3 font-semibold">Country</th>
                       <th className="px-4 py-3 font-semibold">Where it lives</th>
@@ -215,9 +215,9 @@ export default function CreditScorePage() {
                     {COUNTRY_TABLE.map((row) => (
                       <tr key={row.country} className="border-t align-top">
                         <td className="px-4 py-3 font-semibold text-foreground">{row.country}</td>
-                        <td className="px-4 py-3 leading-6 text-muted-foreground">{row.registries}</td>
-                        <td className="px-4 py-3 leading-6 text-muted-foreground">{row.checkFree}</td>
-                        <td className="px-4 py-3 leading-6 text-muted-foreground">{row.timing}</td>
+                        <td className="px-4 py-3.5 leading-7 text-muted-foreground">{row.registries}</td>
+                        <td className="px-4 py-3.5 leading-7 text-muted-foreground">{row.checkFree}</td>
+                        <td className="px-4 py-3.5 leading-7 text-muted-foreground">{row.timing}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -231,7 +231,7 @@ export default function CreditScorePage() {
               </p>
             </div>
           </Reveal>
-          <p className="mx-auto mt-3 max-w-3xl text-xs leading-5 text-muted-foreground">
+          <p className="mx-auto mt-3 max-w-3xl text-[13px] leading-5 text-muted-foreground">
             Scales, thresholds and free-access rules are public and stable, but agencies update
             their websites — the official links in each section below always beat any third-party
             summary, including ours.
@@ -241,10 +241,10 @@ export default function CreditScorePage() {
         {COUNTRY_SECTIONS.map((section, i) => (
           <section key={section.id} className="px-4 pb-8">
             <Reveal delay={i * 90}>
-              <div className="mx-auto max-w-3xl rounded-xl border bg-card p-6">
-                <h2 className="text-lg font-bold tracking-tight">{section.title}</h2>
+              <div className="mx-auto max-w-3xl rounded-2xl border bg-card p-6 sm:p-7">
+                <h2 className="text-xl font-extrabold tracking-tight sm:text-2xl">{section.title}</h2>
                 {section.paragraphs.map((p) => (
-                  <p key={p.slice(0, 32)} className="mt-3 text-sm leading-7 text-muted-foreground">
+                  <p key={p.slice(0, 32)} className="mt-3.5 text-base leading-[1.8] text-muted-foreground">
                     {p}
                   </p>
                 ))}
@@ -255,14 +255,14 @@ export default function CreditScorePage() {
 
         <section className="px-4 pb-10">
           <Reveal>
-            <div className="mx-auto max-w-3xl rounded-xl border bg-card p-6">
-              <h2 className="text-lg font-bold tracking-tight">
+            <div className="mx-auto max-w-3xl rounded-2xl border bg-card p-6 sm:p-7">
+              <h2 className="text-xl font-extrabold tracking-tight sm:text-2xl">
                 Five mistakes that slow a first score down
               </h2>
-              <ul className="mt-3 space-y-3">
+              <ul className="mt-4 space-y-3.5">
                 {MISTAKES.map((m) => (
-                  <li key={m.slice(0, 32)} className="flex gap-2 text-sm leading-7 text-muted-foreground">
-                    <span aria-hidden className="mt-2.5 size-1.5 shrink-0 rounded-full bg-primary" />
+                  <li key={m.slice(0, 32)} className="flex gap-3 text-base leading-7 text-muted-foreground">
+                    <span aria-hidden className="mt-3 size-2 shrink-0 rounded-full bg-primary" />
                     {m}
                   </li>
                 ))}
@@ -276,43 +276,43 @@ export default function CreditScorePage() {
             <div className="mx-auto grid max-w-3xl gap-3 sm:grid-cols-2">
               <Link
                 href="/guides/us-credit-score-from-zero-newcomer-guide"
-                className="rounded-xl border border-primary/30 bg-primary/5 p-4 transition-colors hover:border-primary/60"
+                className="rounded-2xl border border-primary/30 bg-primary/5 p-5 transition-colors hover:border-primary/60"
               >
-                <span className="block text-sm font-semibold text-primary">
+                <span className="block text-base font-semibold text-primary">
                   Build a US credit score from zero — the 5-step ladder
                 </span>
-                <span className="mt-1 block text-xs leading-5 text-muted-foreground">
+                <span className="mt-1.5 block text-sm leading-6 text-muted-foreground">
                   Secured cards, credit-builder loans, authorized user, rent reporting — in the
                   order that works, with checked figures.
                 </span>
               </Link>
               <Link
                 href="/guides/first-credit-card-newcomer-no-credit-history"
-                className="rounded-xl border border-primary/30 bg-primary/5 p-4 transition-colors hover:border-primary/60"
+                className="rounded-2xl border border-primary/30 bg-primary/5 p-5 transition-colors hover:border-primary/60"
               >
-                <span className="block text-sm font-semibold text-primary">
+                <span className="block text-base font-semibold text-primary">
                   Your first credit card as a newcomer (US, UK &amp; EU)
                 </span>
-                <span className="mt-1 block text-xs leading-5 text-muted-foreground">
+                <span className="mt-1.5 block text-sm leading-6 text-muted-foreground">
                   The right card type per region, the 90-day plan, and the five costly mistakes.
                 </span>
               </Link>
               <Link
                 href="/finder"
-                className="rounded-xl border p-4 transition-colors hover:border-primary/50"
+                className="rounded-2xl border p-5 transition-colors hover:border-primary/50"
               >
-                <span className="block text-sm font-semibold">Find my first-card route</span>
-                <span className="mt-1 block text-xs leading-5 text-muted-foreground">
+                <span className="block text-base font-semibold">Find my first-card route</span>
+                <span className="mt-1.5 block text-sm leading-6 text-muted-foreground">
                   Four questions — your country, your situation — and you get the card category
                   with the realistic approval odds for your case.
                 </span>
               </Link>
               <Link
                 href="/guides"
-                className="rounded-xl border p-4 transition-colors hover:border-primary/50"
+                className="rounded-2xl border p-5 transition-colors hover:border-primary/50"
               >
-                <span className="block text-sm font-semibold">Browse all guides</span>
-                <span className="mt-1 block text-xs leading-5 text-muted-foreground">
+                <span className="block text-base font-semibold">Browse all guides</span>
+                <span className="mt-1.5 block text-sm leading-6 text-muted-foreground">
                   Banking, cards, transfers and investing for newcomers — updated regularly.
                 </span>
               </Link>

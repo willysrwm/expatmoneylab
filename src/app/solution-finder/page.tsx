@@ -120,23 +120,39 @@ export default function SolutionFinderPage() {
         </section>
 
         <section className="px-4 pb-6">
+          <figure className="mx-auto max-w-2xl">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/pages/solution-finder-hero.png"
+              alt="Two people smiling together at a bright desk, solving a money question on a laptop"
+              className="w-full rounded-2xl border shadow-md"
+              loading="lazy"
+            />
+            <figcaption className="mt-2 text-xs leading-5 text-muted-foreground">
+              A concrete plan for your situation — instant answer if we cover it, a human reply
+              within two business days if we don&apos;t.
+            </figcaption>
+          </figure>
+        </section>
+
+        <section className="px-4 pb-6">
           <SolutionFinder />
         </section>
 
         <section className="px-4 pb-12">
           <div className="mx-auto max-w-2xl space-y-3">
-            <h2 className="text-lg font-bold tracking-tight">Questions people ask us</h2>
+            <h2 className="text-2xl font-extrabold tracking-tight">Questions people ask us</h2>
             <Accordion type="single" collapsible>
               {FAQ_ITEMS.map((f, i) => (
                 <AccordionItem key={i} value={`sf-faq-${i}`}>
-                  <AccordionTrigger className="text-left text-[16px] font-medium">{f.q}</AccordionTrigger>
-                  <AccordionContent className="text-[17px] leading-[1.85] text-foreground/90">
+                  <AccordionTrigger className="text-left text-[17px] font-medium sm:text-lg">{f.q}</AccordionTrigger>
+                  <AccordionContent className="text-lg leading-[1.9] text-foreground/90">
                     {f.a}
                   </AccordionContent>
                 </AccordionItem>
               ))}
             </Accordion>
-            <p className="pt-2 text-xs leading-5 text-muted-foreground">{FTC_DISCLOSURE}</p>
+            <p className="pt-2 text-[13px] leading-5 text-muted-foreground">{FTC_DISCLOSURE}</p>
           </div>
         </section>
 
