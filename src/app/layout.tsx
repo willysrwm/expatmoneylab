@@ -5,6 +5,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { ThemeProvider } from "@/components/ui/theme-provider";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
+import { NewYearBadge } from "@/components/site/new-year-badge";
 import { SITE } from "@/lib/data/site";
 
 // Google Analytics 4 — measurement ID can be overridden in Vercel via
@@ -49,6 +50,8 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   other: {
   "impact-site-verification": "09e13fd2-1863-42cc-8c2f-6ffd81a0c115",
+  // Pinterest domain claim (Paramètres → Lien vers Pinterest → balise HTML)
+  "p:domain_verify": "0f5fee170097adb906d1893fced8625b",
 },
   metadataBase: new URL(SITE.url),
   title: {
@@ -107,6 +110,7 @@ export default function RootLayout({
         />
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
           {children}
+          <NewYearBadge />
           <Toaster />
         </ThemeProvider>
         {/* Vercel Web Analytics — page-view KPIs (inscriptions/semaine, pages de

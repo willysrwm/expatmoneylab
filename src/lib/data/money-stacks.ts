@@ -56,9 +56,9 @@ export const MONEY_STACKS: MoneyStack[] = [
     photo: "/images/money-stack/usa.png",
     photoAlt:
       "Three newcomers — a Nigerian woman, a Colombian man and an East Asian woman — leaving a New York bank branch together after opening their first US account",
-    title: "The Expat Money Stack in the United States (2026): Accounts, Cards, Insurance & Sending Money Home",
+    title: "The Expat Money Stack in the United States (2027): Accounts, Cards, Insurance & Sending Money Home",
     metaDescription:
-      "The expat money stack for the US in 2026: a multi-currency account that receives USD without an SSN, a checking account with no credit history, insurance that fits your visa, and the cheapest ways to send money to Mexico, India or the Philippines.",
+      "The expat money stack for the US in 2027: a multi-currency account that receives USD without an SSN, a checking account with no credit history, insurance that fits your visa, and the cheapest ways to send money to Mexico, India or the Philippines.",
     targetKeyword: "expat money stack usa",
     secondaryKeywords: [
       "bank account for expats in the us",
@@ -68,12 +68,12 @@ export const MONEY_STACKS: MoneyStack[] = [
       "receive usd payments as a freelancer",
       "health insurance for expats in the us",
     ],
-    updated: "December 2026",
+    updated: "December 2027",
     demoAmount: 2000,
     defaultCorridor: "usd-mxn",
     corridors: ["usd-mxn", "usd-inr", "usd-php", "usd-eur", "usd-gbp"],
     answer:
-      "The expat money stack in the United States in 2026 has four layers: a multi-currency account that receives USD like a local before you have an SSN, a checking account that works without a credit history, insurance that matches your visa status, and a mid-market-rate provider for sending money home — on our model, a $2,000 transfer to Mexico costs about $10 through a transparent provider versus roughly $77 through a traditional bank wire.",
+      "The expat money stack in the United States in 2027 has four layers: a multi-currency account that receives USD like a local before you have an SSN, a checking account that works without a credit history, insurance that matches your visa status, and a mid-market-rate provider for sending money home — on our model, a $2,000 transfer to Mexico costs about $10 through a transparent provider versus roughly $77 through a traditional bank wire.",
     layers: [
       {
         title: "Layer 1 — the account that receives USD like a local",
@@ -164,9 +164,9 @@ export const MONEY_STACKS: MoneyStack[] = [
     photo: "/images/money-stack/uk.png",
     photoAlt:
       "Three newcomers — a Middle Eastern man, a Black British woman and a Polish man — chatting on a London high street near a bank branch",
-    title: "The Expat Money Stack in the UK (2026): Accounts, Cards, Insurance & Sending Money Home",
+    title: "The Expat Money Stack in the UK (2027): Accounts, Cards, Insurance & Sending Money Home",
     metaDescription:
-      "The expat money stack for the UK in 2026: GBP account details before you have proof of address, a current account for daily life, insurance that fits your visa, and the cheapest ways to send money to India or the Philippines from the UK.",
+      "The expat money stack for the UK in 2027: GBP account details before you have proof of address, a current account for daily life, insurance that fits your visa, and the cheapest ways to send money to India or the Philippines from the UK.",
     targetKeyword: "expat money stack uk",
     secondaryKeywords: [
       "bank account for new arrivals uk",
@@ -176,12 +176,12 @@ export const MONEY_STACKS: MoneyStack[] = [
       "receive gbp payments as a freelancer",
       "uk student bank account documents",
     ],
-    updated: "December 2026",
+    updated: "December 2027",
     demoAmount: 2000,
     defaultCorridor: "gbp-inr",
     corridors: ["gbp-inr", "gbp-php", "gbp-usd", "eur-gbp"],
     answer:
-      "The expat money stack in the UK in 2026 has four layers: a multi-currency account that receives GBP with a UK sort code and account number, a current account once you have proof of address, insurance that fits your visa, and a mid-market-rate provider for sending money home — on our model, a £2,000 transfer to India costs about £11 through a transparent provider versus £70 through a traditional bank wire.",
+      "The expat money stack in the UK in 2027 has four layers: a multi-currency account that receives GBP with a UK sort code and account number, a current account once you have proof of address, insurance that fits your visa, and a mid-market-rate provider for sending money home — on our model, a £2,000 transfer to India costs about £11 through a transparent provider versus £70 through a traditional bank wire.",
     layers: [
       {
         title: "Layer 1 — the account that receives GBP like a local",
@@ -272,9 +272,9 @@ export const MONEY_STACKS: MoneyStack[] = [
     photo: "/images/money-stack/germany.png",
     photoAlt:
       "Three young professionals — a Turkish-German woman, a South Asian man and a German man — doing online banking together in a Berlin cafe",
-    title: "The Expat Money Stack in Germany (2026): Accounts, Cards, Insurance & Sending Money Home",
+    title: "The Expat Money Stack in Germany (2027): Accounts, Cards, Insurance & Sending Money Home",
     metaDescription:
-      "The expat money stack for Germany in 2026: EUR account details before your Anmeldung, a Girokonto for daily life, insurance and the blocked account question for students, and the cheapest ways to send money to India or Morocco.",
+      "The expat money stack for Germany in 2027: EUR account details before your Anmeldung, a Girokonto for daily life, insurance and the blocked account question for students, and the cheapest ways to send money to India or Morocco.",
     targetKeyword: "expat money stack germany",
     secondaryKeywords: [
       "open german bank account without anmeldung",
@@ -284,12 +284,12 @@ export const MONEY_STACKS: MoneyStack[] = [
       "receive eur payments as a freelancer",
       "health insurance for expats in germany",
     ],
-    updated: "December 2026",
+    updated: "December 2027",
     demoAmount: 2000,
     defaultCorridor: "eur-inr",
     corridors: ["eur-inr", "eur-mad", "eur-usd", "eur-gbp"],
     answer:
-      "The expat money stack in Germany in 2026 has four layers: a multi-currency account that receives EUR with an IBAN before your Anmeldung, a German current account for daily life, insurance that satisfies your visa or university, and a mid-market provider for sending money home — on our model, a €2,000 transfer to India costs about €11 through a transparent provider versus €72 through a traditional bank wire.",
+      "The expat money stack in Germany in 2027 has four layers: a multi-currency account that receives EUR with an IBAN before your Anmeldung, a German current account for daily life, insurance that satisfies your visa or university, and a mid-market provider for sending money home — on our model, a €2,000 transfer to India costs about €11 through a transparent provider versus €72 through a traditional bank wire.",
     layers: [
       {
         title: "Layer 1 — the account that receives EUR like a local",
@@ -380,9 +380,9 @@ export const MONEY_STACKS: MoneyStack[] = [
     photo: "/images/money-stack/france.png",
     photoAlt:
       "Three newcomers — a North African woman, an East Asian man and a French woman — leaving a Parisian bank agency on a Haussmann street",
-    title: "The Expat Money Stack in France (2026): Accounts, Cards, Insurance & Sending Money Home",
+    title: "The Expat Money Stack in France (2027): Accounts, Cards, Insurance & Sending Money Home",
     metaDescription:
-      "The expat money stack for France in 2026: an IBAN that receives salary before your local paperwork, a compte courant for daily life, health coverage through the French system, and the cheapest ways to send money to Morocco or India.",
+      "The expat money stack for France in 2027: an IBAN that receives salary before your local paperwork, a compte courant for daily life, health coverage through the French system, and the cheapest ways to send money to Morocco or India.",
     targetKeyword: "expat money stack france",
     secondaryKeywords: [
       "open french bank account as an expat",
@@ -392,12 +392,12 @@ export const MONEY_STACKS: MoneyStack[] = [
       "health insurance for students in france",
       "french student bank account",
     ],
-    updated: "December 2026",
+    updated: "December 2027",
     demoAmount: 2000,
     defaultCorridor: "eur-mad",
     corridors: ["eur-mad", "eur-inr", "eur-usd", "eur-gbp"],
     answer:
-      "The expat money stack in France in 2026 has four layers: a multi-currency account that receives EUR with an IBAN while your local paperwork settles, a compte courant for daily life, health coverage that fits your visa route, and a mid-market provider for sending money home — on our model, a €2,000 transfer to Morocco costs about €11 through a transparent provider versus €70 through a traditional bank wire.",
+      "The expat money stack in France in 2027 has four layers: a multi-currency account that receives EUR with an IBAN while your local paperwork settles, a compte courant for daily life, health coverage that fits your visa route, and a mid-market provider for sending money home — on our model, a €2,000 transfer to Morocco costs about €11 through a transparent provider versus €70 through a traditional bank wire.",
     layers: [
       {
         title: "Layer 1 — the account that receives EUR like a local",
@@ -488,9 +488,9 @@ export const MONEY_STACKS: MoneyStack[] = [
     photo: "/images/money-stack/netherlands.png",
     photoAlt:
       "Three newcomers — a South Asian woman, an Eastern European man and a Dutch man — walking on an Amsterdam canal street after sorting their banking",
-    title: "The Expat Money Stack in the Netherlands (2026): Accounts, Cards, Insurance & Sending Money Home",
+    title: "The Expat Money Stack in the Netherlands (2027): Accounts, Cards, Insurance & Sending Money Home",
     metaDescription:
-      "The expat money stack for the Netherlands in 2026: EUR account details before your BSN, a Dutch bank account for daily life, health insurance that meets the Dutch requirement, and the cheapest ways to send money to India or Morocco.",
+      "The expat money stack for the Netherlands in 2027: EUR account details before your BSN, a Dutch bank account for daily life, health insurance that meets the Dutch requirement, and the cheapest ways to send money to India or Morocco.",
     targetKeyword: "expat money stack netherlands",
     secondaryKeywords: [
       "open dutch bank account as an expat",
@@ -500,12 +500,12 @@ export const MONEY_STACKS: MoneyStack[] = [
       "health insurance for expats netherlands",
       "bsn number banking",
     ],
-    updated: "December 2026",
+    updated: "December 2027",
     demoAmount: 2000,
     defaultCorridor: "eur-inr",
     corridors: ["eur-inr", "eur-mad", "eur-usd", "eur-gbp"],
     answer:
-      "The expat money stack in the Netherlands in 2026 has four layers: a multi-currency account that receives EUR with an IBAN before your BSN number, a Dutch bank account for daily life once registered, health insurance that meets the Dutch requirement, and a mid-market provider for sending money home — on our model, a €2,000 transfer to India costs about €11 through a transparent provider versus €72 through a traditional bank wire.",
+      "The expat money stack in the Netherlands in 2027 has four layers: a multi-currency account that receives EUR with an IBAN before your BSN number, a Dutch bank account for daily life once registered, health insurance that meets the Dutch requirement, and a mid-market provider for sending money home — on our model, a €2,000 transfer to India costs about €11 through a transparent provider versus €72 through a traditional bank wire.",
     layers: [
       {
         title: "Layer 1 — the account that receives EUR like a local",
@@ -596,9 +596,9 @@ export const MONEY_STACKS: MoneyStack[] = [
     photo: "/images/money-stack/spain.png",
     photoAlt:
       "Three newcomers — an Ecuadorian woman, a North African man and a Spanish woman — celebrating together on a sunny Madrid plaza near a bank office",
-    title: "The Expat Money Stack in Spain (2026): Accounts, Cards, Insurance & Sending Money Home",
+    title: "The Expat Money Stack in Spain (2027): Accounts, Cards, Insurance & Sending Money Home",
     metaDescription:
-      "The expat money stack for Spain in 2026: an IBAN that receives salary before your NIE, a Spanish account for rent and payroll, insurance that fits your visa route, and the cheapest ways to send money to Morocco, India or Latin America.",
+      "The expat money stack for Spain in 2027: an IBAN that receives salary before your NIE, a Spanish account for rent and payroll, insurance that fits your visa route, and the cheapest ways to send money to Morocco, India or Latin America.",
     targetKeyword: "expat money stack spain",
     secondaryKeywords: [
       "open spanish bank account as an expat",
@@ -608,12 +608,12 @@ export const MONEY_STACKS: MoneyStack[] = [
       "receive eur payments as a freelancer",
       "empadronamiento banking",
     ],
-    updated: "December 2026",
+    updated: "December 2027",
     demoAmount: 2000,
     defaultCorridor: "eur-mad",
     corridors: ["eur-mad", "eur-inr", "eur-usd", "eur-gbp"],
     answer:
-      "The expat money stack in Spain in 2026 has four layers: a multi-currency account that receives EUR with an IBAN while your NIE and empadronamiento progress, a Spanish account for rent and payroll, insurance that matches your visa route, and a mid-market provider for sending money home — on our model, a €2,000 transfer to Morocco costs about €11 through a transparent provider versus €70 through a traditional bank wire.",
+      "The expat money stack in Spain in 2027 has four layers: a multi-currency account that receives EUR with an IBAN while your NIE and empadronamiento progress, a Spanish account for rent and payroll, insurance that matches your visa route, and a mid-market provider for sending money home — on our model, a €2,000 transfer to Morocco costs about €11 through a transparent provider versus €70 through a traditional bank wire.",
     layers: [
       {
         title: "Layer 1 — the account that receives EUR like a local",
@@ -704,9 +704,9 @@ export const MONEY_STACKS: MoneyStack[] = [
     photo: "/images/money-stack/ireland.png",
     photoAlt:
       "Three newcomers — a Nigerian woman, an Eastern European man and an Irish woman — walking together on a Dublin street near a Georgian bank building",
-    title: "The Expat Money Stack in Ireland (2026): Accounts, Cards, Insurance & Sending Money Home",
+    title: "The Expat Money Stack in Ireland (2027): Accounts, Cards, Insurance & Sending Money Home",
     metaDescription:
-      "The expat money stack for Ireland in 2026: EUR account details before your PPS number, an Irish current account for daily life, health cover that fits your situation, and the cheapest ways to send money to India or Morocco.",
+      "The expat money stack for Ireland in 2027: EUR account details before your PPS number, an Irish current account for daily life, health cover that fits your situation, and the cheapest ways to send money to India or Morocco.",
     targetKeyword: "expat money stack ireland",
     secondaryKeywords: [
       "open irish bank account as an expat",
@@ -716,12 +716,12 @@ export const MONEY_STACKS: MoneyStack[] = [
       "receive eur payments as a freelancer",
       "health insurance for expats ireland",
     ],
-    updated: "December 2026",
+    updated: "December 2027",
     demoAmount: 2000,
     defaultCorridor: "eur-inr",
     corridors: ["eur-inr", "eur-mad", "eur-usd", "eur-gbp"],
     answer:
-      "The expat money stack in Ireland in 2026 has four layers: a multi-currency account that receives EUR with an IBAN before your PPS number, an Irish current account for daily life, health cover that fits your situation, and a mid-market provider for sending money home — on our model, a €2,000 transfer to India costs about €11 through a transparent provider versus €72 through a traditional bank wire.",
+      "The expat money stack in Ireland in 2027 has four layers: a multi-currency account that receives EUR with an IBAN before your PPS number, an Irish current account for daily life, health cover that fits your situation, and a mid-market provider for sending money home — on our model, a €2,000 transfer to India costs about €11 through a transparent provider versus €72 through a traditional bank wire.",
     layers: [
       {
         title: "Layer 1 — the account that receives EUR like a local",

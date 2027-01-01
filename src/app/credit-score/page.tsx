@@ -12,7 +12,7 @@ import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/header";
 import { Reveal } from "@/components/site/reveal";
 
-const SCORE_TITLE = "Your Credit Score, Country by Country — US, UK, DE, FR, NL (2026)";
+const SCORE_TITLE = "Your Credit Score, Country by Country — US, UK, DE, FR, NL (2027)";
 const SCORE_DESCRIPTION =
   "How credit scores work for newcomers in the US, UK, Germany, France and the Netherlands: the local registries, how to check your score for free, and how long your first score really takes to appear.";
 

@@ -181,7 +181,7 @@ export default function PrivacyPage() {
           <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">Privacy Policy</h1>
           <p className="mt-3 text-sm text-muted-foreground">
             Plain-English summary of what this site collects and what you can do about it. Last
-            updated: December 2026.
+            updated: January 2027.
           </p>
 
           <figure className="mt-8">

@@ -22,7 +22,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 
-const RECEIVE_TITLE = "Which Bank Details Do You Give for International Payments? (2026)";
+const RECEIVE_TITLE = "Which Bank Details Do You Give for International Payments? (2027)";
 const RECEIVE_DESCRIPTION =
   "The exact bank details to give for receiving money from abroad — US routing numbers, UK sort codes, IBANs, India's IFSC, Mexico's CLABE, GCash and Maya wallet numbers — plus what converts on arrival and the route that fits your payer.";
 
@@ -272,7 +272,7 @@ export default function ReceivePage() {
                 href="/guides/best-money-transfer-services-expats"
                 className="rounded-xl border p-4 transition-colors hover:border-primary/50"
               >
-                <span className="block text-sm font-semibold">Best ways to send money abroad (2026)</span>
+                <span className="block text-sm font-semibold">Best ways to send money abroad (2027)</span>
                 <span className="mt-1 block text-xs leading-5 text-muted-foreground">
                   The six options compared — real costs, speed and which door fits which transfer.
                 </span>

@@ -31,7 +31,7 @@ export type Article = {
 export const ARTICLES: Article[] = [
   {
     slug: "us-bank-account-new-arrivals-no-credit-history",
-    title: "No Credit Check Bank Account (US): 7 Realistic Options for New Arrivals (2026)",
+    title: "No Credit Check Bank Account (US): 7 Realistic Options for New Arrivals (2027)",
     metaDescription:
       "Can you open a US bank account with no credit check? Yes — here is what banks actually verify, 7 options that approve newcomers, and the documents to prepare.",
     targetKeyword: "bank account no credit check",
@@ -44,7 +44,7 @@ export const ARTICLES: Article[] = [
     ],
     category: "US banking",
     readMinutes: 9,
-    updated: "December 2026",
+    updated: "December 2027",
     blocks: [
       {
         type: "p",
@@ -184,7 +184,7 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "wise-vs-traditional-bank-transfer-fees",
-    title: "Wise vs Bank Transfer: Real Fees, Exchange Rates and Hidden Costs (2026)",
+    title: "Wise vs Bank Transfer: Real Fees, Exchange Rates and Hidden Costs (2027)",
     metaDescription:
       "Wise vs bank transfer compared: wire fees, hidden exchange-rate margins and correspondent charges, with worked examples from $500 to $20,000. See the real cost before you send.",
     targetKeyword: "wise vs traditional bank transfer fees",
@@ -197,7 +197,7 @@ export const ARTICLES: Article[] = [
     ],
     category: "Money transfers",
     readMinutes: 7,
-    updated: "December 2026",
+    updated: "December 2027",
     blocks: [
       {
         type: "p",
@@ -314,7 +314,7 @@ export const ARTICLES: Article[] = [
     ],
     category: "Neo-banking",
     readMinutes: 5,
-    updated: "November 2026",
+    updated: "November 2027",
     blocks: [
       {
         type: "p",
@@ -400,7 +400,7 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "open-wise-account-before-moving-abroad",
-    title: "Can You Open a Wise Account Before Moving Abroad? Documents, Limits & Setup (2026)",
+    title: "Can You Open a Wise Account Before Moving Abroad? Documents, Limits & Setup (2027)",
     metaDescription:
       "Yes — you can open and fund a Wise account from abroad before you move. What documents you need, what limits apply, and how to use it for rent, tuition and your first salary.",
     targetKeyword: "open wise account before moving abroad",
@@ -411,7 +411,7 @@ export const ARTICLES: Article[] = [
     ],
     category: "Neo-banking",
     readMinutes: 6,
-    updated: "December 2026",
+    updated: "December 2027",
     blocks: [
       {
         type: "p",
@@ -508,7 +508,7 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "uk-bank-account-new-arrival-no-credit-history",
-    title: "No Credit Check Bank Account UK: 7 Realistic Options for New Arrivals (2026)",
+    title: "No Credit Check Bank Account UK: 7 Realistic Options for New Arrivals (2027)",
     metaDescription:
       "Can you open a UK bank account with no credit check? Yes — here is what banks actually verify, the 7 options that approve newcomers, and the documents to prepare.",
     targetKeyword: "no credit check bank account uk",
@@ -521,7 +521,7 @@ export const ARTICLES: Article[] = [
     ],
     category: "UK banking",
     readMinutes: 8,
-    updated: "December 2026",
+    updated: "December 2027",
     blocks: [
       {
         type: "p",
@@ -685,7 +685,7 @@ export const ARTICLES: Article[] = [
     ],
     category: "Investing",
     readMinutes: 7,
-    updated: "December 2026",
+    updated: "December 2027",
     blocks: [
       {
         type: "p",
@@ -788,7 +788,7 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "send-money-home-low-fees-any-country",
-    title: "Cheapest Way to Send Money Home: Real Costs by Corridor (2026)",
+    title: "Cheapest Way to Send Money Home: Real Costs by Corridor (2027)",
     metaDescription:
       "What is the cheapest way to send money home? Real costs on four major corridors, the three fee layers, and how to keep 2–4% more of every paycheck.",
     targetKeyword: "cheapest way to send money home",
@@ -802,7 +802,7 @@ export const ARTICLES: Article[] = [
     ],
     category: "Global remittances",
     readMinutes: 9,
-    updated: "December 2026",
+    updated: "December 2027",
     blocks: [
       {
         type: "p",
@@ -953,7 +953,7 @@ export const ARTICLES: Article[] = [
     ],
     category: "Digital nomads",
     readMinutes: 8,
-    updated: "December 2026",
+    updated: "December 2027",
     blocks: [
       {
         type: "p",
@@ -1060,7 +1060,7 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "get-paid-remote-work-anywhere",
-    title: "How to Receive International Payments as a Freelancer (2026)",
+    title: "How to Receive International Payments as a Freelancer (2027)",
     metaDescription:
       "How to receive international payments as a freelancer without losing 2–4% — local account details for USD, EUR and GBP clients, compared to SWIFT wires.",
     targetKeyword: "how to receive international payments as a freelancer",
@@ -1074,7 +1074,7 @@ export const ARTICLES: Article[] = [
     ],
     category: "Freelance income",
     readMinutes: 8,
-    updated: "December 2026",
+    updated: "December 2027",
     blocks: [
       {
         type: "p",
@@ -1173,7 +1173,7 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "us-credit-score-from-zero-newcomer-guide",
-    title: "Build a US Credit Score From Zero: The Newcomer's 5-Step Ladder (2026)",
+    title: "Build a US Credit Score From Zero: The Newcomer's 5-Step Ladder (2027)",
     metaDescription:
       "How to build a US credit score from zero as a newcomer — secured cards, credit-builder loans, Experian Go and rent reporting, in the order that actually works. No SSN needed to start.",
     targetKeyword: "build credit from zero us newcomer",
@@ -1187,7 +1187,7 @@ export const ARTICLES: Article[] = [
     ],
     category: "US credit",
     readMinutes: 10,
-    updated: "December 2026",
+    updated: "December 2027",
     blocks: [
       {
         type: "p",
@@ -1352,7 +1352,7 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "first-credit-card-newcomer-no-credit-history",
-    title: "Your First Credit Card as a Newcomer: Build Credit From Zero (US, UK & EU, 2026)",
+    title: "Your First Credit Card as a Newcomer: Build Credit From Zero (US, UK & EU, 2027)",
     metaDescription:
       "No credit history? Here is how newcomers actually get a first card — secured cards in the US, credit builder cards in the UK, the bank-first path in the EU — and the rules that make a score move.",
     targetKeyword: "first credit card no credit history",
@@ -1366,7 +1366,7 @@ export const ARTICLES: Article[] = [
     ],
     category: "Credit building",
     readMinutes: 10,
-    updated: "December 2026",
+    updated: "December 2027",
     blocks: [
       {
         type: "p",
@@ -1508,7 +1508,7 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "expat-health-insurance-first-policy-newcomer",
-    title: "Expat & Nomad Health Insurance: How to Pick Your First Policy (2026)",
+    title: "Expat & Nomad Health Insurance: How to Pick Your First Policy (2027)",
     metaDescription:
       "Travel insurance is not health insurance. How newcomers and digital nomads pick a first international policy: visa requirements, coverage types, the 7 checks before signing and the traps that cost money.",
     targetKeyword: "expat health insurance",
@@ -1521,7 +1521,7 @@ export const ARTICLES: Article[] = [
     ],
     category: "Insurance",
     readMinutes: 9,
-    updated: "December 2026",
+    updated: "December 2027",
     blocks: [
       {
         type: "p",
@@ -1660,7 +1660,7 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "free-credit-report-us-uk-eu-newcomer",
-    title: "Your Free Credit Report in a New Country: US, UK & EU Sources That Never Charge (2026)",
+    title: "Your Free Credit Report in a New Country: US, UK & EU Sources That Never Charge (2027)",
     metaDescription:
       "Where to get a genuinely free credit report in the US, UK and EU — official sources only, no card required — and how to read it before you apply for any credit.",
     targetKeyword: "free credit report no credit card",
@@ -1673,7 +1673,7 @@ export const ARTICLES: Article[] = [
     ],
     category: "Credit reports",
     readMinutes: 8,
-    updated: "December 2026",
+    updated: "December 2027",
     blocks: [
       {
         type: "p",
@@ -1793,7 +1793,7 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "credit-builder-loan-newcomer-us-uk",
-    title: "Credit Builder Loans: Build US Credit Without a Credit Card (2026)",
+    title: "Credit Builder Loans: Build US Credit Without a Credit Card (2027)",
     metaDescription:
       "How credit-builder loans work: locked savings, monthly payments reported to all three bureaus, what they cost — and when one beats a secured card for a newcomer with no credit history.",
     targetKeyword: "credit builder loan",
@@ -1806,7 +1806,7 @@ export const ARTICLES: Article[] = [
     ],
     category: "Credit building",
     readMinutes: 8,
-    updated: "December 2026",
+    updated: "December 2027",
     blocks: [
       {
         type: "p",
@@ -1920,7 +1920,7 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "first-year-us-taxes-newcomer-checklist",
-    title: "US Taxes Your First Year as a Newcomer: A Calm, Correct Checklist (2026)",
+    title: "US Taxes Your First Year as a Newcomer: A Calm, Correct Checklist (2027)",
     metaDescription:
       "Resident or nonresident? 1040 or 1040-NR? ITIN, Form 8843, FBAR — what a first-year newcomer actually needs to file, in the right order, with the official source for every step.",
     targetKeyword: "us taxes for new immigrants",
@@ -1933,7 +1933,7 @@ export const ARTICLES: Article[] = [
     ],
     category: "US taxes",
     readMinutes: 10,
-    updated: "December 2026",
+    updated: "December 2027",
     blocks: [
       {
         type: "p",
@@ -2052,7 +2052,7 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "wise-vs-revolut-multi-currency-account-comparison",
-    title: "Wise vs Revolut for Newcomers: Which Multi-Currency Account First? (2026)",
+    title: "Wise vs Revolut for Newcomers: Which Multi-Currency Account First? (2027)",
     metaDescription:
       "Wise and Revolut compared for people starting out abroad: exchange rates, fee structure, receiving account details, cards and safety — and the sequence most newcomers end up happy with.",
     targetKeyword: "wise vs revolut",
@@ -2065,7 +2065,7 @@ export const ARTICLES: Article[] = [
     ],
     category: "Account comparison",
     readMinutes: 9,
-    updated: "December 2026",
+    updated: "December 2027",
     blocks: [
       {
         type: "p",
@@ -2190,24 +2190,24 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "best-money-transfer-services-expats",
-    title: "Best Ways to Send Money Abroad in 2026: 6 Options for Newcomers, Compared",
+    title: "Best Ways to Send Money Abroad in 2027: 6 Options for Newcomers, Compared",
     metaDescription:
       "Wise, Revolut, Remitly, WorldRemit, bank wires and cash pickup compared for newcomers sending money abroad — real costs, speed, coverage and which option fits which situation.",
     targetKeyword: "best ways to send money abroad",
     secondaryKeywords: [
       "best money transfer services for expats",
-      "best international money transfer 2026",
+      "best international money transfer 2027",
       "cheapest way to send money to family abroad",
       "wise vs remitly vs worldremit",
       "send money home as a newcomer",
     ],
     category: "Money transfer",
     readMinutes: 10,
-    updated: "December 2026",
+    updated: "December 2027",
     blocks: [
       {
         type: "p",
-        text: "Six ways exist to send money across a border in 2026, and the price gap between them is enormous: the World Bank's quarterly pricing study puts the global average at about 6.4% of the amount sent, while banks charging wire fees plus exchange-rate margins can quietly take 15% of a $200 transfer. On a typical newcomer's remittance budget, that difference is a monthly phone bill. Here are the six options — what each costs, how fast each arrives, where each covers — and the matching rule that most senders end up following.",
+        text: "Six ways exist to send money across a border in 2027, and the price gap between them is enormous: the World Bank's quarterly pricing study puts the global average at about 6.4% of the amount sent, while banks charging wire fees plus exchange-rate margins can quietly take 15% of a $200 transfer. On a typical newcomer's remittance budget, that difference is a monthly phone bill. Here are the six options — what each costs, how fast each arrives, where each covers — and the matching rule that most senders end up following.",
       },
       {
         type: "image",
@@ -2317,7 +2317,7 @@ export const ARTICLES: Article[] = [
         type: "faq",
         items: [
           {
-            q: "What is the cheapest way to send money abroad in 2026?",
+            q: "What is the cheapest way to send money abroad in 2027?",
             a: "There is no single cheapest — the answer moves with corridor, amount and speed. As a rule of thumb: multi-currency accounts (like Wise) win on bank-to-bank transfers in major currencies, remittance specialists (Remitly, WorldRemit) win on corridors with cash pickup or mobile wallets, and bank wires are consistently the most expensive channel in the World Bank's quarterly pricing study.",
           },
           {
@@ -2346,7 +2346,7 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "safetywing-vs-worldnomads-newcomer-insurance",
-    title: "SafetyWing vs World Nomads (2026): Travel Insurance for Your First Year Abroad",
+    title: "SafetyWing vs World Nomads (2027): Travel Insurance for Your First Year Abroad",
     metaDescription:
       "SafetyWing and World Nomads compared for newcomers: subscription vs per-trip coverage, adventure activities, home-country visits, pricing structure — and which traveler each one is really built for.",
     targetKeyword: "safetywing vs world nomads",
@@ -2359,7 +2359,7 @@ export const ARTICLES: Article[] = [
     ],
     category: "Insurance comparison",
     readMinutes: 9,
-    updated: "December 2026",
+    updated: "December 2027",
     blocks: [
       {
         type: "p",
@@ -2479,9 +2479,9 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "send-money-to-india",
-    title: "Send Money to India (2026): Cheapest Ways, Bank Deposit Rules and NRI Accounts",
+    title: "Send Money to India (2027): Cheapest Ways, Bank Deposit Rules and NRI Accounts",
     metaDescription:
-      "How to send money to India cheaply in 2026: why the corridor is bank-deposit only, how INR conversion and NRE/NRO accounts work, and the costs to expect per channel.",
+      "How to send money to India cheaply in 2027: why the corridor is bank-deposit only, how INR conversion and NRE/NRO accounts work, and the costs to expect per channel.",
     targetKeyword: "send money to india",
     secondaryKeywords: [
       "best way to send money to india from usa",
@@ -2492,7 +2492,7 @@ export const ARTICLES: Article[] = [
     ],
     category: "Remittance corridor",
     readMinutes: 8,
-    updated: "December 2026",
+    updated: "December 2027",
     blocks: [
       {
         type: "p",
@@ -2603,20 +2603,20 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "send-money-to-mexico",
-    title: "Send Money to Mexico (2026): SPEI, CLABE, Card Deposits and Cash Pickup Compared",
+    title: "Send Money to Mexico (2027): SPEI, CLABE, Card Deposits and Cash Pickup Compared",
     metaDescription:
-      "The cheapest ways to send money to Mexico in 2026: how SPEI and 18-digit CLABE deposits work, direct-to-debit-card options, cash pickup networks and what a $200 transfer really costs.",
+      "The cheapest ways to send money to Mexico in 2027: how SPEI and 18-digit CLABE deposits work, direct-to-debit-card options, cash pickup networks and what a $200 transfer really costs.",
     targetKeyword: "send money to mexico",
     secondaryKeywords: [
       "send money to mexico from usa",
-      "best way to send money to mexico 2026",
+      "best way to send money to mexico 2027",
       "spei transfer clabe remittance",
       "remitly mexico cash pickup",
       "cheapest us to mexico money transfer",
     ],
     category: "Remittance corridor",
     readMinutes: 8,
-    updated: "December 2026",
+    updated: "December 2027",
     blocks: [
       {
         type: "p",
@@ -2727,20 +2727,20 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "send-money-to-philippines",
-    title: "Send Money to the Philippines (2026): GCash, Maya, Cash Pickup and Bank Deposit",
+    title: "Send Money to the Philippines (2027): GCash, Maya, Cash Pickup and Bank Deposit",
     metaDescription:
-      "How to send money to the Philippines cheaply in 2026: GCash and Maya wallet deposits, pickup networks like Palawan and Cebuana, bank options and the real cost of a $200 transfer.",
+      "How to send money to the Philippines cheaply in 2027: GCash and Maya wallet deposits, pickup networks like Palawan and Cebuana, bank options and the real cost of a $200 transfer.",
     targetKeyword: "send money to philippines",
     secondaryKeywords: [
       "send money to philippines from usa",
       "gcash remittance from abroad",
       "remitly philippines gcash",
       "worldremit philippines cash pickup",
-      "cheapest way to send money to philippines 2026",
+      "cheapest way to send money to philippines 2027",
     ],
     category: "Remittance corridor",
     readMinutes: 8,
-    updated: "December 2026",
+    updated: "December 2027",
     blocks: [
       {
         type: "p",
@@ -2852,20 +2852,20 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "send-money-to-egypt",
-    title: "Send Money to Egypt (2026): Official Rates, InstaPay and the Cheapest EGP Routes",
+    title: "Send Money to Egypt (2027): Official Rates, InstaPay and the Cheapest EGP Routes",
     metaDescription:
-      "How to send money to Egypt in 2026: why the exchange-rate rule dominates this corridor, how InstaPay and bank deposits work, and why informal channels cost more than they save.",
+      "How to send money to Egypt in 2027: why the exchange-rate rule dominates this corridor, how InstaPay and bank deposits work, and why informal channels cost more than they save.",
     targetKeyword: "send money to egypt",
     secondaryKeywords: [
       "send money to egypt from usa",
-      "best way to send money to egypt 2026",
+      "best way to send money to egypt 2027",
       "egypt remittance instapay",
       "send pounds to egypt bank deposit",
       "egyptian pound official rate remittance",
     ],
     category: "Remittance corridor",
     readMinutes: 8,
-    updated: "December 2026",
+    updated: "December 2027",
     blocks: [
       {
         type: "p",
@@ -2977,20 +2977,20 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "send-money-to-pakistan",
-    title: "Send Money to Pakistan (2026): Raast, Roshan Digital Accounts and Cash Pickup",
+    title: "Send Money to Pakistan (2027): Raast, Roshan Digital Accounts and Cash Pickup",
     metaDescription:
-      "The cheapest ways to send money to Pakistan in 2026: formal SBP channels, the Raast instant system, cash pickup networks and the Roshan Digital Account that changes the game for diaspora families.",
+      "The cheapest ways to send money to Pakistan in 2027: formal SBP channels, the Raast instant system, cash pickup networks and the Roshan Digital Account that changes the game for diaspora families.",
     targetKeyword: "send money to pakistan",
     secondaryKeywords: [
       "send money to pakistan from uk",
-      "best way to send money to pakistan 2026",
+      "best way to send money to pakistan 2027",
       "roshan digital account remittance",
       "worldremit pakistan cash pickup",
       "remitly pakistan bank transfer",
     ],
     category: "Remittance corridor",
     readMinutes: 8,
-    updated: "December 2026",
+    updated: "December 2027",
     blocks: [
       {
         type: "p",

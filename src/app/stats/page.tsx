@@ -19,19 +19,19 @@ import { FTC_DISCLOSURE, NO_ADVICE_NOTICE } from "@/lib/data/affiliates";
 import { SITE } from "@/lib/data/site";
 
 export const metadata: Metadata = {
-  title: "Global Money Transfer Statistics (2026): Volumes, Costs & Top Countries",
+  title: "Global Money Transfer Statistics (2027): Volumes, Costs & Top Countries",
   description:
     "Verified global remittance statistics from the World Bank, IFAD and IOM: $728.6 billion flowing into low- and middle-income countries in 2025, the top 10 recipient countries, and what a $200 transfer really costs (6.36% average vs the 3% UN target) — in clear charts.",
   keywords: [
     "global remittance statistics",
-    "money transfer statistics 2026",
+    "money transfer statistics 2027",
     "cost of sending money home",
     "top remittance recipient countries",
     "world bank remittances",
   ],
   alternates: { canonical: "/stats" },
   openGraph: {
-    title: "Global Money Transfer Statistics (2026)",
+    title: "Global Money Transfer Statistics (2027)",
     description:
       "$728.6 billion reached low- and middle-income countries in 2025. See the trend, the top recipients and the real cost of a $200 transfer — in charts, with sources.",
     url: "/stats",
@@ -74,7 +74,7 @@ export default function StatsPage() {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "@id": `${SITE.url}/stats/#webpage`,
-    name: "Global Money Transfer Statistics (2026)",
+    name: "Global Money Transfer Statistics (2027)",
     description: metadata.description,
     isPartOf: { "@id": `${SITE.url}/#website` },
     inLanguage: "en",
@@ -103,10 +103,10 @@ export default function StatsPage() {
         <article className="mx-auto max-w-3xl px-4 pb-16 pt-8 sm:px-6">
           <Reveal>
             <Badge variant="secondary" className="mb-3 max-w-full whitespace-normal">
-              Data &amp; Stats · Updated December 2026 · Sources: World Bank, IFAD, IOM
+              Data &amp; Stats · Updated January 2027 · Sources: World Bank, IFAD, IOM
             </Badge>
             <h1 className="text-2xl font-extrabold leading-tight tracking-tight sm:text-3xl">
-              Global Money Transfer Statistics (2026)
+              Global Money Transfer Statistics (2027)
             </h1>
             <p className="mt-2 text-xs text-muted-foreground">
               By {SITE.author} · Every figure on this page names its source — World Bank–KNOMAD briefs, World Bank

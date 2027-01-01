@@ -104,6 +104,9 @@ Vercel redéploie tout seul.
       (E-E-A-T : Google valorise un auteur identifiable).
 - [ ] Renommez le site si « Expat Money Hub » ne vous convient pas (ex. GeniMoney) —
       tout est centralisé dans `src/lib/data/site.ts`.
+- [x] Vérification Pinterest : balise `p:domain_verify` dans `metadata.other`
+      (`src/app/layout.tsx`) — revendication du domaine
+      expatmoneylab.com faite depuis Paramètres → « Lien vers Pinterest ».
 
 ## 6. Le nom de domaine : gratuit maintenant, 10 €/an dès que ça rapporte
 
@@ -314,6 +317,38 @@ Sur la page d'accueil le menu de navigation est **horizontal et visible dès
 les autres pages gardent le comportement d'origine (menu horizontal en
 `xl` uniquement + menu 3-barres). C'est dans `src/components/site/header.tsx`
 (prop `homeMode`).
+
+### 9.4 Badge saisonnier « Happy New Year 2027 »
+
+Petit objet animé fixé en bas à gauche de **toutes** les pages (monté une
+seule fois dans `src/app/layout.tsx` → composant
+`src/components/site/new-year-badge.tsx`) : flottement doux + halo doré
+pulsant + texte or qui brille + deux étincelles. Affiché du **1er au 7
+janvier 2027 inclus** — la fenêtre est vérifiée dans le navigateur au
+montage (`Date.now()` vs bornes UTC dans le composant), donc il disparaît
+tout seul le 8 janvier **sans redéploiement** ; le « × » le masque pour la
+session (sessionStorage). Styles : bloc `.ny-badge` + keyframes `ny-*`
+dans `globals.css` ; « reduced motion » = version calme et fixe. Calé à
+102 px au-dessus du bas sur mobile / 52 px sur desktop pour ne jamais
+couvrir la bande légale « © » du pied de page (hauteur de bande mesurée :
+~98 px en mobile, ~46 px en desktop).
+
+### 9.5 Contrat de survol des liens (v2)
+
+Tout lien texte du site change de couleur au survol et au focus clavier :
+émeraude foncé en clair, menthe en sombre, via la variable
+`--eml-link-hover` — règle non-layered `a:not([class*="bg-"]):is(:hover,
+:focus-visible)` dans `globals.css` (elle bat aussi bien les utilitaires
+de couleur persistants que les `hover:text-*`). La v1 excluait les liens
+portant déjà un `hover:text-*` : c'était la cause des liens « qui ne font
+que se souligner ou changent à peine » signalés par le propriétaire (liens
+du footer gris-menthe → blanc, liens de navigation à teinte quasi
+identique) ; la v2 a supprimé cette exclusion. Seule exception : les blocs
+à fond (`bg-*` — boutons, chips, cartes) gardent leur propre retour
+visuel. Le pied de page, sombre dans les deux thèmes, re-scope la variable
+en menthe claire (`footer { --eml-link-hover: … }`) pour rester lisible.
+Vérifié par scripts Playwright : footer, liens d'article, ancien
+`hover:text-*`, mode sombre, transition 180 ms intacte.
 
 ## 10. Sécurité du site (durcissement appliqué)
 

@@ -15,7 +15,7 @@ import { Reveal } from "@/components/site/reveal";
 import { FlagText } from "@/components/site/country-flag";
 
 export const metadata: Metadata = {
-  title: "The Expat Money Stack by Country (2026): Your Four-Layer Setup, Built Locally",
+  title: "The Expat Money Stack by Country (2027): Your Four-Layer Setup, Built Locally",
   description:
     "What is the expat money stack? The four layers — receive like a local, the daily-life account, insurance that fits your status, and sending money home — built country by country for the US, UK, Germany, France, the Netherlands, Spain and Ireland.",
   keywords: [
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "/money-stack" },
   openGraph: {
-    title: "The Expat Money Stack by Country (2026)",
+    title: "The Expat Money Stack by Country (2027)",
     description:
       "The four layers of a working money setup — receive, daily life, insurance, remittances — built country by country.",
     url: "/money-stack",
@@ -61,7 +61,7 @@ export default function MoneyStackHubPage() {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "@id": `${SITE.url}/money-stack/#webpage`,
-    name: "The Expat Money Stack by Country (2026)",
+    name: "The Expat Money Stack by Country (2027)",
     description:
       "The four layers of a working money setup — receive, daily life, insurance, remittances — built country by country.",
     isPartOf: { "@id": `${SITE.url}/#website` },
@@ -98,10 +98,10 @@ export default function MoneyStackHubPage() {
         <article className="mx-auto max-w-3xl px-4 pb-16 pt-8 sm:px-6">
           <Reveal>
           <Badge variant="secondary" className="mb-3 max-w-full whitespace-normal">
-            Money Stacks · 7 countries · Updated December 2026
+            Money Stacks · 7 countries · Updated January 2027
           </Badge>
           <h1 className="text-2xl font-extrabold leading-tight tracking-tight sm:text-3xl">
-            The Expat Money Stack by Country (2026)
+            The Expat Money Stack by Country (2027)
           </h1>
           <p className="mt-2 text-xs text-muted-foreground">
             By {SITE.author} · A country-by-country blueprint for your first months of money life abroad

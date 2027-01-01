@@ -307,24 +307,34 @@ html.kit-spotlight .kit-spot-gift {
   }
 }
 
-/* ── Link hover contract: every text link visibly changes color ────────────
-   Site-wide rule requested by the owner. Two exclusions keep the design
-   safe:
-   1. [class*="hover:text-"] — links that ALREADY change color on hover
-      (nav links, footer links, hero CTAs…) keep their own hover color;
-   2. [class*="bg-"] — solid/outline buttons and card blocks (they already
-      give hover feedback via their background and must keep white text).
-   The rule is deliberately UNLAYERED (outside @layer) so it wins over
-   persistent color utilities (text-muted-foreground, text-primary,
-   text-teal-700…) for links that define a base color but no hover color.
-   Focus-visible is included so keyboard users get the same feedback. */
+/* ── Link hover contract v2: EVERY text link visibly changes color ─────────
+   Site-wide rule requested by the owner. The first pass excluded links that
+   already carried a hover:text-* utility, but the owner still found links
+   that "only underline" or barely change on hover — the exclusion WAS the
+   gap: footer links went pale-mint → white (near-invisible), nav and
+   breadcrumb items had hover:text targets equal or close to their base
+   color, and hover:underline-only links never changed color at all. v2
+   drops the hover:text- exclusion: every <a> now turns deep emerald on
+   hover and keyboard focus, except background blocks ([class*="bg-"] —
+   buttons, chips and card links keep their text color + their own
+   background feedback). Unlayered so it beats BOTH persistent color
+   utilities (text-muted-foreground, text-primary…) AND hover:text-*
+   utilities. Surfaces that are dark in BOTH themes (the footer band
+   #062B1D) re-scope the variable to a bright mint below, because deep
+   emerald on dark emerald would vanish. */
 :root {
-  --eml-link-hover: oklch(0.45 0.13 163); /* deep emerald — readable on white and on dark */
+  --eml-link-hover: oklch(0.45 0.13 163); /* deep emerald — readable on white and on dark-mode surfaces */
 }
 .dark {
   --eml-link-hover: oklch(0.72 0.14 163);
 }
-a:not([class*="hover:text-"]):not([class*="bg-"]):is(:hover, :focus-visible) {
+/* Direct declaration on the footer element — wins over :root/.dark
+   inheritance in BOTH themes; links there sit on the always-dark #062B1D
+   band, where deep emerald would disappear. */
+footer {
+  --eml-link-hover: oklch(0.8 0.13 158);
+}
+a:not([class*="bg-"]):is(:hover, :focus-visible) {
   color: var(--eml-link-hover);
 }
 
@@ -412,5 +422,160 @@ a:not([class*="hover:text-"]):not([class*="bg-"]):is(:hover, :focus-visible) {
   .cflag:focus-visible .cflag-tip {
     opacity: 1;
     transform: translateX(-50%) translateY(0);
+  }
+}
+
+/* ── "Happy New Year 2027" seasonal badge ────────────────────────────────
+   Small festive greeting fixed to the bottom-left of EVERY page, mounted by
+   new-year-badge.tsx (root layout). Owner brief (Jan 2027): petit, décoré,
+   attirant (flash + mouvement doux), visible partout, puis disparaît après
+   quelques jours. The show window (Jan 1–7 2027) lives in the component —
+   checked in the browser at mount time, so the takedown needs no redeploy.
+   Raised above the footer strip so it never covers the © line: on phones the
+   legal text wraps to ~98px tall (measured at 390px and 320px), so the badge
+   sits 102px above the viewport bottom there; desktop's single-row strip is
+   ~46px, so 52px clears it. Dismiss X is session-only (sessionStorage, set by
+   the component). prefers-reduced-motion: the badge stays, calm and steady. */
+.ny-badge {
+  position: fixed;
+  left: max(10px, env(safe-area-inset-left, 0px));
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 102px);
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 10px 8px 14px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #062b1d 0%, #0a3d2a 55%, #0d5137 100%);
+  box-shadow:
+    0 6px 20px rgba(6, 43, 29, 0.35),
+    0 0 0 1px rgba(255, 185, 0, 0.55) inset,
+    0 0 10px rgba(255, 185, 0, 0.2);
+  animation:
+    ny-float 4.5s ease-in-out infinite,
+    ny-glow 2.8s ease-in-out infinite;
+}
+@media (min-width: 640px) {
+  .ny-badge {
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 52px);
+  }
+}
+
+.ny-badge-text {
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.25;
+  white-space: nowrap;
+  background: linear-gradient(
+    100deg,
+    #ffd76a 0%,
+    #fff6d8 28%,
+    #ffb900 52%,
+    #ffe9a8 75%,
+    #ffd76a 100%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: ny-shine 3.6s linear infinite;
+  user-select: none;
+}
+
+.ny-badge-year {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+
+.ny-spark {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  animation: ny-twinkle 1.9s ease-in-out infinite;
+  pointer-events: none;
+}
+.ny-spark-1 {
+  top: -5px;
+  right: 10px;
+}
+.ny-spark-2 {
+  bottom: -4px;
+  left: 8px;
+  width: 8px;
+  height: 8px;
+  animation-delay: 0.95s;
+}
+
+.ny-badge-x {
+  margin-left: 8px;
+  width: 18px;
+  height: 18px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 9999px;
+  color: rgba(255, 246, 216, 0.7);
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+.ny-badge-x:hover {
+  color: #fff6d8;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+@keyframes ny-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+@keyframes ny-glow {
+  0%,
+  100% {
+    box-shadow:
+      0 6px 20px rgba(6, 43, 29, 0.35),
+      0 0 0 1px rgba(255, 185, 0, 0.55) inset,
+      0 0 10px rgba(255, 185, 0, 0.2);
+  }
+  50% {
+    box-shadow:
+      0 6px 20px rgba(6, 43, 29, 0.35),
+      0 0 0 1.5px rgba(255, 215, 106, 0.9) inset,
+      0 0 22px rgba(255, 185, 0, 0.55);
+  }
+}
+@keyframes ny-shine {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 220% 50%;
+  }
+}
+@keyframes ny-twinkle {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(0.7) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15) rotate(20deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ny-badge,
+  .ny-badge-text,
+  .ny-spark {
+    animation: none !important;
+  }
+  .ny-spark {
+    opacity: 0.9;
   }
 }

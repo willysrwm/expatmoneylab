@@ -19,7 +19,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 
-const SF_TITLE = "Solution Finder — Your Challenges. Our Solutions. (2026)";
+const SF_TITLE = "Solution Finder — Your Challenges. Our Solutions. (2027)";
 const SF_DESCRIPTION =
   "Answer three questions or ask anything about money abroad — bank accounts, transfers, cards, credit, insurance — and get a concrete next step plus the guides that match. Free, rule-based, no sign-up.";
 
