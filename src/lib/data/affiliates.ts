@@ -21,6 +21,7 @@ export type Partner = {
     | "payments"
     | "insurance"
     | "credit-builder"
+    | "savings"
     | "tax";
   highlight: string;
 };
@@ -97,6 +98,18 @@ export const PARTNERS: Record<string, Partner> = {
     affiliateUrl: "https://www.sofi.com/?ref=YOUR_SOFI_ID",
     category: "neobank",
     highlight: "Full US banking suite, no account fees, referral bonuses",
+  },
+  raisin: {
+    id: "raisin",
+    name: "Raisin",
+    officialUrl: "https://www.raisin.com",
+    // TODO: replace YOUR_RAISIN_ID after joining the Raisin affiliate program
+    // (savings marketplace US/UK/EU — direct application at
+    // raisin.com/en/corporate/become-an-affiliate-partner; the US program also
+    // runs via FlexOffers as "SaveBetter", ~$80 per opened account, 30-day cookie).
+    affiliateUrl: "https://www.raisin.com/?ref=YOUR_RAISIN_ID",
+    category: "savings",
+    highlight: "One login to savings offers from many protected banks in the US, UK and EU",
   },
   safetywing: {
     id: "safetywing",

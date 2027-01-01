@@ -189,15 +189,16 @@ const PILLARS: {
   {
     icon: Gauge,
     title: "Credit score & insurance",
-    period: "2 guides + score pages",
+    period: "Guides + comparison hub",
     description:
       "Build a US credit score from zero, pick the right first card (US, UK & EU), and check where your score lives country by country. Insurance basics for arrival day are next.",
     items: [
+      { label: "Compare cards & savings rates", href: "/credit-cards" },
       { label: "Build credit from zero (US)", href: "/guides/us-credit-score-from-zero-newcomer-guide" },
       { label: "First credit card (US, UK & EU)", href: "/guides/first-credit-card-newcomer-no-credit-history" },
       { label: "Check your score, country by country", href: "/credit-score" },
     ],
-    cta: { label: "Check your score by country", href: "/credit-score" },
+    cta: { label: "Compare cards & savings rates", href: "/credit-cards" },
   },
 ];
 

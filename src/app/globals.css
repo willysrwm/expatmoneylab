@@ -337,6 +337,16 @@ footer {
 a:not([class*="bg-"]):is(:hover, :focus-visible) {
   color: var(--eml-link-hover);
 }
+/* v3 — whole-card links carry a bg- class, so the rule above (deliberately)
+   excludes them; their hover feedback was border-only and the owner still
+   saw "linked text that does not change color". Their first child span is
+   the card title (text-primary) — turning it to the hover emerald gives the
+   same unmistakable response as plain links, on /credit-score, /credit-cards
+   and every future card grid built the same way. Unlayered beats the layered
+   text-primary utility. */
+a[class*="bg-primary/5"]:is(:hover, :focus-visible) > span:first-child {
+  color: var(--eml-link-hover);
+}
 
 @media (prefers-reduced-motion: reduce) {
   .anim-fade-up,
