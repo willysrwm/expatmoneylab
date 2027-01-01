@@ -58,6 +58,8 @@ export const NAV_MENUS: NavMenu[] = [
       { label: "Receiving details finder", href: "/receive" },
       { label: "Fee calculator", sectionId: "calculator" },
       { label: "Data & stats", href: "/stats" },
+      { label: "Compare credit cards", href: "/credit-cards" },
+      { label: "Compare savings accounts", href: "/savings-accounts" },
     ],
   },
   {

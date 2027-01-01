@@ -9,6 +9,7 @@ import { Header } from "./header";
 import { Hero, Pillars, Footer, SolutionFinderSection } from "./sections";
 import { Reveal } from "./reveal";
 import { CalculatorSection } from "./calculator";
+import { CompareHub } from "./compare/compare-hub";
 import { GuidesSection } from "./guides";
 import { MoneyStacksSection } from "./money-stacks";
 import { StatsSummary } from "./stats-summary";
@@ -25,7 +26,7 @@ export default function App() {
   // Track which section is in view (scroll spy) — these ids match the homepage
   // section elements AND the "Home" dropdown children in NAV_MENUS (site.ts).
   useEffect(() => {
-    const ids = ["home", "pillars", "calculator", "solutions", "guides", "money-stacks", "stats", "newsletter"];
+    const ids = ["home", "pillars", "calculator", "compare", "solutions", "guides", "money-stacks", "stats", "newsletter"];
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -48,6 +49,7 @@ export default function App() {
         <Hero onNavigate={scrollToSection} />
         <Pillars />
         <CalculatorSection />
+        <CompareHub />
         <div className="px-4 pb-10">
           <Reveal>
           <div className="card-lift relative mx-auto max-w-3xl overflow-hidden rounded-xl border border-primary/30 bg-primary/5 p-6 text-center sm:p-8">

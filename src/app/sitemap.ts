@@ -36,6 +36,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
+      url: `${base}/credit-cards`,
+      lastModified: new Date(),
+      changeFrequency: "weekly" as const,
+      priority: 0.9,
+    },
+    {
+      url: `${base}/savings-accounts`,
+      lastModified: new Date(),
+      changeFrequency: "weekly" as const,
+      priority: 0.9,
+    },
+    {
       url: `${base}/finder`,
       lastModified: new Date(),
       changeFrequency: "weekly" as const,
@@ -55,12 +67,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${base}/credit-score`,
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
-      priority: 0.8,
-    },
-    {
-      url: `${base}/credit-cards`,
       lastModified: new Date(),
       changeFrequency: "monthly" as const,
       priority: 0.8,

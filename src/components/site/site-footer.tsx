@@ -28,6 +28,8 @@ const EXPLORE_LINKS: FooterLinkDef[] = [
   { label: "Find my setup", href: "/finder" },
   { label: "Receiving details finder", href: "/receive" },
   { label: "Fee calculator", href: "/#calculator", sectionId: "calculator" },
+  { label: "Compare credit cards", href: "/credit-cards" },
+  { label: "Compare savings accounts", href: "/savings-accounts" },
   { label: "Guides", href: "/guides", sectionId: "guides" },
   { label: "Money Stacks", href: "/money-stack", sectionId: "money-stacks" },
   { label: "Data & Stats", href: "/stats", sectionId: "stats" },

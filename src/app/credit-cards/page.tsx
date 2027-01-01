@@ -1,629 +1,333 @@
-// FILE LOCATION: src/app/credit-cards/page.tsx — "Credit cards & savings
-// accounts for newcomers" comparison hub (owner request, Jan 2027): a special
-// guide that compares card types and savings rates (taux) for people starting
-// fresh abroad, with the partner CTAs wired through AffiliateButton (official
-// URLs until each program ID is replaced — see src/lib/data/affiliates.ts).
-// Figures are deliberately conservative: rates are quoted as "checked
-// January 2027" ranges and every CTA sends the reader to the provider's
-// official page before any application.
+// FILE LOCATION: src/app/credit-cards/page.tsx — the dedicated, data-first
+// comparison page for credit cards (the explanations stay in the guides).
+// Inspired by sortable comparison tables + SoFi-style big numbers: every figure
+// comes from src/lib/data/compare.ts so tables, filters and the simulator agree.
 import type { Metadata } from "next";
 import Link from "next/link";
-import { SITE } from "@/lib/data/site";
-import { FTC_DISCLOSURE, NO_ADVICE_NOTICE } from "@/lib/data/affiliates";
-import { AffiliateButton } from "@/components/site/affiliate-button";
-import { SiteFooter } from "@/components/site/site-footer";
-import { SiteHeader } from "@/components/site/header";
+import { ArrowLeft, ArrowRight, BadgeDollarSign, CreditCard, Globe2, ShieldCheck } from "lucide-react";
+import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
 import { Reveal } from "@/components/site/reveal";
-
-const CARDS_TITLE =
-  "Credit Cards & Savings Accounts for Newcomers — Compare Cards, Rates and Fees (2027)";
-const CARDS_DESCRIPTION =
-  "A newcomer-first comparison of credit cards and savings accounts in the US, UK and EU: which card type fits your first year, what the top savings accounts pay as of January 2027, and the fees that quietly eat your money.";
+import { SiteHeader } from "@/components/site/header";
+import { SiteFooter } from "@/components/site/site-footer";
+import { NewsletterSection } from "@/components/site/newsletter";
+import { CardCostSimulator, CreditCardsTable } from "@/components/site/compare/credit-cards-tool";
+import {
+  CREDIT_CARDS,
+  DEBIT_CARDS,
+  LAST_RATE_CHECK,
+  formatFee,
+  formatPct,
+} from "@/lib/data/compare";
+import { FTC_DISCLOSURE, NO_ADVICE_NOTICE } from "@/lib/data/affiliates";
+import { SITE } from "@/lib/data/site";
 
 export const metadata: Metadata = {
-  title: CARDS_TITLE,
-  description: CARDS_DESCRIPTION,
+  title: "Credit Cards for Expats (US, UK & EU) — Fees Compared",
+  description:
+    "All the expat-friendly credit cards we track in one sortable table: annual fee, foreign transaction fee, credit history needed — plus a simulator that computes each card's real first-year cost on your own numbers.",
+  keywords: ["credit cards for expats", "no foreign transaction fee card", "credit builder card US", "UK credit builder", "expat credit card comparison"],
   alternates: { canonical: "/credit-cards" },
   openGraph: {
-    title: CARDS_TITLE,
-    description: CARDS_DESCRIPTION,
+    title: "Credit Cards for Expats — Fees Compared",
+    description:
+      "Sortable comparison: annual fee, foreign fee, approval odds. Run the simulator on your own numbers.",
     url: "/credit-cards",
     siteName: SITE.name,
-    type: "website",
-    locale: SITE.locale,
-    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: `${SITE.name} — ${SITE.tagline}` }],
+    type: "article",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: `${SITE.name} — credit cards compared` }],
   },
   twitter: {
     card: "summary_large_image",
-    title: CARDS_TITLE,
-    description: CARDS_DESCRIPTION,
+    title: "Credit Cards for Expats — Fees Compared",
+    description: "Sortable comparison + a first-year cost simulator you control.",
     images: ["/og-image.png"],
   },
 };
 
-const cardsJsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebPage",
-      "@id": `${SITE.url}/credit-cards#webpage`,
-      name: CARDS_TITLE,
-      url: `${SITE.url}/credit-cards`,
-      description: CARDS_DESCRIPTION,
-      isPartOf: { "@id": `${SITE.url}/#website` },
-      publisher: { "@id": `${SITE.url}/#organization` },
-      inLanguage: "en",
-    },
-    {
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: SITE.url },
-        { "@type": "ListItem", position: 2, name: "Credit cards & savings for newcomers", item: `${SITE.url}/credit-cards` },
-      ],
-    },
-    {
-      "@type": "FAQPage",
-      mainEntity: [
-        {
-          "@type": "Question",
-          name: "Do credit cards build credit if I always pay in full?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Yes. Your file grows from on-time payments and low utilization, not from paying interest. Paying the full statement balance every month avoids interest while still reporting a positive history to the bureaus.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "Can I get a US credit card without a Social Security number?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Some issuers accept an ITIN or a passport instead, and secured cards or credit unions are the usual entry point for applicants without an SSN. Always confirm the current document requirements on the issuer's official eligibility page before applying.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "How much should my savings earn in 2027?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "In the US, the top of the online market paid around 4% to 5% APY in January 2027 while the FDIC national average sat near 0.43% — more than ten times less. UK and EU rates follow the same logic: compare easy-access offers on protected marketplaces rather than accepting your current bank's default rate.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "Is my money protected if the bank fails?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Deposit insurance covers you per bank, per person: up to $250,000 in the US (FDIC), £85,000 in the UK (FSCS) and €100,000 in the EU (DGSD). Accounts opened through a savings marketplace keep the protection of the underlying bank holding your money.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "Do you earn money from this page?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Some links are partner links: if you open an account through them we may earn a commission at no extra cost to you. Until a partnership is active, our buttons simply point to the provider's official website. Rankings and opinions stay editorial — see How we test.",
-          },
-        },
-      ],
-    },
-  ],
-};
-
-type CardRow = {
-  cardType: string;
-  bestFor: string;
-  whatItNeeds: string;
-  watchOut: string;
-};
-
-const CARD_TABLE: CardRow[] = [
+const FAQS = [
   {
-    cardType: "Secured card (US)",
-    bestFor: "Your very first US credit file — a refundable deposit (often $200+) becomes your limit",
-    whatItNeeds: "A deposit, an ID and often an ITIN or SSN; most issuers check little else",
-    watchOut: "Some charge annual or program fees — pick a no-fee card with a stated upgrade-review path",
+    q: "Can I get a credit card with no credit history?",
+    a: "Yes — three realistic routes. In the US: a secured card (Discover it® Secured, refundable deposit from $200) or Chime Credit Builder, which needs no credit check at all. In the UK: credit-builder cards like Barclaycard Forward or Capital One Classic. In the eurozone: a bunq Credit Card or ICS Visa World Card attached to your bank relationship works while you build a local file.",
   },
   {
-    cardType: "Builder card (UK)",
-    bestFor: "A first UK credit file when mainstream banks decline you for having no history",
-    whatItNeeds: "UK address, bank account and being on the electoral roll — limits start small",
-    watchOut: "Higher APRs and monthly fees on some specialist cards; never carry a balance on one",
+    q: "Which fee actually costs expats the most?",
+    a: "The foreign transaction fee — it applies to every foreign-currency purchase, all year. On $5,000 of travel and online spending, a 2.99% fee is about $149; a 0% card keeps all of it. That is why our table sorts by foreign fee, not just by annual fee.",
   },
   {
-    cardType: "Multi-currency debit card (global)",
-    bestFor: "Spending in several currencies at once without FX mark-ups, from day one",
-    whatItNeeds: "No local credit history — identity verification only; this is a spending card, not credit",
-    watchOut: "It does not build credit; weekend FX surcharges and ATM caps vary by provider",
+    q: "Are 0% FX cards really free?",
+    a: "The foreign fee is free, but check the rest of the row: some cards charge an annual fee, ATM withdrawal fees, a weekend currency markup (Revolut) or a conversion spread (Wise from ≈0.4%). Use the simulator below — it adds annual fee, FX cost and interest into one first-year figure.",
   },
   {
-    cardType: "Rewards / travel card (later)",
-    bestFor: "Year two: cash back or miles on spending you already do, once a file exists",
-    whatItNeeds: "Roughly 6–12 months of clean history in the US/UK; income proof in the EU",
-    watchOut: "Annual fees, foreign-transaction fees of 0–3% on non-travel cards, and teaser rewards",
+    q: "Should I close my first card once I'm established?",
+    a: "Usually not. Your oldest card anchors your average account age, which supports your score. Keep it open with one small subscription, pay in full every month, and keep utilization under about 30% of the limit. Closing old cards can shorten your history and drop your score.",
   },
 ];
 
-type SavingsRow = {
-  provider: string;
-  apy: string;
-  minimum: string;
-  protection: string;
+const JSON_LD = {
+  webpage: {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${SITE.url}/credit-cards/#webpage`,
+    name: "Credit Cards for Expats (US, UK & EU) — Fees Compared",
+    description:
+      "Sortable comparison of expat-friendly credit cards: annual fee, foreign transaction fee, credit history needed, plus an interactive first-year cost simulator.",
+    isPartOf: { "@id": `${SITE.url}/#website` },
+    inLanguage: "en",
+  },
+  breadcrumb: {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: SITE.url },
+      { "@type": "ListItem", position: 2, name: "Compare", item: `${SITE.url}/credit-cards` },
+    ],
+  },
+  faq: {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: FAQS.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  },
 };
 
-// Rates checked January 2027 from public market rankings (Investopedia's
-// December 24, 2026 survey and the banks' own pages). They move with the Fed —
-// the copy always sends the reader to the provider's official page to confirm.
-const SAVINGS_TABLE: SavingsRow[] = [
-  {
-    provider: "Axos Bank",
-    apy: "Up to 5.00% APY — limited-time offer for qualifying new customers",
-    minimum: "Low; some tiers need recurring deposits",
-    protection: "FDIC up to $250,000",
-  },
-  {
-    provider: "Chime",
-    apy: "Up to 5.00% APY — limited-time, on eligible balances",
-    minimum: "$0; works through the Chime app",
-    protection: "FDIC up to $250,000 via partner banks",
-  },
-  {
-    provider: "SoFi",
-    apy: "Up to 5.00% on the first $20,000 with qualifying activity; 3.50% on the rest",
-    minimum: "$0",
-    protection: "FDIC up to $250,000 via partner banks",
-  },
-  {
-    provider: "Synchrony Bank",
-    apy: "About 4.00% APY, no qualifying activity required",
-    minimum: "$0",
-    protection: "FDIC up to $250,000",
-  },
-];
-
-const FAQ_ITEMS: { q: string; a: string }[] = [
-  {
-    q: "Do credit cards build credit if I always pay in full?",
-    a: "Yes — that is exactly how you should use one. Your file grows from on-time payments and keeping utilization low, not from paying interest. Paying the full statement balance every month costs you nothing extra while still reporting a clean history.",
-  },
-  {
-    q: "Can I get a US credit card without a Social Security number?",
-    a: "Some issuers accept an ITIN or even a passport, and secured cards plus credit unions are the usual entry point when you have no SSN yet. Requirements change often, so confirm on the issuer's official eligibility page before you apply — and apply to one issuer at a time.",
-  },
-  {
-    q: "How much should my savings actually earn in 2027?",
-    a: "In the US, the top of the online market paid roughly 4–5% APY in January 2027, while the FDIC national average sat near 0.43% — more than ten times less. The gap is the whole point of this page: park your buffer where it is both high-yield and protected, and re-check the rate every few months.",
-  },
-  {
-    q: "Is my money protected if the bank fails?",
-    a: "Deposit insurance applies per bank, per person: up to $250,000 in the US (FDIC), £85,000 in the UK (FSCS) and €100,000 in the EU (DGSD). If you open savings through a marketplace, the money sits at the partner bank and keeps that bank's protection.",
-  },
-  {
-    q: "Do you earn money from this page?",
-    a: "Some links are partner links — if you open an account through them, we may earn a commission at no extra cost to you. While a partnership is not active yet, our buttons simply point to the provider's official website. That never influences what we recommend; the method is public on How we test.",
-  },
-];
+const PICKS = CREDIT_CARDS.filter((c) => c.rank <= 3);
 
 export default function CreditCardsPage() {
+  const zeroFeeCount = CREDIT_CARDS.filter((c) => c.annualFee === 0).length;
+  const zeroFxCount = CREDIT_CARDS.filter((c) => c.foreignFee === 0).length;
+
   return (
     <div className="flex min-h-screen flex-col">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(cardsJsonLd) }}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD.webpage) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD.breadcrumb) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD.faq) }} />
       <SiteHeader />
 
       <main className="flex-1">
-        <section className="px-4 pb-6 pt-10">
-          <Reveal>
-            <div className="mx-auto max-w-3xl text-center">
-              <p className="text-xs font-bold uppercase tracking-widest text-primary">
-                Credit, cards &amp; savings
-              </p>
-              <h1 className="mt-2 text-2xl font-extrabold leading-tight tracking-tight sm:text-3xl">
-                Credit cards &amp; savings accounts for newcomers
+        {/* ── Hero — SoFi-style: bold headline, big stat chips, photo right ── */}
+        <section className="relative overflow-hidden border-b bg-gradient-to-b from-primary/10 via-primary/5 to-background px-4 pb-10 pt-8">
+          <div aria-hidden className="pointer-events-none absolute inset-0">
+            <div className="absolute inset-0 bg-[radial-gradient(45%_60%_at_12%_0%,rgba(0,174,120,0.14),transparent_60%)]" />
+            <div className="absolute inset-0 bg-[radial-gradient(40%_55%_at_88%_18%,rgba(255,185,0,0.10),transparent_60%)]" />
+          </div>
+          <div className="relative mx-auto grid max-w-6xl items-center gap-8 lg:grid-cols-[1.2fr_1fr]">
+            <div>
+              <Button asChild variant="ghost" size="sm" className="-ml-2 mb-4 text-muted-foreground">
+                <Link href="/">
+                  <ArrowLeft className="mr-1 size-4" aria-hidden />
+                  Back to home
+                </Link>
+              </Button>
+              <Badge variant="outline" className="border-primary/40 bg-primary/10 text-primary">
+                <Globe2 className="mr-1 size-3" aria-hidden />
+                Comparison · Rates checked {LAST_RATE_CHECK}
+              </Badge>
+              <h1 className="mt-4 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl lg:text-[2.6rem]">
+                Credit cards for expats,{" "}
+                <span className="text-primary">compared on the numbers</span>
               </h1>
-              <p className="mt-3 text-sm leading-7 text-muted-foreground sm:text-base">
-                One page, two decisions every newcomer gets wrong: which card actually fits your
-                first year, and where your savings should sit while you build a life abroad. Rates
-                below were checked in January 2027 — every button sends you to the provider&apos;s
-                official page to confirm today&apos;s numbers before you apply.
+              <p className="mt-4 max-w-2xl text-base leading-8 text-muted-foreground sm:text-lg sm:leading-8">
+                Every card we track in the US, UK and eurozone — ordered by the figure you care about.
+                Sort the table, run the simulator on your own spending, then apply on the official page.
               </p>
+              <div className="mt-6 grid grid-cols-3 gap-3 sm:max-w-xl">
+                <div className="rounded-2xl border bg-background p-3 text-center shadow-sm sm:p-4">
+                  <p className="text-2xl font-extrabold tabular-nums sm:text-3xl">{CREDIT_CARDS.length}</p>
+                  <p className="mt-0.5 text-xs leading-4 text-muted-foreground">cards tracked</p>
+                </div>
+                <div className="rounded-2xl border bg-background p-3 text-center shadow-sm sm:p-4">
+                  <p className="text-2xl font-extrabold tabular-nums text-primary sm:text-3xl">{zeroFeeCount}</p>
+                  <p className="mt-0.5 text-xs leading-4 text-muted-foreground">$0 annual fee</p>
+                </div>
+                <div className="rounded-2xl border bg-background p-3 text-center shadow-sm sm:p-4">
+                  <p className="text-2xl font-extrabold tabular-nums text-primary sm:text-3xl">{zeroFxCount}</p>
+                  <p className="mt-0.5 text-xs leading-4 text-muted-foreground">0% foreign fee</p>
+                </div>
+              </div>
             </div>
-          </Reveal>
-        </section>
-
-        <section className="px-4 pb-2">
-          <Reveal>
-            <div className="mx-auto max-w-3xl rounded-xl border border-primary/30 bg-primary/5 p-4 text-xs leading-6 text-muted-foreground">
-              <p>{FTC_DISCLOSURE}</p>
-              <p className="mt-2">{NO_ADVICE_NOTICE}</p>
-            </div>
-          </Reveal>
-        </section>
-
-        <section className="px-4 pb-2">
-          <Reveal>
-            <figure className="mx-auto max-w-3xl">
+            <div className="anim-fade-in mx-auto w-full max-w-md lg:max-w-none">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/images/pages/credit-cards-hero.png"
-                alt="Two credit cards standing next to a glass jar of coins and a small green plant on a wooden desk in warm sunlight"
-                className="w-full rounded-lg border"
-                loading="lazy"
+                src="/hero-3.jpg"
+                alt="Illustration of multi-currency cards, coins and a growing plant"
+                className="aspect-[4/3] w-full rounded-3xl border object-cover shadow-lg"
+                loading="eager"
               />
-              <figcaption className="mt-2 text-xs leading-5 text-muted-foreground">
-                A first card and a protected savings buffer are the two quiet moves that make the
-                rest of your money life abroad easier. Here is how to pick both.
-              </figcaption>
-            </figure>
-          </Reveal>
+            </div>
+          </div>
         </section>
 
-        <section className="px-4 pb-10">
+        <div className="mx-auto max-w-6xl px-4 pb-16 pt-8">
+          <Alert className="mb-10">
+            <AlertDescription className="text-xs leading-relaxed text-muted-foreground">
+              {FTC_DISCLOSURE} {NO_ADVICE_NOTICE}
+            </AlertDescription>
+          </Alert>
+
+          {/* ── Top picks — three big cards, SoFi-style ─────────────────────── */}
           <Reveal>
-            <div className="mx-auto max-w-3xl rounded-xl border bg-card p-6">
-              <h2 className="text-lg font-bold tracking-tight">The 60-second version</h2>
-              <ul className="mt-3 space-y-3">
-                <li className="flex gap-2 text-sm leading-7 text-muted-foreground">
-                  <span aria-hidden className="mt-2.5 size-1.5 shrink-0 rounded-full bg-primary" />
-                  <span>
-                    <strong className="font-semibold text-foreground">One starter card</strong> —
-                    secured (US) or builder (UK) — is enough to start a credit file. Rewards cards
-                    come later, and multi-currency debit cards solve spending, not credit.
-                  </span>
-                </li>
-                <li className="flex gap-2 text-sm leading-7 text-muted-foreground">
-                  <span aria-hidden className="mt-2.5 size-1.5 shrink-0 rounded-full bg-primary" />
-                  <span>
-                    <strong className="font-semibold text-foreground">Your buffer belongs in a
-                    high-yield, deposit-protected account.</strong> The US market top paid about
-                    4–5% APY in January 2027 versus a 0.43% national average — on $5,000 that gap
-                    is roughly $180 a year doing nothing.
-                  </span>
-                </li>
-                <li className="flex gap-2 text-sm leading-7 text-muted-foreground">
-                  <span aria-hidden className="mt-2.5 size-1.5 shrink-0 rounded-full bg-primary" />
-                  <span>
-                    <strong className="font-semibold text-foreground">Fees beat features.</strong>{" "}
-                    An annual fee, a 3% foreign-transaction fee or a &quot;free&quot; account
-                    paying 0.1% will quietly outcost any welcome bonus you are chasing.
-                  </span>
-                </li>
-              </ul>
+            <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">Where most expats start</h2>
+            <p className="mt-2 max-w-2xl text-base leading-7 text-muted-foreground">
+              Three picks, three situations. Everything else is in the table below — sorted your way.
+            </p>
+            <div className="mt-6 grid gap-5 md:grid-cols-3">
+              {PICKS.map((card) => (
+                <Card key={card.id} className="card-lift overflow-hidden pt-0">
+                  <div className="h-1.5 bg-gradient-to-r from-[#FFB900] via-[#00AE78] to-[#007A4C]" aria-hidden />
+                  <CardContent className="pt-5">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-primary">{card.bestFor}</p>
+                    <h3 className="mt-1.5 text-lg font-bold leading-snug">{card.name}</h3>
+                    <p className="mt-1 text-xs text-muted-foreground">{card.issuer}</p>
+                    <div className="mt-4 grid grid-cols-2 gap-3">
+                      <div className="rounded-xl bg-muted/60 p-3 text-center">
+                        <p className="text-2xl font-extrabold tabular-nums">{formatFee(card.annualFee, card.currency)}</p>
+                        <p className="text-[11px] leading-4 text-muted-foreground">annual fee</p>
+                      </div>
+                      <div className="rounded-xl bg-muted/60 p-3 text-center">
+                        <p className={`text-2xl font-extrabold tabular-nums ${card.foreignFee === 0 ? "text-primary" : "text-destructive"}`}>
+                          {formatPct(card.foreignFee)}
+                        </p>
+                        <p className="text-[11px] leading-4 text-muted-foreground">foreign fee</p>
+                      </div>
+                    </div>
+                    <p className="mt-3 text-sm leading-6 text-muted-foreground">{card.rewards}</p>
+                    <Button asChild className="btn-shine mt-4 h-11 w-full bg-gradient-to-r from-[#00AE78] to-[#007A4C] text-white">
+                      <a href={card.officialUrl} target="_blank" rel="sponsored nofollow noopener noreferrer">
+                        See card on official site
+                        <ArrowRight className="ml-1.5 size-4" aria-hidden />
+                      </a>
+                    </Button>
+                  </CardContent>
+                </Card>
+              ))}
             </div>
           </Reveal>
-        </section>
 
-        <section className="px-4 pb-8">
-          <Reveal>
-            <div className="mx-auto max-w-3xl">
-              <h2 className="text-xl font-bold tracking-tight">
-                Which credit card fits your first year?
+          {/* ── Full sortable table ─────────────────────────────────────────── */}
+          <Reveal className="mt-14">
+            <section id="all-cards" className="scroll-mt-24">
+              <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">
+                All {CREDIT_CARDS.length} credit cards, sorted your way
               </h2>
-              <p className="mt-2 text-sm leading-7 text-muted-foreground">
-                Newcomers do not get &quot;better or worse&quot; cards — they get a different
-                starting line. In the US you have no file at all, so the secured route is the
-                mechanical fix. In the UK the file exists but is thin, so specialist builder cards
-                plus the electoral roll do the work. In much of the EU, everyday banking is
-                debit-first and &quot;credit building&quot; simply means running a clean account
-                for a few months.
+              <p className="mt-2 max-w-2xl text-base leading-7 text-muted-foreground">
+                Pick a region, order by the fee that matters to you, and tap a card for its full terms.
+                Figures are headline values at our last check ({LAST_RATE_CHECK}) — the official page always
+                wins if they differ.
               </p>
-              <div className="mt-4 overflow-x-auto rounded-xl border">
-                <table className="w-full min-w-[680px] text-left text-sm">
-                  <thead className="bg-muted/60 text-xs uppercase tracking-wide text-muted-foreground">
-                    <tr>
-                      <th className="px-4 py-3 font-semibold">Card type</th>
-                      <th className="px-4 py-3 font-semibold">Best for</th>
-                      <th className="px-4 py-3 font-semibold">What it needs</th>
-                      <th className="px-4 py-3 font-semibold">Watch out for</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {CARD_TABLE.map((row) => (
-                      <tr key={row.cardType} className="border-t align-top">
-                        <td className="px-4 py-3 font-semibold text-foreground">{row.cardType}</td>
-                        <td className="px-4 py-3 leading-6 text-muted-foreground">{row.bestFor}</td>
-                        <td className="px-4 py-3 leading-6 text-muted-foreground">{row.whatItNeeds}</td>
-                        <td className="px-4 py-3 leading-6 text-muted-foreground">{row.watchOut}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+              <div className="mt-6">
+                <CreditCardsTable />
               </div>
-              <p className="mt-1.5 flex items-center justify-center gap-1.5 text-xs text-muted-foreground sm:hidden">
-                <span aria-hidden>←</span> Slide the table sideways to see every column{" "}
-                <span aria-hidden>→</span>
-              </p>
-            </div>
+            </section>
           </Reveal>
-        </section>
 
-        <section className="px-4 pb-10">
-          <Reveal>
-            <div className="mx-auto grid max-w-3xl gap-4 sm:grid-cols-2">
-              <div className="rounded-xl border border-primary/30 bg-primary/5 p-4">
-                <p className="text-sm font-semibold text-foreground">
-                  Building a US file? Pair the card with a credit-builder loan
-                </p>
-                <p className="mt-1 text-xs leading-5 text-muted-foreground">
-                  A small installment account reported to all three bureaus adds the second
-                  ingredient (a mix of credit types) that a card alone cannot give.
-                </p>
-                <AffiliateButton
-                  partnerId="self"
-                  label="See credit-builder accounts"
-                  variant="outline"
-                  className="mt-3"
-                />
-              </div>
-              <div className="rounded-xl border p-4">
-                <p className="text-sm font-semibold text-foreground">
-                  Spending in several currencies? Start with a multi-currency card
-                </p>
-                <p className="mt-1 text-xs leading-5 text-muted-foreground">
-                  Wise gives you local account details and mid-market-rate spending from day one —
-                  no credit history involved, no FX mark-up on card payments.
-                </p>
-                <AffiliateButton
-                  partnerId="wise"
-                  label="Open a multi-currency account"
-                  variant="outline"
-                  className="mt-3"
-                />
-              </div>
-            </div>
-          </Reveal>
-        </section>
-
-        <section className="px-4 pb-2">
-          <Reveal>
-            <figure className="mx-auto max-w-3xl">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/images/pages/credit-cards-savings.png"
-                alt="Stacks of coins next to a calculator and a notebook on a wooden table in warm morning light"
-                className="w-full rounded-lg border"
-                loading="lazy"
-              />
-              <figcaption className="mt-2 text-xs leading-5 text-muted-foreground">
-                Savings rates checked January 2027. The spread between the market top and the
-                national average is the easiest money a newcomer will ever make or miss.
-              </figcaption>
-            </figure>
-          </Reveal>
-        </section>
-
-        <section className="px-4 pb-8">
-          <Reveal>
-            <div className="mx-auto max-w-3xl">
-              <h2 className="text-xl font-bold tracking-tight">
-                Savings accounts: what your first buffer should earn
-              </h2>
-              <p className="mt-2 text-sm leading-7 text-muted-foreground">
-                A savings account is not about loyalty — it is about the rate, the access rules and
-                the deposit protection. The US online market paid up to about 5.00% APY at the very
-                top in January 2027 (limited-time offers with conditions), solid no-strings
-                accounts sat near 4%, and the FDIC national average was 0.43%. Whatever the
-                country: never leave a real buffer in the default account your bank opened for you.
+          {/* ── Interactive simulator ───────────────────────────────────────── */}
+          <Reveal className="mt-14">
+            <section id="simulator" className="scroll-mt-24">
+              <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">Run your own numbers</h2>
+              <p className="mt-2 max-w-2xl text-base leading-7 text-muted-foreground">
+                Tables show each fee separately. The simulator adds them up for <em>your</em> spending and
+                balance — the fastest way to see which card genuinely costs you less.
               </p>
-              <div className="mt-4 overflow-x-auto rounded-xl border">
-                <table className="w-full min-w-[680px] text-left text-sm">
-                  <thead className="bg-muted/60 text-xs uppercase tracking-wide text-muted-foreground">
-                    <tr>
-                      <th className="px-4 py-3 font-semibold">US account (examples)</th>
-                      <th className="px-4 py-3 font-semibold">Rate, January 2027</th>
-                      <th className="px-4 py-3 font-semibold">Minimum</th>
-                      <th className="px-4 py-3 font-semibold">Protection</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {SAVINGS_TABLE.map((row) => (
-                      <tr key={row.provider} className="border-t align-top">
-                        <td className="px-4 py-3 font-semibold text-foreground">{row.provider}</td>
-                        <td className="px-4 py-3 leading-6 text-muted-foreground">{row.apy}</td>
-                        <td className="px-4 py-3 leading-6 text-muted-foreground">{row.minimum}</td>
-                        <td className="px-4 py-3 leading-6 text-muted-foreground">{row.protection}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+              <div className="mt-6">
+                <CardCostSimulator />
               </div>
-              <p className="mt-1.5 flex items-center justify-center gap-1.5 text-xs text-muted-foreground sm:hidden">
-                <span aria-hidden>←</span> Slide the table sideways to see every column{" "}
-                <span aria-hidden>→</span>
-              </p>
-              <p className="mt-3 text-xs leading-5 text-muted-foreground">
-                Rates move with the central bank and with each offer&apos;s small print. Before
-                applying, confirm today&apos;s rate on the bank&apos;s official page:{" "}
-                <a
-                  href="https://www.axosbank.com"
-                  target="_blank"
-                  rel="nofollow noopener noreferrer"
-                  className="underline underline-offset-2 hover:text-foreground"
-                >
-                  Axos Bank
-                </a>
-                ,{" "}
-                <a
-                  href="https://www.chime.com"
-                  target="_blank"
-                  rel="nofollow noopener noreferrer"
-                  className="underline underline-offset-2 hover:text-foreground"
-                >
-                  Chime
-                </a>
-                ,{" "}
-                <a
-                  href="https://www.synchrony.com"
-                  target="_blank"
-                  rel="nofollow noopener noreferrer"
-                  className="underline underline-offset-2 hover:text-foreground"
-                >
-                  Synchrony
-                </a>{" "}
-                — and the{" "}
-                <a
-                  href="https://www.fdic.gov"
-                  target="_blank"
-                  rel="nofollow noopener noreferrer"
-                  className="underline underline-offset-2 hover:text-foreground"
-                >
-                  FDIC
-                </a>{" "}
-                national averages for context.
-              </p>
-            </div>
+            </section>
           </Reveal>
-        </section>
 
-        <section className="px-4 pb-10">
-          <Reveal>
-            <div className="mx-auto grid max-w-3xl gap-4 sm:grid-cols-2">
-              <div className="rounded-xl border border-primary/30 bg-primary/5 p-4">
-                <p className="text-sm font-semibold text-foreground">
-                  US buffer? SoFi pays a boosted rate with qualifying activity
-                </p>
-                <p className="mt-1 text-xs leading-5 text-muted-foreground">
-                  One app for savings, spending and the boost conditions — check the current APY
-                  and what triggers it before you move money.
-                </p>
-                <AffiliateButton
-                  partnerId="sofi"
-                  label="Check SoFi's current rate"
-                  variant="outline"
-                  className="mt-3"
-                />
+          {/* ── Ranked for one need ─────────────────────────────────────────── */}
+          <Reveal className="mt-14">
+            <section>
+              <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">Ranked for one need</h2>
+              <div className="mt-6 grid gap-4 md:grid-cols-3">
+                <Card className="card-lift border-primary/25 bg-primary/5">
+                  <CardContent className="pt-5">
+                    <ShieldCheck className="size-6 text-primary" aria-hidden />
+                    <h3 className="mt-2.5 font-bold">No credit history at all</h3>
+                    <p className="mt-1.5 text-sm leading-6 text-muted-foreground">
+                      Chime Credit Builder (no credit check, no interest) or Discover it® Secured
+                      (deposit-backed, real rewards). UK: Barclaycard Forward.
+                    </p>
+                  </CardContent>
+                </Card>
+                <Card className="card-lift border-primary/25 bg-primary/5">
+                  <CardContent className="pt-5">
+                    <BadgeDollarSign className="size-6 text-primary" aria-hidden />
+                    <h3 className="mt-2.5 font-bold">0% foreign fee on US spending</h3>
+                    <p className="mt-1.5 text-sm leading-6 text-muted-foreground">
+                      All six US cards in our table charge 0% FX — pick on rewards instead:
+                      Quicksilver for simplicity, Discover for rotating 5%.
+                    </p>
+                  </CardContent>
+                </Card>
+                <Card className="card-lift border-primary/25 bg-primary/5">
+                  <CardContent className="pt-5">
+                    <CreditCard className="size-6 text-primary" aria-hidden />
+                    <h3 className="mt-2.5 font-bold">A card in the eurozone this month</h3>
+                    <p className="mt-1.5 text-sm leading-6 text-muted-foreground">
+                      bunq Credit Card (with a paid plan, no FX markup) or ICS Visa World Card
+                      ({formatFee(0, "€")} annual fee, ≈1.2% FX) — no US-style credit file needed.
+                    </p>
+                  </CardContent>
+                </Card>
               </div>
-              <div className="rounded-xl border p-4">
-                <p className="text-sm font-semibold text-foreground">
-                  UK or EU? Compare protected banks in one place
-                </p>
-                <p className="mt-1 text-xs leading-5 text-muted-foreground">
-                  Raisin lists savings offers from many protected banks across the US, UK and EU —
-                  your money keeps the underlying bank&apos;s deposit guarantee.
-                </p>
-                <AffiliateButton
-                  partnerId="raisin"
-                  label="Compare savings offers"
-                  variant="outline"
-                  className="mt-3"
-                />
+            </section>
+          </Reveal>
+
+          {/* ── Guide cross-link (explanations live there, numbers live here) ─ */}
+          <Reveal className="mt-14">
+            <div className="rounded-2xl border bg-muted/40 p-6 sm:p-8">
+              <h2 className="text-xl font-bold tracking-tight sm:text-2xl">Want the full walkthrough instead?</h2>
+              <p className="mt-2 max-w-2xl text-base leading-7 text-muted-foreground">
+                This page is deliberately numbers-first: no long explanations, just the table and the
+                simulator. For the step-by-step reasoning — which product to open first, in what order,
+                and why — read your country&apos;s Money Stack, then come back and pick from the table.
+              </p>
+              <div className="mt-4 flex flex-wrap gap-3">
+                <Button asChild variant="outline" className="h-11">
+                  <Link href="/money-stack">
+                    Browse Money Stacks
+                    <ArrowRight className="ml-1.5 size-4" aria-hidden />
+                  </Link>
+                </Button>
+                <Button asChild variant="outline" className="h-11">
+                  <Link href="/savings-accounts">
+                    Compare savings accounts too
+                    <ArrowRight className="ml-1.5 size-4" aria-hidden />
+                  </Link>
+                </Button>
               </div>
             </div>
           </Reveal>
-        </section>
 
-        <section className="px-4 pb-10">
-          <Reveal>
-            <div className="mx-auto max-w-3xl rounded-xl border bg-card p-6">
-              <h2 className="text-lg font-bold tracking-tight">
-                The order that works: cards and savings together
-              </h2>
-              <ol className="mt-3 space-y-3">
-                <li className="flex gap-3 text-sm leading-7 text-muted-foreground">
-                  <span className="grid size-6 shrink-0 place-items-center rounded-full bg-primary/10 text-xs font-bold text-primary">
-                    1
-                  </span>
-                  <span>
-                    <strong className="font-semibold text-foreground">Open the starter card
-                    first</strong> — secured in the US, builder in the UK — and put one small
-                    recurring payment on it. This is what starts the file; nothing else matters
-                    until this exists.
-                  </span>
-                </li>
-                <li className="flex gap-3 text-sm leading-7 text-muted-foreground">
-                  <span className="grid size-6 shrink-0 place-items-center rounded-full bg-primary/10 text-xs font-bold text-primary">
-                    2
-                  </span>
-                  <span>
-                    <strong className="font-semibold text-foreground">Move the buffer to a
-                    high-yield, protected account</strong> in the same week. Emergency money that
-                    earns 0.4% instead of 4–5% is a silent monthly loss you pay for nothing.
-                  </span>
-                </li>
-                <li className="flex gap-3 text-sm leading-7 text-muted-foreground">
-                  <span className="grid size-6 shrink-0 place-items-center rounded-full bg-primary/10 text-xs font-bold text-primary">
-                    3
-                  </span>
-                  <span>
-                    <strong className="font-semibold text-foreground">Keep spending
-                    multi-currency and fee-flat</strong> while the file matures. After 6–12 months,
-                    graduate to a rewards or travel card and keep the first account open — its age
-                    is now part of your score.
-                  </span>
-                </li>
-              </ol>
-            </div>
-          </Reveal>
-        </section>
-
-        <section className="px-4 pb-10">
-          <Reveal>
-            <div className="mx-auto max-w-3xl rounded-xl border bg-card p-6">
-              <h2 className="text-lg font-bold tracking-tight">Questions newcomers actually ask</h2>
-              <div className="mt-4 space-y-5">
-                {FAQ_ITEMS.map((item) => (
-                  <div key={item.q}>
-                    <h3 className="text-sm font-semibold text-foreground">{item.q}</h3>
-                    <p className="mt-1.5 text-sm leading-7 text-muted-foreground">{item.a}</p>
-                  </div>
+          {/* ── FAQ ─────────────────────────────────────────────────────────── */}
+          <Reveal className="mt-14">
+            <section id="faq">
+              <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">Questions about credit cards</h2>
+              <Accordion type="single" collapsible className="mt-4">
+                {FAQS.map((item, i) => (
+                  <AccordionItem key={i} value={`faq-${i}`}>
+                    <AccordionTrigger className="text-left text-base font-medium sm:text-[17px]">{item.q}</AccordionTrigger>
+                    <AccordionContent className="text-[15px] leading-7 text-foreground/90 sm:text-base">{item.a}</AccordionContent>
+                  </AccordionItem>
                 ))}
-              </div>
-            </div>
+              </Accordion>
+            </section>
           </Reveal>
-        </section>
 
-        <section className="px-4 pb-14">
-          <Reveal>
-            <div className="mx-auto grid max-w-3xl gap-3 sm:grid-cols-2">
-              <Link
-                href="/guides/first-credit-card-newcomer-no-credit-history"
-                className="rounded-xl border border-primary/30 bg-primary/5 p-4 transition-colors hover:border-primary/60"
-              >
-                <span className="block text-sm font-semibold text-primary">
-                  Your first credit card as a newcomer — the full guide
-                </span>
-                <span className="mt-1 block text-xs leading-5 text-muted-foreground">
-                  The right card type per region, the 90-day plan, and the five costly mistakes.
-                </span>
-              </Link>
-              <Link
-                href="/credit-score"
-                className="rounded-xl border border-primary/30 bg-primary/5 p-4 transition-colors hover:border-primary/60"
-              >
-                <span className="block text-sm font-semibold text-primary">
-                  Where your credit score lives, country by country
-                </span>
-                <span className="mt-1 block text-xs leading-5 text-muted-foreground">
-                  The registries behind US, UK, DE, FR and NL scores — and how to check yours free.
-                </span>
-              </Link>
-              <Link
-                href="/guides/credit-builder-loan-newcomer-us-uk"
-                className="rounded-xl border p-4 transition-colors hover:border-primary/50"
-              >
-                <span className="block text-sm font-semibold">
-                  Credit-builder loans: credit without a card
-                </span>
-                <span className="mt-1 block text-xs leading-5 text-muted-foreground">
-                  How small installment accounts feed a US or UK file when a card is out of reach.
-                </span>
-              </Link>
-              <Link
-                href="/guides/us-credit-score-from-zero-newcomer-guide"
-                className="rounded-xl border p-4 transition-colors hover:border-primary/50"
-              >
-                <span className="block text-sm font-semibold">
-                  Build a US credit score from zero
-                </span>
-                <span className="mt-1 block text-xs leading-5 text-muted-foreground">
-                  The 5-step ladder: secured card, credit-builder loan, authorized user, rent
-                  reporting — in order.
-                </span>
-              </Link>
-            </div>
-          </Reveal>
-        </section>
+          <p className="mt-10 text-xs leading-relaxed text-muted-foreground">
+            Card names and trademarks belong to their issuers. We track {CREDIT_CARDS.length} credit cards and{" "}
+            {DEBIT_CARDS.length} debit cards. Rates and fees checked {LAST_RATE_CHECK}; issuers change them
+            without notice — confirm on the official page before applying.
+          </p>
+        </div>
+        <NewsletterSection />
       </main>
 
       <SiteFooter />
