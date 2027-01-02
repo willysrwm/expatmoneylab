@@ -125,6 +125,22 @@ export function Block({ block }: { block: ArticleBlock }) {
       return <GuideCalculator />;
     case "receive-finder":
       return <ReceiveFinder defaultCountry={block.country} />;
+    case "stats":
+      return (
+        <div className="my-9 grid grid-cols-2 gap-3 sm:grid-cols-3">
+          {block.items.map((s) => (
+            <div
+              key={s.label}
+              className="rounded-2xl border bg-background p-4 text-center shadow-sm"
+            >
+              <p className="eml-num text-2xl font-extrabold text-primary sm:text-3xl">{s.value}</p>
+              <p className="mt-1 text-xs leading-4 text-muted-foreground sm:text-[13px] sm:leading-4">
+                {s.label}
+              </p>
+            </div>
+          ))}
+        </div>
+      );
     case "image":
       return (
         <figure className="my-8">
@@ -193,7 +209,7 @@ export function ArticleView({ article, related = [] }: ArticleViewProps) {
               key={s.label}
               className="rounded-2xl border bg-background p-4 text-center shadow-sm"
             >
-              <p className="text-2xl font-extrabold tabular-nums sm:text-3xl">{s.value}</p>
+              <p className="eml-num text-2xl font-extrabold sm:text-3xl">{s.value}</p>
               <p className="mt-1 text-xs leading-4 text-muted-foreground sm:text-[13px] sm:leading-4">
                 {s.label}
               </p>

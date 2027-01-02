@@ -518,3 +518,398 @@ export function formatMoney(amount: number, currency: "$" | "£" | "€"): strin
 export function formatPct(value: number): string {
   return `${value === 0 ? "0" : value.toFixed(2).replace(/\.?0+$/, "")}%`;
 }
+
+/* ─────────────────────────── Personal loans ──────────────────────────────── */
+
+export type LoanKind = "credit-builder" | "personal";
+
+export const LOAN_KIND_LABELS: Record<LoanKind, string> = {
+  "credit-builder": "Credit builder",
+  personal: "Personal loan",
+};
+
+export type CreditCheck = "none" | "soft" | "hard";
+
+export const CREDIT_CHECK_LABELS: Record<CreditCheck, string> = {
+  none: "No credit check",
+  soft: "Soft check",
+  hard: "Hard check",
+};
+
+export type PersonalLoan = {
+  id: string;
+  name: string;
+  provider: string;
+  region: Region;
+  kind: LoanKind;
+  /** What the lender actually pulls when you apply (or prequalify). */
+  creditCheck: CreditCheck;
+  /** Headline APR band at LAST_RATE_CHECK — deliberately a wide string band,
+   *  never a fake single number: actual APR depends on credit profile. */
+  aprBand: string;
+  /** Borrowing range, short human string. */
+  amounts: string;
+  /** Typical repayment window, short human string. */
+  terms: string;
+  /** Time from application to funds, short human string. */
+  timeToFunds: string;
+  /** What the money actually does for a newcomer, kept short. */
+  bestFor: string;
+  notes: string;
+  officialUrl: string;
+  rank: number;
+};
+
+export const PERSONAL_LOANS: PersonalLoan[] = [
+  {
+    id: "self-credit-builder",
+    name: "Credit Builder Account",
+    provider: "Self",
+    region: "us",
+    kind: "credit-builder",
+    creditCheck: "none",
+    aprBand: "No APR — fixed plan fees",
+    amounts: "$25–$150 per month",
+    terms: "12–24 months",
+    timeToFunds: "Funds unlock at maturity",
+    bestFor: "Building credit from zero without debt risk",
+    notes:
+      "You pay a small monthly amount into a locked CD; Self reports every payment to all three US bureaus and you get the money back at the end. No hard pull to open.",
+    officialUrl: "https://www.self.inc/",
+    rank: 1,
+  },
+  {
+    id: "upstart-personal",
+    name: "Personal Loans",
+    provider: "Upstart",
+    region: "us",
+    kind: "personal",
+    creditCheck: "soft",
+    aprBand: "≈6.6%–36% APR band",
+    amounts: "$1,000–$50,000",
+    terms: "3–5 years",
+    timeToFunds: "1–3 business days",
+    bestFor: "Thin files — the model reads education and employment too",
+    notes:
+      "Soft-pull prequalification with rates shown first; a thin credit file is not an automatic refusal because underwriting weighs more than the score alone. Funding is fast once approved.",
+    officialUrl: "https://www.upstart.com/personal-loans",
+    rank: 2,
+  },
+  {
+    id: "avant-personal",
+    name: "Personal Loans",
+    provider: "Avant",
+    region: "us",
+    kind: "personal",
+    creditCheck: "soft",
+    aprBand: "≈10%–36% APR band",
+    amounts: "$2,000–$35,000",
+    terms: "2–5 years",
+    timeToFunds: "As soon as the next business day",
+    bestFor: "Fair-credit borrowers most lenders turn away",
+    notes:
+      "Designed for mid-band credit profiles rather than pristine ones. Check the administration fee on your offer — it comes out of the loan before payout.",
+    officialUrl: "https://www.avant.com/personal-loans/",
+    rank: 3,
+  },
+  {
+    id: "discover-personal",
+    name: "Personal Loans",
+    provider: "Discover",
+    region: "us",
+    kind: "personal",
+    creditCheck: "hard",
+    aprBand: "≈8%–25% APR band",
+    amounts: "$2,500–$40,000",
+    terms: "3–7 years",
+    timeToFunds: "Next-business-day funding possible",
+    bestFor: "Established borrowers who want no origination fee",
+    notes:
+      "No origination fee is the standout — most US lenders take 1–10% off the top. Realistic only after 6–12 months of built credit history.",
+    officialUrl: "https://www.discover.com/personal-loans/",
+    rank: 4,
+  },
+  {
+    id: "sofi-personal",
+    name: "Personal Loans",
+    provider: "SoFi",
+    region: "us",
+    kind: "personal",
+    creditCheck: "hard",
+    aprBand: "≈9%–30% APR band (with autopay)",
+    amounts: "$5,000–$100,000",
+    terms: "2–7 years",
+    timeToFunds: "Same-day funding possible",
+    bestFor: "Higher amounts, zero fees, unemployment protection",
+    notes:
+      "No fees at all (no origination, no late-change tricks) and a co-applicant option — a co-signer with US history can unlock a far better rate for a newcomer.",
+    officialUrl: "https://www.sofi.com/personal-loans/",
+    rank: 5,
+  },
+  {
+    id: "onemain-personal",
+    name: "Personal Loans",
+    provider: "OneMain Financial",
+    region: "us",
+    kind: "personal",
+    creditCheck: "hard",
+    aprBand: "≈18%–36% APR band",
+    amounts: "$1,500–$20,000",
+    terms: "2–5 years",
+    timeToFunds: "Same-day funding possible in branch",
+    bestFor: "Branch help and a secured-collateral option",
+    notes:
+      "In-person underwriting at 1,300+ branches, and you can pledge a vehicle to improve approval odds. Rates sit at the high end — compare before signing.",
+    officialUrl: "https://www.onemainfinancial.com/personal-loans",
+    rank: 6,
+  },
+  {
+    id: "zopa-personal",
+    name: "Bank Loan",
+    provider: "Zopa",
+    region: "uk",
+    kind: "personal",
+    creditCheck: "soft",
+    aprBand: "≈7%–30% rep. APR band",
+    amounts: "£1,000–£35,000",
+    terms: "1–5 years",
+    timeToFunds: "Money can arrive within 2 hours",
+    bestFor: "UK borrowers with an established credit file",
+    notes:
+      "Soft search for an exact quote before any hard mark. Needs a UK credit file and address history — realistic roughly 6–12 months after arrival.",
+    officialUrl: "https://www.zopa.com/loans",
+    rank: 7,
+  },
+  {
+    id: "novuna-personal",
+    name: "Personal Loan",
+    provider: "Novuna Personal Finance",
+    region: "uk",
+    kind: "personal",
+    creditCheck: "soft",
+    aprBand: "≈8%–30% rep. APR band",
+    amounts: "£1,000–£35,000",
+    terms: "2–7 years",
+    timeToFunds: "Next working day after approval",
+    bestFor: "Longer UK repayment windows, quick decisions",
+    notes:
+      "Long-established UK lender (formerly Hitachi Capital). Same rule as every UK high-street lender: they want UK credit history and stable UK income first.",
+    officialUrl: "https://www.novunapersonalfinance.co.uk/personal-loans",
+    rank: 8,
+  },
+  {
+    id: "loqbox-credit-builder",
+    name: "Credit Building",
+    provider: "Loqbox",
+    region: "uk",
+    kind: "credit-builder",
+    creditCheck: "none",
+    aprBand: "No APR — free tier + paid plans",
+    amounts: "£20–£250 per month",
+    terms: "6 or 12 months",
+    timeToFunds: "Savings returned at the end",
+    bestFor: "Building a UK file before any loan at all",
+    notes:
+      "Your monthly payment is reported as a repaid instalment to all three UK credit reference agencies while your money grows in a savings account. The clean first step for newcomers.",
+    officialUrl: "https://www.loqbox.com/en_gb",
+    rank: 9,
+  },
+  {
+    id: "younited-personal",
+    name: "Instant Credit",
+    provider: "Younited",
+    region: "eu",
+    kind: "personal",
+    creditCheck: "soft",
+    aprBand: "Varies by country — low single digits to ≈20%",
+    amounts: "€1,000–€50,000",
+    terms: "6–72 months",
+    timeToFunds: "Funds possible within days of signature",
+    bestFor: "Eurozone newcomers with local income proof",
+    notes:
+      "Operates across France, Italy, Spain, Portugal, Germany and more. Expect to show 3–6 months of local payslips — a European file, not a US-style score, drives the decision.",
+    officialUrl: "https://www.younited.com/",
+    rank: 10,
+  },
+  {
+    id: "eu-bank-personal",
+    name: "Local bank personal loan",
+    provider: "Your resident bank",
+    region: "eu",
+    kind: "personal",
+    creditCheck: "hard",
+    aprBand: "Country-set legal caps — often far below UK/US rates",
+    amounts: "Typically €1,000–€75,000",
+    terms: "1–7 years",
+    timeToFunds: "Days to weeks, branch-dependent",
+    bestFor: "Cheap borrowing once you have local payslips",
+    notes:
+      "Eurozone rates are capped nationally and can be much lower than anglophone lenders — but banks want registered residence, a local account and 3–6 months of local income history first.",
+    officialUrl: "",
+    rank: 11,
+  },
+  {
+    id: "us-credit-union-personal",
+    name: "Payday Alternative Loan (PAL)",
+    provider: "US federal credit unions",
+    region: "us",
+    kind: "personal",
+    creditCheck: "soft",
+    aprBand: "Capped at 18% APR federal ceiling — the safe escape hatch",
+    amounts: "$200–$2,000 (PAL I) / up to $2,500 (PAL II)",
+    terms: "1–12 months",
+    timeToFunds: "Same week, branch-dependent",
+    bestFor: "Emergency cash without the payday trap",
+    notes:
+      "Federal credit unions may offer small-dollar PALs with a federally capped 18% APR ceiling — the regulated answer to payday lenders' 300%+ products. Membership required.",
+    officialUrl: "",
+    rank: 12,
+  },
+];
+
+/* ─────────────────────────── Expat mortgages ─────────────────────────────── */
+
+export type MortgageArea = "us" | "uk" | "eu";
+
+export const MORTGAGE_AREA_LABELS: Record<MortgageArea, string> = {
+  us: "United States",
+  uk: "United Kingdom",
+  eu: "Eurozone",
+};
+
+/** One newcomer-reachable mortgage route. Every figure is a structural rule or
+ *  a wide honest range — mortgage pricing is too individual for fake precision.
+ *  The calculator below prices whatever rate the buyer was actually quoted. */
+export type MortgageRoute = {
+  id: string;
+  area: MortgageArea;
+  country: string;
+  route: string;
+  /** Typical down payment / equity on this route, short honest string. */
+  deposit: string;
+  /** What underwriting actually reads for a newcomer. */
+  creditGate: string;
+  /** Realistic wait before this route opens, short string. */
+  wait: string;
+  notes: string;
+  rank: number;
+};
+
+export const MORTGAGE_ROUTES: MortgageRoute[] = [
+  {
+    id: "us-mainstream-file",
+    area: "us",
+    country: "United States",
+    route: "Mainstream loan (citizens & permanent residents)",
+    deposit: "3.5%–20% down (FHA 3.5% with a 580+ score)",
+    creditGate: "SSN + US credit file + debt-to-income under ~36%",
+    wait: "12–24 months",
+    notes:
+      "The cheapest US path. FHA allows 3.5% down with an SSN; conventional pricing improves sharply after 12–24 months of built history and two tax returns.",
+    rank: 1,
+  },
+  {
+    id: "us-itin",
+    area: "us",
+    country: "United States",
+    route: "ITIN loan (no SSN)",
+    deposit: "20–30% down typical",
+    creditGate: "ITIN + income docs + US banking relationship",
+    wait: "6–12 months",
+    notes:
+      "Some banks and credit unions lend to ITIN holders. Expect a rate premium over mainstream pricing — compare it against waiting to build SSN-eligible history.",
+    rank: 2,
+  },
+  {
+    id: "us-foreign-national",
+    area: "us",
+    country: "United States",
+    route: "Foreign-national program (no US residency)",
+    deposit: "25–30% down typical",
+    creditGate: "Passport + foreign income proof; US entity or US account sometimes required",
+    wait: "0–3 months",
+    notes:
+      "Specialist lenders only, and the premium is real — but it exists, which is why 'impossible' is the wrong word for US mortgages as a foreigner.",
+    rank: 3,
+  },
+  {
+    id: "uk-mainstream",
+    area: "uk",
+    country: "United Kingdom",
+    route: "High-street mortgage (visa covers the term)",
+    deposit: "10–25% deposit",
+    creditGate: "Visa validity outlasting the initial period (often 2–3+ years) + UK file + UK payslips",
+    wait: "12–24 months",
+    notes:
+      "Indefinite Leave to Remain makes this materially easier. Electoral-roll registration and a credit-builder from month one shorten the path.",
+    rank: 4,
+  },
+  {
+    id: "uk-specialist",
+    area: "uk",
+    country: "United Kingdom",
+    route: "Specialist / expat mortgage (short visa or overseas income)",
+    deposit: "25–40% deposit",
+    creditGate: "Specialist lenders only; foreign income must be provable in UK underwriting terms",
+    wait: "0–6 months",
+    notes:
+      "Fewer lenders, bigger deposits, higher rates — the price of buying before the file is built. Run it against the cost of waiting 12–18 months.",
+    rank: 5,
+  },
+  {
+    id: "eu-germany",
+    area: "eu",
+    country: "Germany",
+    route: "Bank mortgage (residence permit + Schufa)",
+    deposit: "10–20% plus ~5–10% purchase costs",
+    creditGate: "Residence permit + Schufa history (needs months of local activity)",
+    wait: "6–12 months",
+    notes:
+      "German rates are among Europe's lowest once the gate is cleared — the Schufa file is the bottleneck, so seed it from month one.",
+    rank: 6,
+  },
+  {
+    id: "eu-france",
+    area: "eu",
+    country: "France",
+    route: "Mortgage with the 35% debt-service cap",
+    deposit: "10–20% (non-residents often 20–30%)",
+    creditGate: "Debt service capped at ~35% of income (HCSF rule) + French account",
+    wait: "6–12 months",
+    notes:
+      "The national cap applies to everyone — residents get the cheap rates; non-resident lending is a premium niche with stricter equity demands.",
+    rank: 7,
+  },
+  {
+    id: "eu-netherlands",
+    area: "eu",
+    country: "Netherlands",
+    route: "Mortgage with registered residence",
+    deposit: "Financing to ~100% possible for residents; costs buyer ~2–5% extra",
+    creditGate: "Permanent contract + registered residence + BKR registration check",
+    wait: "12–24 months",
+    notes:
+      "High loan-to-value is normal, but affordability runs through a permanent contract and the national BKR lending registry — both take time to establish.",
+    rank: 8,
+  },
+  {
+    id: "eu-spain",
+    area: "eu",
+    country: "Spain",
+    route: "Non-resident mortgage (genuine market)",
+    deposit: "30–40% (financing up to ~60–70% of value)",
+    creditGate: "NIE number + Spanish banking; registered residents get better terms",
+    wait: "3–6 months",
+    notes:
+      "Spain runs a real non-resident market with published limits. Resident status (registration + local income) is what unlocks more financing.",
+    rank: 9,
+  },
+];
+
+/** Indicative mid-band rates used as calculator DEFAULTS only — the slider is
+ *  there so buyers replace them with the actual quote they received. */
+export const MORTGAGE_RATE_HINTS: { id: string; label: string; rate: number }[] = [
+  { id: "us", label: "US ≈6.5%", rate: 6.5 },
+  { id: "uk", label: "UK ≈4.5%", rate: 4.5 },
+  { id: "eu", label: "Eurozone ≈3.5%", rate: 3.5 },
+];

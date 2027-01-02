@@ -188,17 +188,20 @@ const PILLARS: {
   },
   {
     icon: Gauge,
-    title: "Credit score & insurance",
-    period: "Guides + comparison hub",
+    title: "Credit, loans & insurance",
+    period: "Guides + comparison hubs",
     description:
-      "Build a US credit score from zero, pick the right first card (US, UK & EU), and check where your score lives country by country. Insurance basics for arrival day are next.",
+      "Build a US credit score from zero, pick the right first card (US, UK & EU), borrow through newcomer-friendly routes, and check where your score lives country by country.",
     items: [
       { label: "Compare cards & savings rates", href: "/credit-cards" },
+      { label: "Compare personal loans", href: "/loans" },
+      { label: "Expat mortgage rules", href: "/mortgage" },
       { label: "Build credit from zero (US)", href: "/guides/us-credit-score-from-zero-newcomer-guide" },
       { label: "First credit card (US, UK & EU)", href: "/guides/first-credit-card-newcomer-no-credit-history" },
+      { label: "Deposit insurance explained", href: "/guides/deposit-insurance-expats-fdic-fscs-eu" },
       { label: "Check your score, country by country", href: "/credit-score" },
     ],
-    cta: { label: "Compare cards & savings rates", href: "/credit-cards" },
+    cta: { label: "Compare cards, savings & loans", href: "/credit-cards" },
   },
 ];
 

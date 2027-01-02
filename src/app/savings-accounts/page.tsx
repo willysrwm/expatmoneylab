@@ -291,6 +291,12 @@ export default function SavingsAccountsPage() {
                   </Link>
                 </Button>
                 <Button asChild variant="outline" className="h-11">
+                  <Link href="/guides/deposit-insurance-expats-fdic-fscs-eu">
+                    Is your money actually insured?
+                    <ArrowRight className="ml-1.5 size-4" aria-hidden />
+                  </Link>
+                </Button>
+                <Button asChild variant="outline" className="h-11">
                   <Link href="/credit-cards">
                     Compare credit cards too
                     <ArrowRight className="ml-1.5 size-4" aria-hidden />

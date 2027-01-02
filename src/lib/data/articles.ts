@@ -1,4 +1,4 @@
-// FILE LOCATION: src/lib/data/articles.ts — all 23 guides' content lives here.
+// FILE LOCATION: src/lib/data/articles.ts — all 26 guides' content lives here.
 // To add a new guide: copy the shape of an existing entry and append it to ARTICLES.
 import { PARTNERS } from "./affiliates";
 
@@ -13,6 +13,7 @@ export type ArticleBlock =
   | { type: "calculator" }
   | { type: "receive-finder"; country?: string }
   | { type: "image"; src: string; alt: string; caption?: string }
+  | { type: "stats"; items: { value: string; label: string }[] }
   | { type: "faq"; items: { q: string; a: string }[] };
 
 export type Article = {
@@ -52,7 +53,7 @@ export const ARTICLES: Article[] = [
     ],
     category: "US banking",
     readMinutes: 9,
-    updated: "December 2027",
+    updated: "January 2027",
     blocks: [
       {
         type: "p",
@@ -210,7 +211,7 @@ export const ARTICLES: Article[] = [
     ],
     category: "Money transfers",
     readMinutes: 7,
-    updated: "December 2027",
+    updated: "January 2027",
     blocks: [
       {
         type: "p",
@@ -331,7 +332,7 @@ export const ARTICLES: Article[] = [
     ],
     category: "Neo-banking",
     readMinutes: 5,
-    updated: "November 2027",
+    updated: "January 2027",
     blocks: [
       {
         type: "p",
@@ -433,7 +434,7 @@ export const ARTICLES: Article[] = [
     ],
     category: "Neo-banking",
     readMinutes: 6,
-    updated: "December 2027",
+    updated: "January 2027",
     blocks: [
       {
         type: "p",
@@ -548,7 +549,7 @@ export const ARTICLES: Article[] = [
     ],
     category: "UK banking",
     readMinutes: 8,
-    updated: "December 2027",
+    updated: "January 2027",
     blocks: [
       {
         type: "p",
@@ -717,7 +718,7 @@ export const ARTICLES: Article[] = [
     ],
     category: "Investing",
     readMinutes: 7,
-    updated: "December 2027",
+    updated: "January 2027",
     blocks: [
       {
         type: "p",
@@ -839,7 +840,7 @@ export const ARTICLES: Article[] = [
     ],
     category: "Global remittances",
     readMinutes: 9,
-    updated: "December 2027",
+    updated: "January 2027",
     blocks: [
       {
         type: "p",
@@ -995,7 +996,7 @@ export const ARTICLES: Article[] = [
     ],
     category: "Digital nomads",
     readMinutes: 8,
-    updated: "December 2027",
+    updated: "January 2027",
     blocks: [
       {
         type: "p",
@@ -1121,7 +1122,7 @@ export const ARTICLES: Article[] = [
     ],
     category: "Freelance income",
     readMinutes: 8,
-    updated: "December 2027",
+    updated: "January 2027",
     blocks: [
       {
         type: "p",
@@ -1239,7 +1240,7 @@ export const ARTICLES: Article[] = [
     ],
     category: "US credit",
     readMinutes: 10,
-    updated: "December 2027",
+    updated: "January 2027",
     blocks: [
       {
         type: "p",
@@ -1423,7 +1424,7 @@ export const ARTICLES: Article[] = [
     ],
     category: "Credit building",
     readMinutes: 10,
-    updated: "December 2027",
+    updated: "January 2027",
     blocks: [
       {
         type: "p",
@@ -1583,7 +1584,7 @@ export const ARTICLES: Article[] = [
     ],
     category: "Insurance",
     readMinutes: 9,
-    updated: "December 2027",
+    updated: "January 2027",
     blocks: [
       {
         type: "p",
@@ -1740,7 +1741,7 @@ export const ARTICLES: Article[] = [
     ],
     category: "Credit reports",
     readMinutes: 8,
-    updated: "December 2027",
+    updated: "January 2027",
     blocks: [
       {
         type: "p",
@@ -1878,7 +1879,7 @@ export const ARTICLES: Article[] = [
     ],
     category: "Credit building",
     readMinutes: 8,
-    updated: "December 2027",
+    updated: "January 2027",
     blocks: [
       {
         type: "p",
@@ -2010,7 +2011,7 @@ export const ARTICLES: Article[] = [
     ],
     category: "US taxes",
     readMinutes: 10,
-    updated: "December 2027",
+    updated: "January 2027",
     blocks: [
       {
         type: "p",
@@ -2147,7 +2148,7 @@ export const ARTICLES: Article[] = [
     ],
     category: "Account comparison",
     readMinutes: 9,
-    updated: "December 2027",
+    updated: "January 2027",
     blocks: [
       {
         type: "p",
@@ -2290,7 +2291,7 @@ export const ARTICLES: Article[] = [
     ],
     category: "Money transfer",
     readMinutes: 10,
-    updated: "December 2027",
+    updated: "January 2027",
     blocks: [
       {
         type: "p",
@@ -2451,7 +2452,7 @@ export const ARTICLES: Article[] = [
     ],
     category: "Insurance comparison",
     readMinutes: 9,
-    updated: "December 2027",
+    updated: "January 2027",
     blocks: [
       {
         type: "p",
@@ -2589,7 +2590,7 @@ export const ARTICLES: Article[] = [
     ],
     category: "Remittance corridor",
     readMinutes: 8,
-    updated: "December 2027",
+    updated: "January 2027",
     blocks: [
       {
         type: "p",
@@ -2718,7 +2719,7 @@ export const ARTICLES: Article[] = [
     ],
     category: "Remittance corridor",
     readMinutes: 8,
-    updated: "December 2027",
+    updated: "January 2027",
     blocks: [
       {
         type: "p",
@@ -2847,7 +2848,7 @@ export const ARTICLES: Article[] = [
     ],
     category: "Remittance corridor",
     readMinutes: 8,
-    updated: "December 2027",
+    updated: "January 2027",
     blocks: [
       {
         type: "p",
@@ -2977,7 +2978,7 @@ export const ARTICLES: Article[] = [
     ],
     category: "Remittance corridor",
     readMinutes: 8,
-    updated: "December 2027",
+    updated: "January 2027",
     blocks: [
       {
         type: "p",
@@ -3107,7 +3108,7 @@ export const ARTICLES: Article[] = [
     ],
     category: "Remittance corridor",
     readMinutes: 8,
-    updated: "December 2027",
+    updated: "January 2027",
     blocks: [
       {
         type: "p",
@@ -3214,6 +3215,365 @@ export const ARTICLES: Article[] = [
       {
         type: "p",
         text: "Pakistan's corridor is the proof that formalization can win on convenience, not just compliance: instant domestic rails, dense counters, and a diaspora account that banks from abroad. Collect the IBAN once, compare two apps a month, and let the formal system do what it was rebuilt to do.",
+      },
+    ],
+  },
+  {
+    slug: "personal-loans-newcomer-us-uk",
+    keyStats: [
+      { value: "3", label: "realistic routes without local credit history" },
+      { value: "0", label: "hard checks with a credit-builder loan" },
+      { value: "18% APR", label: "federal ceiling on credit-union emergency loans" },
+    ],
+    title: "Personal Loans for Newcomers With No Credit History: What You Can Actually Get (US, UK & EU)",
+    metaDescription:
+      "Can you get a personal loan as a new arrival? Yes — through three routes: credit-builder loans, thin-file lenders and capped credit-union loans. What works in the US, UK and EU, and what each route costs.",
+    targetKeyword: "personal loan no credit history",
+    secondaryKeywords: [
+      "personal loans for newcomers",
+      "credit builder loan us",
+      "loan without credit history uk",
+      "loans for expats",
+      "payday alternative loan credit union",
+    ],
+    category: "Borrowing",
+    readMinutes: 10,
+    updated: "January 2027",
+    blocks: [
+      {
+        type: "p",
+        text: "You can borrow money as a brand-new arrival — but almost never through the front door. Mainstream personal-loan underwriting runs on two inputs a newcomer does not have: a local credit file and a local income history. The realistic paths are a credit-builder loan that needs no file at all, a thin-file lender that reads more than your score, or a capped emergency product that skips the score entirely. This guide walks each route in the US, UK and eurozone, then shows what the money actually costs so you can judge the trade before signing anything.",
+      },
+      {
+        type: "image",
+        src: "/images/guides/personal-loans-newcomer.png",
+        alt: "A newcomer with a passport filling in a personal loan application on a smartphone, bank building in the background",
+        caption: "No local credit file? The route exists — it just starts with products that never check one.",
+      },
+      { type: "h2", text: "Why \"just apply for a loan\" fails for newcomers" },
+      {
+        type: "p",
+        text: "A personal loan is an unsecured bet: the lender gets no collateral, so the decision leans almost entirely on evidence that you repay borrowed money. Your home-country credit record does not transfer — Experian, Equifax, TransUnion, Experian UK and the EU's national registries each start you at zero. Add the other screens (US lenders often want a minimum length of US credit history plus debt-to-income headroom; UK lenders commonly want three years of address history) and the standard application is designed to refuse exactly the person you are right now. That refusal is not a judgment of you — it is a data gap, and every route below is a way around it.",
+      },
+      { type: "h2", text: "The credit-check map: what each check costs you" },
+      {
+        type: "table",
+        head: ["Check type", "What happens", "Score impact", "Use it when"],
+        rows: [
+          ["No check", "Approval runs on identity and the product's own logic — your money is even locked until you've paid it", "None — and every payment builds the file", "You are starting from zero (credit-builder loans)"],
+          ["Soft check", "The lender reads your file but no one else sees the search", "None, no matter how many you trigger", "Collecting real quotes before committing"],
+          ["Hard check", "A visible search is recorded on your file; several in a short window reads as distress", "A few points, fading over months", "Only after comparing soft-pull quotes and expecting approval"],
+        ],
+      },
+      {
+        type: "tip",
+        text: "The universal rule: soft-check first, hard-check last, and space hard applications 3–6 months apart. Half the score damage newcomers cause themselves comes from applying to five lenders in one weekend.",
+      },
+      { type: "h2", text: "United States: the three routes that actually work" },
+      { type: "h3", text: "1. A credit-builder loan (no file, no debt risk)" },
+      {
+        type: "p",
+        text: "A credit-builder loan inverts a normal loan: you make fixed monthly payments into a locked account, the lender reports every payment to all three bureaus, and you receive the money at the end — meaning the lender takes almost no risk and can skip the credit check entirely. Self's Credit Builder Account is the best-known version (plans from about $25 to $150 a month over 12–24 months, with plan fees instead of an APR). Six months of clean reporting materially changes what other lenders will offer you next.",
+      },
+      {
+        type: "stats",
+        items: [
+          { value: "3", label: "US bureaus every payment is reported to" },
+          { value: "12–24", label: "months on typical credit-builder plans" },
+          { value: "$25–$150", label: "typical monthly plan range" },
+        ],
+      },
+      { type: "h3", text: "2. A thin-file lender (the file you have is enough)" },
+      {
+        type: "p",
+        text: "Some lenders price the file you actually have instead of refusing thin ones. Upstart's underwriting model weighs education and employment alongside the score, prequalifies with a soft pull and funds in 1–3 business days; Avant focuses on fair-credit profiles most mainstream banks turn away. Expect the middle and upper end of the APR band as a newcomer — the win is approval plus file-building, not a cheap rate. One fee to watch: administration or origination fees (often 1–10%) are deducted from the loan before payout, so borrow slightly more than the number you need.",
+      },
+      { type: "h3", text: "3. A credit-union Payday Alternative Loan (emergencies only)" },
+      {
+        type: "p",
+        text: "Federal credit unions may offer Payday Alternative Loans — small amounts ($200–$2,000, or up to $2,500 under PAL II), 1–12 month terms, with a federally capped 18% APR ceiling. It requires membership, but it is the regulated answer to payday lenders whose annualized rates run past 300%. If an emergency hits in your first months, this is the product to search for — not the storefront on the corner.",
+      },
+      {
+        type: "cta",
+        partnerId: "self",
+        heading: "Our pick for starting from zero",
+        text: "Self reports every payment to Experian, Equifax and TransUnion, needs no hard credit pull, and returns your money when the plan ends.",
+        buttonLabel: "Check Self credit-builder plans",
+      },
+      { type: "h2", text: "United Kingdom: the file-first system" },
+      {
+        type: "p",
+        text: "UK high-street lenders lean on three years of address history as much as on scores, so the first-year strategy is the same shape: build, then borrow. Loqbox reports a monthly payment to all three UK credit reference agencies (Experian, Equifax, TransUnion) while your money actually grows in a savings account — the cleanest file-builder. Once your file has roughly 6–12 months of history and you have UK payslips, lenders like Zopa give exact quotes via soft search before any hard mark, and Novuna Personal Finance offers longer repayment windows. Credit-union loans serve the same emergency role as US PALs.",
+      },
+      { type: "h2", text: "Eurozone: no score, a different gate" },
+      {
+        type: "p",
+        text: "Europe does not run a US-style three-digit score. Banks read registered residence, a local bank account, 3–6 months of local payslips and the national credit registry (Schufa in Germany, for example). The reward for clearing that gate is real: national legal caps keep eurozone consumer-loan rates far below typical US or UK bands. Online lenders such as Younited operate across several EU countries with fast soft-check decisions — but the same local-income evidence applies. The practical order: register, bank locally, collect payslips, then borrow at rates the anglophone world rarely offers.",
+      },
+      { type: "h2", text: "What the money actually costs — run your real numbers" },
+      {
+        type: "p",
+        text: "The rate is what makes borrowing expensive, not the amount borrowed. A $10,000 loan over 36 months costs about $342 a month at 14% APR — roughly $2,300 in total interest. The same loan at 36% APR, the top of the fair-credit band, costs about $458 a month and $6,500 in interest. Same amount, same term, nearly triple the price. Our loan-cost simulator on the comparison page prices any offer you receive in seconds.",
+      },
+      { type: "calculator" },
+      { type: "h2", text: "Mistakes newcomers make when borrowing" },
+      {
+        type: "list",
+        items: [
+          "Chasing the biggest amount instead of the smallest useful one — every extra $1,000 at 30% APR is real money.",
+          "Stacking hard applications across lenders in one week — spread them 3–6 months apart or use soft-search quotes.",
+          "Ignoring origination fees — a 5% fee on a $10,000 loan means you receive $9,500 and repay on the full $10,000.",
+          "Using payday or storefront lenders for small gaps — a credit-union PAL or an overdraft negotiation is always cheaper.",
+          "Borrowing to build credit — a credit-builder product does that job with no debt risk; a real loan is for real needs.",
+        ],
+      },
+      { type: "h2", text: "FAQ" },
+      {
+        type: "faq",
+        items: [
+          {
+            q: "How long before I can get a normal personal loan in the US?",
+            a: "Most newcomers who run a credit-builder product and one starter card from month one can approach mainstream personal-loan lenders after about 6–12 months, with better rates after 12–24 months of clean history. There is no fixed rule — lenders read the file you have, so the file is the timeline.",
+          },
+          {
+            q: "Does being refused hurt my credit score?",
+            a: "A refusal itself is invisible to your file — but the hard check that usually precedes a full application is recorded. Soft-check quote tools let you test your odds without any record, which is why every route in this guide starts there.",
+          },
+          {
+            q: "Can a co-signer or co-applicant help a newcomer?",
+            a: "Yes — dramatically, when they have US or UK history. SoFi, for example, allows co-applicants on personal loans; a co-signer's file can carry the rate down. The trade is real, though: their credit is on the line for the full amount if you stop paying.",
+          },
+          {
+            q: "Is a credit-builder loan worth the fees?",
+            a: "Compare it to the alternative: months of thin-file refusals and high-cost borrowing. Plan fees of roughly $90–$150 over two years to build a file that later saves thousands in interest is usually cheap — as long as you never miss the monthly payment, which would damage the very file you are building.",
+          },
+          {
+            q: "What should I do with the money once I get a loan?",
+            a: "One purpose, written down before you apply: a course, a certification, a work tool, a deposit. Loans taken 'just in case' drift into consumption; loans with a single named job tend to get repaid — and repayment is the entire point.",
+          },
+        ],
+      },
+      {
+        type: "p",
+        text: "Borrowing as a newcomer is a sequencing problem, not a permission problem. Build the file with products that cannot refuse you, borrow small through soft-checked routes when you must, and let the expensive emergency products stay on the shelf. Do that for a year and the mainstream lenders' front door opens on its own.",
+      },
+    ],
+  },
+  {
+    slug: "deposit-insurance-expats-fdic-fscs-eu",
+    keyStats: [
+      { value: "$250,000", label: "FDIC limit — per depositor, per bank, US" },
+      { value: "£85,000", label: "FSCS limit — per person, per firm, UK" },
+      { value: "€100,000", label: "EU-harmonized limit per depositor, per bank" },
+    ],
+    title: "Deposit Insurance Explained for Expats: FDIC, FSCS and the EU Guarantee — How Your Money Is Protected",
+    metaDescription:
+      "How deposit insurance really works for expats: the $250,000 FDIC cap, the £85,000 FSCS cap, the €100,000 EU minimum, joint accounts, e-money apps, and how to structure large balances safely.",
+    targetKeyword: "deposit insurance expats",
+    secondaryKeywords: [
+      "fdic insurance limit",
+      "fscs protection 85000",
+      "eu deposit guarantee 100000",
+      "is my money safe in a foreign bank",
+      "deposit insurance joint account",
+    ],
+    category: "Savings",
+    readMinutes: 9,
+    updated: "January 2027",
+    blocks: [
+      {
+        type: "p",
+        text: "Deposit insurance is the reason ordinary savers stop worrying about bank failure — and it is also the rule expats most often misunderstand. The guarantee is not per account and not per person-with-one-bank: it is per depositor, per licensed institution, and the caps differ by country ($250,000 in the US, £85,000 in the UK, a €100,000 minimum across the EU). Get the structure wrong and six figures of savings can sit outside the protection you assumed you had. This guide gives you the actual caps, the five rules newcomers get wrong, and a layout for large balances that keeps every euro, dollar and pound inside the shield.",
+      },
+      {
+        type: "image",
+        src: "/images/guides/deposit-insurance.png",
+        alt: "Illustration of coins and banknotes protected under a large shield dome next to a bank building and piggy bank",
+        caption: "The guarantee attaches to the licensed bank, not to the account — structure decides your coverage.",
+      },
+      { type: "h2", text: "What deposit insurance actually is" },
+      {
+        type: "p",
+        text: "Every licensed bank pays premiums into a national compensation fund. If the bank fails, the fund reimburses each depositor up to the national cap — usually within days, without you filing anything. Two conditions do all the work: the institution must hold a banking licence covered by the scheme (an e-money licence, a broker or an offshore entity is a different animal), and your total deposits at that institution must sit under the cap. Insurance follows the licence and the person, which is why moving money between accounts at the same bank changes nothing — and why moving it to a second licensed bank doubles your coverage.",
+      },
+      { type: "h2", text: "The three limits that matter" },
+      {
+        type: "table",
+        head: ["Scheme", "Where it applies", "Cap per person", "Details newcomers miss"],
+        rows: [
+          ["FDIC", "US banks (members) — savings, checking, CDs", "$250,000", "Per depositor, per bank, per ownership category; credit unions mirror it via NCUA"],
+          ["FSCS", "UK-authorised banks, building societies", "£85,000", "Temporary high-balance protection up to £1,000,000 for 6 months after events like a house sale"],
+          ["EU national DGS", "Eurozone and EU member states", "€100,000", "EU-harmonised minimum; some countries add voluntary schemes on top"],
+        ],
+      },
+      {
+        type: "stats",
+        items: [
+          { value: "6 months", label: "UK temporary protection for £1M after a life event" },
+          { value: "$500,000", label: "FDIC cap on a properly structured joint account" },
+          { value: "100%", label: "of your deposit covered — if every bank stays under its cap" },
+        ],
+      },
+      { type: "h2", text: "The five rules newcomers get wrong" },
+      {
+        type: "list",
+        items: [
+          "It is per bank, not per account. Four accounts at one bank share one cap. Two banks = two caps.",
+          "Joint accounts do not double the cap everywhere — in the US they do (each co-owner counts $250,000); in the UK and EU each co-owner holds a separate £85,000 / €100,000 entitlement.",
+          "App money is not automatically deposit-insured. E-money institutions (Wise, and Revolut where it operates as e-money) safeguard funds — segregated from the company's own money, but not a government guarantee. Revolut's Lithuanian bank licence covers accounts held with that licensed entity.",
+          "Your home-country deposit scheme does not travel. An account opened with a US bank's foreign branch can fall outside FDIC cover — check the licence behind the account, not the logo above the door.",
+          "Currency does not matter — the licence does. A euro deposit at a UK-authorised bank is FSCS-protected; a dollar deposit at an uncovered institution is protected by nothing.",
+        ],
+      },
+      {
+        type: "tip",
+        text: "The 60-second check: find the licence holder in the app's legal footer, then search that exact entity on the scheme's member list (FDIC BankFind, FSCS protected firms, your country's DGS). If the entity is not on the list, the cap does not apply to it.",
+      },
+      { type: "h2", text: "Term deposits vs instant savings: the expat trade-off" },
+      {
+        type: "p",
+        text: "Instant-access savings pay less and protect flexibility; term deposits pay more and lock the money for 6–24 months. The expat-specific trap is the early-exit penalty: a term deposit broken mid-term can forfeit weeks or months of interest, and as a newcomer your plans change more often than anyone's. The balanced first-year layout: keep 3–6 months of expenses instantly accessible, and only term-deposit money you are certain will not be needed — migration paperwork, housing deposits and job starts all cost more than the extra yield pays.",
+      },
+      { type: "h2", text: "Structuring large balances safely" },
+      {
+        type: "p",
+        text: "Above the caps, the structure is simple: one licensed bank per cap, ownership categories used deliberately (individual vs joint), and a written note of which entity holds what. Savings marketplaces such as Raisin exist precisely for this — one login that distributes your money across multiple protected partner banks, each position staying inside its own national guarantee. Whatever you use, the audit is the same: for each bank, add up every balance you hold there, and confirm it sits under the scheme's cap. That single habit is what 'my money is insured' actually means in practice.",
+      },
+      {
+        type: "cta",
+        partnerId: "raisin",
+        heading: "One login, several protected banks",
+        text: "Raisin spreads your savings across licensed partner banks — each position stays inside its own national deposit guarantee, and the caps stop stacking up at one institution.",
+        buttonLabel: "See Raisin savings offers",
+      },
+      { type: "h2", text: "FAQ" },
+      {
+        type: "faq",
+        items: [
+          {
+            q: "Are Wise and Revolut covered by deposit insurance?",
+            a: "Not automatically. Wise is an e-money institution: customer funds are safeguarded in segregated accounts at tier-1 banks — protected from Wise's own insolvency, but not covered by a government deposit-guarantee scheme. Revolut holds a full Lithuanian banking licence, so deposits held with that licensed entity enjoy the Lithuanian (EU) €100,000 scheme. The licence behind the app decides, every time.",
+          },
+          {
+            q: "What happens to my protection when I move countries?",
+            a: "Nothing automatic — protection follows the bank's licence, not your address. A US bank account stays FDIC-covered while you live abroad; a euro account at a German bank stays in the German scheme. What changes is access and paperwork, not coverage. The one watch-out: accounts you move to a foreign branch of your bank can drop out of the home scheme.",
+          },
+          {
+            q: "Is a joint account covered for the full amount twice?",
+            a: "In the US, yes for FDIC: each co-owner's $250,000 entitlement applies, so a joint account can hold $500,000 fully covered. In the UK and EU, each co-owner holds their own £85,000 / €100,000 entitlement against the total held — effectively the same doubling, provided no other deposits at that bank eat into either person's cap.",
+          },
+          {
+            q: "Do I need to file a claim if my bank fails?",
+            a: "Normally no. The failing bank hands the scheme its depositor file, and payouts start automatically — typically within days in the US and UK, and under EU rules within 7 working days. This is exactly why the scheme's member list is the check that matters: unlisted entities pay nothing at all.",
+          },
+        ],
+      },
+      {
+        type: "p",
+        text: "Deposit insurance rewards structure, not luck. One bank per cap, ownership categories used on purpose, a licence check before any large transfer, and instant-access money kept out of term locks. Do the 60-second licence check once and the guarantee does its job quietly for the rest of your expat life.",
+      },
+    ],
+  },
+  {
+    slug: "expat-mortgage-us-uk-eu-new-arrivals",
+    keyStats: [
+      { value: "6–12 months", label: "of credit history before a mainstream approval" },
+      { value: "20–30%", label: "typical deposit on newcomer & foreign-national routes" },
+      { value: "3 years", label: "visa validity many UK lenders want to see" },
+    ],
+    title: "Can an Expat Get a Mortgage? US, UK & EU Rules for New Arrivals (2027)",
+    metaDescription:
+      "How newcomers actually get a mortgage: US ITIN and foreign-national loans, UK lender requirements, EU residence rules — realistic timelines, deposit sizes and what to build before you apply.",
+    targetKeyword: "expat mortgage",
+    secondaryKeywords: [
+      "can a non citizen get a mortgage in the us",
+      "itin mortgage lenders",
+      "uk mortgage for new arrivals",
+      "foreign national mortgage europe",
+      "mortgage without credit history",
+    ],
+    category: "Borrowing",
+    readMinutes: 11,
+    updated: "January 2027",
+    blocks: [
+      {
+        type: "p",
+        text: "Yes, newcomers can get mortgages — no law in the US, UK or EU forbids it. What stops most new arrivals is not eligibility but sequence: lenders price two things a fresh arrival lacks (a local credit file and a provable local income), and the products that skip those checks compensate with bigger deposits and higher rates. This guide maps the realistic routes country by country, with honest timelines, so you can plan the two-year path instead of burning hard checks on applications that were never going to pass.",
+      },
+      {
+        type: "image",
+        src: "/images/guides/expat-mortgage.png",
+        alt: "An expat couple holding house keys in front of a modern home, mortgage documents and percent symbols floating above",
+        caption: "The front door exists in every country — it just opens in month 12 to 24, not month 2.",
+      },
+      { type: "h2", text: "The honest timeline" },
+      {
+        type: "stats",
+        items: [
+          { value: "0–6 months", label: "land: banking, income proof, credit file seeded" },
+          { value: "6–12 months", label: "first mainstream credit products become realistic" },
+          { value: "12–24 months", label: "normal mortgage rates come within reach" },
+        ],
+      },
+      {
+        type: "p",
+        text: "Mortgage underwriting is the most conservative credit decision you will ever request: 20–30 years of exposure means lenders look for stability across years, not months. Every country below runs the same shape — prove identity and residence, prove income, prove you repay borrowed money, then talk rates. The fastest realistic paths compress that to roughly a year; trying to compress it further usually means paying foreign-national premiums that dwarf the interest saved by waiting.",
+      },
+      { type: "h2", text: "United States: no citizenship rule, a credit-and-DTI gate" },
+      {
+        type: "p",
+        text: "The US has no law requiring citizenship for a mortgage — permanent residents apply exactly like citizens, and even non-resident foreign nationals can qualify with specialist lenders. The real gates are the standard ones. FHA loans (3.5% down) require an SSN and a credit score from 500–580 depending on down payment. Without an SSN, some banks and credit unions offer ITIN mortgages: expect 20–30% down and a rate premium over mainstream pricing. Foreign-national programs exist for buyers without US residency at all — 25–30% down is typical, sometimes with US-entity or US-banking requirements attached. For the best rates, the path is unchanged: 6–12 months of US credit history (a secured card and a credit-builder loan start the clock), two years of US tax returns helps, and a debt-to-income ratio under about 36%.",
+      },
+      { type: "h2", text: "United Kingdom: the visa-validity screen" },
+      {
+        type: "p",
+        text: "UK lenders screen immigration status harder than any other gate: most want your visa or leave to remain to outlast the mortgage's initial period — commonly at least 2–3 years of validity — plus a UK credit history and UK payslips. New arrivals with Indefinite Leave to Remain have a materially easier path; those on shorter visas meet the foreign-national rules, where mainstream lenders often decline and specialist lenders step in with 25–40% deposits. The preparation is the same file-first strategy as everywhere: electoral-roll registration, a credit-builder product from month one, and a full UK bank account with salary flow. Expats working abroad who want to buy UK property face the separate 'expat mortgage' niche — fewer lenders, bigger deposits, proof of foreign income in a form UK underwriters accept.",
+      },
+      { type: "h2", text: "Eurozone: registry-driven, country by country" },
+      {
+        type: "p",
+        text: "The EU has no single mortgage rule — each country runs its own registry and affordability logic. Germany wants a residence permit plus Schufa history (which needs months of German credit activity to build). France lends to non-residents at 20–30% deposits with strict debt-service caps. The Netherlands ties affordability to a permanent contract and registered residence. Spain runs a genuine non-resident market — expect financing up to roughly 60–70% of the property value as a non-resident, less as a registered resident. The pattern to remember: registration unlocks the cheap domestic rates, and non-resident lending is a premium product everywhere.",
+      },
+      {
+        type: "tip",
+        text: "Before any application, order your own file: Experian/Equifax/TransUnion in the US, all three UK agencies, or the local registry (Schufa, Banque de France, BKR). Fixing a stale address or an inherited error costs nothing before a hard check — and everything after one.",
+      },
+      { type: "h2", text: "What strengthens your file while you wait" },
+      {
+        type: "list",
+        items: [
+          "Twelve months of clean rent payments — documented, ideally reporting to your credit file where a product allows it.",
+          "One starter credit product used lightly and repaid in full — the account's age matters as much as the limit.",
+          "Two years of local tax returns in the US (or consistent payslips in the UK/EU) — underwriters reward boring consistency.",
+          "A down payment saved inside the country you will buy in — cross-border transfers of large sums trigger source-of-funds reviews that take months.",
+          "A stable address history registered everywhere: bank, employer, electoral roll (UK), city hall (EU) — mismatches read as instability.",
+        ],
+      },
+      { type: "h2", text: "FAQ" },
+      {
+        type: "faq",
+        items: [
+          {
+            q: "Can I get a US mortgage without an SSN?",
+            a: "Yes — through ITIN mortgage programs at some banks and credit unions, or foreign-national programs at specialist lenders. The trade is a bigger deposit (commonly 20–30%) and a higher rate than mainstream pricing. If you are eligible for an SSN, getting one is the single biggest rate-saver available.",
+          },
+          {
+            q: "How long do I need to live in the UK before a mainstream mortgage?",
+            a: "There is no fixed rule, but most high-street lenders want a UK credit history with some depth, UK income, and visa validity covering the mortgage period — realistically 12–24 months of built file for mainstream rates, with specialist lenders bridging the gap before that at higher deposits.",
+          },
+          {
+            q: "Is it cheaper to wait or to use a foreign-national loan now?",
+            a: "Run both numbers. A foreign-national premium on 25–30 years of interest is often several percentage points of the property price; if your file can reach mainstream rates within 12–18 months, waiting usually wins unless prices or rates are climbing faster than your file is building.",
+          },
+          {
+            q: "Does my home-country mortgage history help?",
+            a: "Indirectly. It does not transfer to US or UK bureaus, but some underwriters accept foreign credit references or rent-payment evidence as supporting documents — and lenders with international desks (specialist brokers) know how to present them. It strengthens a manual-underwriting case; it never replaces the local file.",
+          },
+        ],
+      },
+      {
+        type: "p",
+        text: "The mortgage question is really a sequencing question: residency registered, income documented, file built, deposit saved locally — then the same lenders who refuse you at month two compete for your business at month eighteen. Plan the two-year path deliberately and the keys arrive on schedule.",
       },
     ],
   },

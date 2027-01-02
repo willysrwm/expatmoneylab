@@ -1,19 +1,22 @@
 "use client";
 
 // FILE LOCATION: src/components/site/compare/compare-hub.tsx — the homepage
-// "Compare" sommaire: two big product cards linking to the dedicated data-first
-// comparison pages (/credit-cards and /savings-accounts). Stats read straight
-// from the same data file, so the homepage can never disagree with the tables.
+// "Compare" sommaire: four big product cards linking to the dedicated data-first
+// comparison pages (/credit-cards, /savings-accounts, /loans and /mortgage).
+// Stats read straight from the same data file, so the homepage can never
+// disagree with the tables.
 
 import Link from "next/link";
-import { ArrowRight, CreditCard, PiggyBank } from "lucide-react";
+import { ArrowRight, Banknote, CreditCard, Landmark, PiggyBank } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { CREDIT_CARDS, SAVINGS_ACCOUNTS } from "@/lib/data/compare";
+import { CREDIT_CARDS, MORTGAGE_ROUTES, PERSONAL_LOANS, SAVINGS_ACCOUNTS } from "@/lib/data/compare";
 import { Reveal } from "../reveal";
 
 export function CompareHub() {
   const zeroFeeCards = CREDIT_CARDS.filter((c) => c.annualFee === 0).length;
   const topApy = Math.max(...SAVINGS_ACCOUNTS.map((a) => a.apy));
+  const noCheckLoans = PERSONAL_LOANS.filter((l) => l.creditCheck === "none").length;
+  const markets = new Set(MORTGAGE_ROUTES.map((r) => r.area)).size;
 
   const pages = [
     {
@@ -44,6 +47,34 @@ export function CompareHub() {
       ],
       cta: "Compare savings accounts",
     },
+    {
+      href: "/loans",
+      icon: Banknote,
+      eyebrow: "Comparison tool",
+      title: "Personal loans",
+      description:
+        "Credit-builder routes that never check your file, thin-file lenders and safe emergency options — with the APR bands lenders actually quote, plus a loan-cost simulator.",
+      stats: [
+        { value: String(PERSONAL_LOANS.length), label: "routes tracked" },
+        { value: String(noCheckLoans), label: "no credit check" },
+        { value: "0", label: "score damage to compare" },
+      ],
+      cta: "Compare personal loans",
+    },
+    {
+      href: "/mortgage",
+      icon: Landmark,
+      eyebrow: "Rules & calculator",
+      title: "Mortgages",
+      description:
+        "Every newcomer-reachable route in the US, UK and eurozone — typical deposits, what underwriting reads, the honest wait — with a payment calculator on your own numbers.",
+      stats: [
+        { value: String(MORTGAGE_ROUTES.length), label: "routes mapped" },
+        { value: String(markets), label: "markets covered" },
+        { value: "12–24", label: "months to mainstream" },
+      ],
+      cta: "See mortgage rules",
+    },
   ] as const;
 
   return (
@@ -56,7 +87,7 @@ export function CompareHub() {
               Numbers first, then decide
             </h2>
             <p className="mx-auto mt-2.5 max-w-2xl text-base leading-7 text-muted-foreground">
-              Two interactive comparison pages: sortable tables, real figures with a checked date, and a
+              Four interactive comparison pages: sortable tables, real figures with a checked date, and a
               tool that runs on your own numbers — no long reading required.
             </p>
           </div>

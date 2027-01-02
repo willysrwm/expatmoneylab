@@ -30,6 +30,8 @@ const EXPLORE_LINKS: FooterLinkDef[] = [
   { label: "Fee calculator", href: "/#calculator", sectionId: "calculator" },
   { label: "Compare credit cards", href: "/credit-cards" },
   { label: "Compare savings accounts", href: "/savings-accounts" },
+  { label: "Compare personal loans", href: "/loans" },
+  { label: "Mortgage rules & calculator", href: "/mortgage" },
   { label: "Guides", href: "/guides", sectionId: "guides" },
   { label: "Money Stacks", href: "/money-stack", sectionId: "money-stacks" },
   { label: "Data & Stats", href: "/stats", sectionId: "stats" },
